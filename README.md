@@ -68,6 +68,10 @@ Two barriers are documented for anyone attacking (1):
 - Bounding exponential sums only by their absolute values cannot prove StairQ. By Parseval, Σ_{t≠0} |S(t)| ≥ Δ − C.
 - Any criterion that follows from the trace equations of a single word holds automatically for an integer cycle. Such a criterion can therefore only detect Δ ∤ N(w).
 
+## Paper
+
+Manuscript sources live in [`paper/`](paper/README.md). Published: rStation Collatz paper 242, https://rstation.ai/problems/collatz/papers/242
+
 ## Build
 
 Requirements: Lean toolchain `leanprover/lean4:v4.37.0-rc1` (see `lean-toolchain`) and Mathlib at commit `31ce06eaadf4a200c0e1407c5f10953cf606b8f8` (pinned in `lake-manifest.json`).
