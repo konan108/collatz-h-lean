@@ -11,7 +11,9 @@ This folder is the canonical source for all manuscripts written about this libra
 | `rstation-242-v2-abstract.md` | Abstract for the metadata field of version 2 |
 | `archive/rstation-242-v1-draft.md` | Last local draft before the v1 submission. The published v1 on rStation is authoritative. |
 
-Published paper: https://rstation.ai/problems/collatz/papers/242
+Published paper: https://rstation.ai/problems/collatz/papers/242 (version 2 accepted 28 Nov 2026: https://rstation.ai/problems/collatz/papers/242/v2)
+
+Optional clarifications suggested in the v2 review, for any later revision: define $n$ and $j$ where $q = 5n + 2j$ first appears and keep "with a $U$-majority" in the normal-form branch of the proof overview; in Section 4 state explicitly that the shortcut word is primitive because a repetition factor divides both the four mismatches and the odd number $q$ of ones.
 
 ## Conventions
 

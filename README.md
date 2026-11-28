@@ -32,9 +32,9 @@ All results use only the axioms `propext`, `Classical.choice` and `Quot.sound`. 
   - gcd(Δ, N) divides 2^d + 1 and 3^d − 1, where d = n − 2m is odd (`nf_gcd`).
   - Jacobi step (`not_dvd_two_pow_odd_add_one`): Δ ≡ 5 (mod 8) and d odd give Δ ∤ 2^d + 1, since (−2 | Δ) = −1. Hence no admissible normal form is a cycle (`nf_no_cycle_all`). With a V-majority, 3^q > 2^p and no positive cycle exists (`ex_gap_neg`).
   - A near-critical subfamily with slope arbitrarily close to 1 lies in the class (`zr6_exists`).
-  - **Extension to every odd block length** (`ZROddLength`, `two_swap_no_cycle_odd_length`): the parity of the V-count is no longer needed. For an odd V-count, the block complement of the rotation, compared with the inverse rotation, again has exactly two swaps UV → VU; its normal form may have a V-majority (`NFParamsW`, no 4b < n), the cut determinant changes sign, and Δ ∣ 2^(n−2m) + 1 follows from q odd alone (`gcd_bound_d_rev`, `cnf_no_cycle`). Not yet part of paper 242.
+  - **Extension to every odd block length** (`ZROddLength`, `two_swap_no_cycle_odd_length`): the parity of the V-count is no longer needed. For an odd V-count, the block complement of the rotation, compared with the inverse rotation, again has exactly two swaps UV → VU; its normal form may have a V-majority (`NFParamsW`, no 4b < n), the cut determinant changes sign, and Δ ∣ 2^(n−2m) + 1 follows from q odd alone (`gcd_bound_d_rev`, `cnf_no_cycle`). Not part of paper 242; a separate manuscript is in `paper/rstation-oddv-v1.md` (not submitted).
   - Earlier proofs under `EllisonBound` (`nf_no_cycle_ellison'`, `zr5_classified`) are kept but superseded.
-  - Paper: *Two co-oriented rotation swaps in the Yolcu–Aaronson–Heule map: a Lean-verified cycle exclusion*, rStation Collatz paper 242 (accepted), https://rstation.ai/problems/collatz/papers/242
+  - Paper: *Two co-oriented rotation swaps in the Yolcu–Aaronson–Heule map: a Lean-verified cycle exclusion*, rStation Collatz paper 242, version 2 (accepted 28 Nov 2026), https://rstation.ai/problems/collatz/papers/242/v2. Version 2 relates the result to Armstrong's two-label and four-mismatch theorems and to rStation 218: the exclusion follows from them, and the paper's contribution is the direct proof without gap estimates or search certificates
 - **Replacements in power words U^k:**
   - one replacement: gcd(S_k, N) = gcd(S_k, dist(N X, N Y)) (`local_gcd`, `local_no_cycle`);
   - two replacements at any distance (`no_two_swap_cycle`);
@@ -71,7 +71,7 @@ Two barriers are documented for anyone attacking (1):
 
 ## Paper
 
-Manuscript sources live in [`paper/`](paper/README.md). Published: rStation Collatz paper 242, https://rstation.ai/problems/collatz/papers/242
+Manuscript sources live in [`paper/`](paper/README.md). Published: rStation Collatz paper 242, version 2, https://rstation.ai/problems/collatz/papers/242/v2
 
 ## Build
 
