@@ -17,6 +17,7 @@ import Collatz.ZRNearCritical
 import Collatz.FollowWord
 import Collatz.StairSum
 import Collatz.ZRJacobi
+import Collatz.ZROddLength
 
 /-!
 Axiom-Bericht für AP2–AP5 (Abstandssatz, Wortfamilie, rationaler Umlauf, Asymptotik).
@@ -185,3 +186,11 @@ open Collatz414
 #check @not_dvd_two_pow_odd_add_one
 #check @nf_no_cycle_all
 #check @two_swap_no_cycle
+-- Zwei Rotations-Tausche bei jeder ungeraden Blocklänge (ZROddLength)
+#print axioms gcd_bound_d_rev
+#print axioms swap_pair_gcd_rev
+#print axioms TwoSwapRot.compl
+#print axioms cnf_no_cycle
+#print axioms two_swap_no_cycle_odd_length
+#check @cnf_no_cycle
+#check @two_swap_no_cycle_odd_length
