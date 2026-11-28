@@ -1,1 +1,16 @@
-/.lake
+# Lean/Lake build output and Mathlib checkout
+.lake/
+build/
+lake-packages/
+
+# local outputs and archive
+*.txt
+!requirements.txt
+archiv/
+out/
+
+# editor/OS
+.vscode/
+*.swp
+Thumbs.db
+desktop.ini
