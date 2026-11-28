@@ -1,15 +1,20 @@
-# Two co-oriented rotation swaps in the Yolcu–Aaronson–Heule map: a Lean-verified cycle exclusion
+# Two co-oriented rotation swaps in the Yolcu–Aaronson–Heule map: an elementary Lean-verified exclusion without gap estimates
 
 ## 1. Introduction
 
 The map $H$ of Yolcu, Aaronson and Heule [1] is $H(x) = 3x/4$ for $x \equiv 0 \pmod 4$ and $H(x) = (9x+1)/8$ for $x \equiv 7 \pmod 8$. Write $x$ for the state of $H$ and $z = 6x + 1$ for the corresponding Syracuse state. A step $A$ ($x \equiv 0 \pmod 4$) is one Syracuse step of $2$-adic valuation $2$, and a step $B$ ($x \equiv 7 \pmod 8$) is two Syracuse steps of valuations $1, 2$. Hence the positive cycles of $H$ are exactly the dimer cycles of the Syracuse map [3], whose valuation pattern is a cyclic product of circuits $(1,2)^u(2)^v$, the circuit $(u,v)$ corresponding to the $H$-block $B^uA^v$. We study cyclic words in the blocks $U = B^2A$ and $V = B^3A$, that is, in the circuits $(u,v) = (2,1)$ and $(3,1)$.
 
-The main result is Theorem 7. Let $l$ be a cyclic $U/V$-word of odd length with an even number of $V$-blocks. If some block rotation of $l$ differs from $l$ by exactly two disjoint swaps $UV \to VU$, then no rotation of the expanded $H$-word is a positive integer $H$-cycle.
+The main result is Theorem 7. Let $l$ be a cyclic $U/V$-word of odd length. If some block rotation of $l$ differs from $l$ by exactly two disjoint swaps $UV \to VU$, then no rotation of the expanded $H$-word is an $H$-cycle, for any nonnegative integer starting value. No condition on the parity of the number of $V$-blocks, on majorities or on runs is needed.
 
-The proof has three steps:
-1. *Classification (Theorem 1).* With a $U$-majority, every such word is a rotation of a normal form in which block $\ell$ is $V$ if and only if $b\ell \bmod n \in (0,b] \cup (m,m+b]$.
-2. *Determinant gcd bound (Theorems 2 and 3).* For a normal form, $\gcd(2^p - 3^q, N)$ divides $2^d + 1$, where $d = n - 2m$ is odd.
-3. *Jacobi step (Lemma 5, Theorem 6).* A positive cycle would give $\Delta = 2^p - 3^q > 0$ and $\Delta \mid 2^d + 1$. Since $\Delta \equiv 5 \pmod 8$ and $d$ is odd, this would make $-2$ a square modulo $\Delta$, contradicting $\left(\frac{-2}{\Delta}\right) = -1$. With a $V$-majority, $3^q > 2^p$ and no positive cycle exists.
+**Relation to known results.** Under $A \mapsto (2)$, $B \mapsto (1,2)$ the blocks become $UV \mapsto (1,2,1,2,2,1,2,1,2,1,2,2)$ and $VU \mapsto (1,2,1,2,1,2,2,1,2,1,2,2)$, so a swap $UV \leftrightarrow VU$ changes exactly two letters of the valuation word. A rotation as in Theorem 7 is therefore a shift with exactly four mismatches in the valuation word of the corresponding Syracuse cycle. That cycle has $q = 5n + 2j$ odd steps, an odd number since $n$ is odd. For primitive cycles, Armstrong's four-mismatch theorem [13] states that a shift with exactly four mismatches has order two, so a cycle with an odd number of odd steps has no such shift. Hence the statement of Theorem 7 follows from [13] for primitive cycle words. The proof in [13] rests on EXT-1, the effective lower bound $2^A \le 2^{172} m^{341} (2^A - 3^m)$ proved in Lean in a separate library [15], and on finite computer certificates. rStation paper 218 [14, Cor. 3(c)] proves a closely related mismatch bound for the shortcut parity word, based on Hercher's cycle-length bound with Bařina's verification.
+
+Our contribution is a different proof. It uses no lower bound for $|2^p - 3^q|$ and no computation, only a cut determinant and the Jacobi symbol $\left(\frac{-2}{\Delta}\right)$, and it needs no primitivity assumption. It is formalized completely in a single Lean library, including the classification of the words and the translation to $H$-traces. The classification is close to the arc codings of [16].
+
+The proof has four steps:
+1. *Classification (Theorem 1).* If the number of $V$-blocks is even, some rotation of $l$ is a normal form in which block $\ell$ is $V$ if and only if $b\ell \bmod n \in (0,b] \cup (m,m+b]$.
+2. *Determinant gcd bound (Theorems 2, 3 and 3').* For a normal form, $\gcd(2^p - 3^q, N)$ divides $2^d + 1$, where $d = n - 2m$ is odd.
+3. *Jacobi step (Lemma 5, Theorem 6).* A positive cycle would give $\Delta = 2^p - 3^q > 0$ and $\Delta \mid 2^d + 1$. Since $\Delta \equiv 5 \pmod 8$ and $d$ is odd, this would make $-2$ a square modulo $\Delta$, contradicting $\left(\frac{-2}{\Delta}\right) = -1$. With an even number of $V$-blocks and a $V$-majority, $3^q > 2^p$ and no positive cycle exists.
+4. *Odd number of $V$-blocks (Lemma 6a, Theorem 6b).* The blockwise complement of the rotated word, compared with the inverse rotation, again has exactly two swaps $UV \to VU$ and an even number of $V$-blocks. Step 1 applies to it, a rotation of $l$ is the complement of a normal form, and the cut determinant changes its sign. Theorem 3' needs only that $q$ is odd, so steps 2 and 3 go through.
 
 Theorem 8 shows that the class contains words whose slope $3^q/2^p$ is arbitrarily close to $1$. All main results are formalized in Lean 4 with Mathlib, using only the standard axioms, with no `sorry` and no `native_decide`, and without external number-theoretic hypotheses [6].
 
@@ -21,7 +26,7 @@ A positive cycle with word $w$ and starting value $s$ satisfies $s\Delta = N(w)$
 
 **Blocks.** $U = BBA$ has $(p, q) = (8, 5)$ and $V = BBBA$ has $(p, q) = (11, 7)$. A cyclic $U/V$-word of $n$ blocks with $j$ $V$-blocks has $p = 8n + 3j$ and $q = 5n + 2j$. Rotation follows the Mathlib convention $(l.\mathrm{rotate}\ t)[i] = l[(i+t) \bmod n]$.
 
-**Normal form.** Let $n$ be odd, $b \ge 1$, $\gcd(b, n) = 1$, $4b < n$, $b + 1 \le m$ and $2m < n$ (admissible parameters). The rotation offset $t$ and the second swap position $L$ are defined by $bt \equiv 1$ and $bL \equiv m \pmod n$, with $0 \le t, L < n$. The normal form $\mathrm{nf}(n, b, m)$ is the $U/V$-word in which block $\ell$ ($0 \le \ell < n$) is $V$ exactly when $b\ell \bmod n \in (0,b] \cup (m,m+b]$. It has $2b$ $V$-blocks, so $p = 8n + 6b$ is even and $q = 5n + 4b$ is odd.
+**Normal form.** Let $n$ be odd, $b \ge 1$, $\gcd(b, n) = 1$, $4b < n$, $b + 1 \le m$ and $2m < n$ (admissible parameters). The rotation offset $t$ and the second swap position $L$ are defined by $bt \equiv 1$ and $bL \equiv m \pmod n$, with $0 \le t, L < n$. The normal form $\mathrm{nf}(n, b, m)$ is the $U/V$-word in which block $\ell$ ($0 \le \ell < n$) is $V$ exactly when $b\ell \bmod n \in (0,b] \cup (m,m+b]$. It has $2b$ $V$-blocks, so $p = 8n + 6b$ is even and $q = 5n + 4b$ is odd. We call the parameters *weak* if all conditions hold except possibly $4b < n$.
 
 Admissibility does not fix the sign of $\Delta = 2^p - 3^q$: for $(n, b, m) = (13, 3, 5)$ the parameters are admissible but $\Delta = 2^{122} - 3^{77} < 0$. Such words carry no positive cycle, since a closed trace containing $B$ forces $3^q < 2^p$.
 
@@ -63,6 +68,12 @@ $$N(P\cdot VU\cdot Z\cdot VU\cdot Q) - N(P\cdot UV\cdot Z\cdot UV\cdot Q) = \big
 Here $N(VU) - N(UV) = -2^6\cdot 3^5$, which is a unit modulo $g$. Hence $g \mid 2^{p(T)} + 3^{q(T)}$.
 3. Combine $2^p \equiv 3^q$ and $2^{p(T)} \equiv -3^{q(T)} \pmod g$ with the determinant relation. Using the parities of $p$ and $q$, this yields $g \mid 2^d + 1$ and $g \mid 3^d - 1$.
 
+**Theorem 3' (gcd bound, reversed orientation).** Let $w = X\cdot Y$ and $w' = Y\cdot X$ be as in Theorem 3, with $T = UV\cdot Z$, but suppose only that $q = q(w)$ is odd and that $q\,p(T) = p\,q(T) + d$. Then $\gcd(2^p - 3^q, N(w))$ divides $2^d + 1$. No parity condition on $p$ is needed.
+
+*Proof.* Steps 1 and 2 of Theorem 3 give $g \mid 2^{p(T)} + 3^{q(T)}$ for $g = \gcd(\Delta, N(w))$. Raising $2^{p(T)} \equiv -3^{q(T)}$ to the odd power $q$ gives $2^{q\,p(T)} \equiv -3^{q\,q(T)} \equiv -2^{p\,q(T)} \pmod g$. With $q\,p(T) = p\,q(T) + d$ this is $2^{p\,q(T)}(2^d + 1) \equiv 0 \pmod g$, and $g$ is odd.
+
+Lean: `gcd_bound_d_rev`, `swap_pair_gcd_rev`.
+
 **Corollary 4 (coprimality for $d \in \{1, 3\}$).** If $n - 2m \in \{1, 3\}$, then $\gcd(\Delta, N) = 1$, because $\gcd(3, 2) = \gcd(9, 26) = 1$. For every admissible normal form with $\Delta > 0$, the argument of Theorem 6 gives $\Delta \nmid N$; a general coprimality is not claimed.
 
 Lean: `gcd_bound_unit`, `swap_pair_no_cycle`, `nf_no_cycle`.
@@ -79,13 +90,26 @@ Lean: `not_dvd_two_pow_odd_add_one`, via Mathlib's `jacobiSym.at_neg_two` and `Z
 
 Lean: `nf_no_cycle_all`, `gap_mod8`.
 
-**Theorem 7 (main theorem).** Let $l$ be a cyclic $U/V$-word of odd length with an even number of $V$-blocks, whose rotation by $t$ differs from $l$ by exactly two disjoint swaps $UV \to VU$. Then no rotation of the expanded $H$-word is an $H$-cycle, for any nonnegative integer starting value. No condition on runs and no gap hypothesis is needed.
+**Lemma 6a (complement).** Let $l$ have length $n$, and suppose its rotation by $t$ differs from $l$ by exactly two disjoint swaps $UV \to VU$ at blocks $a, a+1$ and $e, e+1$. Let $\bar l'$ be the blockwise complement ($U \leftrightarrow V$) of the rotated word. Then the rotation of $\bar l'$ by $(n - t) \bmod n$ differs from $\bar l'$ by exactly two disjoint swaps $UV \to VU$ at the same blocks.
 
-*Proof.*
-- With a $U$-majority, Theorem 1 (⇒) puts a rotation of $l$ into admissible normal form, and Theorem 6 applies.
-- Otherwise, write the word with $i$ $U$-blocks and $i + k$ $V$-blocks, $k \ge 1$. Then $p = 19i + 11k$ and $q = 12i + 7k$. Since $2^{19} < 3^{12}$ and $2^{11} < 3^7$, we get $2^p < 3^q$, but a closed trace containing $B$ forces $3^q < 2^p$.
+*Proof.* The rotation of $\bar l'$ by $-t$ is the complement of $l$. At $a, a+1$ the rotated word has $V, U$ and $l$ has $U, V$, so after complementing, $\bar l'$ has $U, V$ and the complement of $l$ has $V, U$; likewise at $e, e+1$. All other blocks agree.
 
-Lean: `two_swap_no_cycle`, `zr_classified_all`, `ex_gap_neg`.
+Lean: `TwoSwapRot.compl`.
+
+**Theorem 6b (complemented normal forms, unconditional).** For weak parameters, the expanded complement of $\mathrm{nf}(n, b, m)$ admits no closed trace, for any nonnegative integer starting value.
+
+*Proof.* The structural facts of Theorem 2 hold for weak parameters: their proofs use only $b + 1 \le m$ and $2m < n$. Complementing exchanges $UV$ and $VU$, so the complemented normal form is $VU\cdot \bar Z\cdot VU\cdot \bar Q$ and its rotation by $t$ is $UV\cdot \bar Z\cdot UV\cdot \bar Q$. The complement has $n - 2b$ $V$-blocks and the prefix $\bar T = UV\cdot \bar Z$ has $L - j_T$ of them. The expression $n j_T - jL$ for the cut determinant (Theorem 2) becomes $n(L - j_T) - (n - j)L = -(n j_T - jL)$, so $q\,p(\bar T) = p\,q(\bar T) + (n - 2m)$. Here $q = 5n + 2(n - 2b)$ is odd and $p = 8n + 3(n - 2b)$ is odd, so Theorem 3 does not apply, but Theorem 3' does: $\gcd(\Delta, N) \mid 2^{n-2m} + 1$. A positive cycle gives $\Delta > 0$, $\Delta \mid N$ and $\Delta \equiv 5 \pmod 8$, contradicting Lemma 5.
+
+Lean: `NFParamsW`, `cnf_no_cycle`.
+
+**Theorem 7 (main theorem).** Let $l$ be a cyclic $U/V$-word of odd length whose rotation by $t$ differs from $l$ by exactly two disjoint swaps $UV \to VU$. Then no rotation of the expanded $H$-word is an $H$-cycle, for any nonnegative integer starting value. No condition on the parity of the number of $V$-blocks, on majorities, on runs or on primitivity, and no gap hypothesis is needed.
+
+*Proof.* Let $j$ be the number of $V$-blocks.
+- $j$ even, $U$-majority: Theorem 1 (⇒) puts a rotation of $l$ into admissible normal form, and Theorem 6 applies.
+- $j$ even, $V$-majority: write the word with $i$ $U$-blocks and $i + k$ $V$-blocks, $k \ge 1$. Then $p = 19i + 11k$ and $q = 12i + 7k$. Since $2^{19} < 3^{12}$ and $2^{11} < 3^7$, we get $2^p < 3^q$, but a closed trace containing $B$ forces $3^q < 2^p$.
+- $j$ odd: by Lemma 6a, the complement $\bar l'$ of the rotated word has a rotation with exactly two disjoint swaps $UV \to VU$, and it has $n - j$ $V$-blocks, an even number. Theorem 1 (⇒) gives a rotation of $\bar l'$ equal to $\mathrm{nf}(n, b, m)$ with weak parameters. Complementing back, a rotation of $l$ equals the complement of $\mathrm{nf}(n, b, m)$, and Theorem 6b applies.
+
+Lean: `two_swap_no_cycle_odd_length`; for even $j$ `two_swap_no_cycle`, `zr_classified_all`, `ex_gap_neg`.
 
 **Theorem 8 (near-critical members of the class).** The class of Theorem 7 contains words whose slope is arbitrarily close to $1$. For all $K \ge 1$ and all $N$ there are $n, b$ with:
 - $n$ odd, $\gcd(b, n) = 1$ and $n \ge N$;
@@ -108,23 +132,27 @@ Lean: `nf_no_cycle_ellison'`, `zr5_classified`. The Jacobi step makes this hypot
 
 ## 4. Relation to existing work
 
+- [13] (Armstrong's research notebook, node `non-half-period-four-mismatch-exclusion`, reviewed 23 November 2026) proves for primitive cycles of the odd-only $3x+1$ map that a shift with exactly four mismatches of the valuation word has order two; in particular, a cycle with an odd number of odd steps has none. As explained in Section 1, this contains the statement of Theorem 7 for primitive cycle words. Its proof uses EXT-1 [15] and finite certificates; ours uses neither.
+- [14] (rStation paper 218) shows that the shortcut parity word of a nontrivial cycle has at least $\min(24, M(h))$ mismatches at every shift of order $M(h)$, using Hercher's bound with Bařina's verification. In our setting this covers the shifts of order at least five.
+- [16] (Armstrong's notebook, nodes `two-arc-word-rotation-structure` and `few-arc-codings-denominator-census`) describes words with a coprime rotation of few mismatches as arc codings along the rotation track and bounds the cancelled gcd by $2^{|b-a|} - 1$ in the Sturmian two-arc case. Theorem 1 is the corresponding classification for two swaps of the blocks $U$ and $V$. Theorems 3 and 3' replace the cancellation bound by the determinant bound $2^d + 1$, which together with Lemma 5 needs no size estimate.
 - [2] treats single adjacent transpositions of the balanced (Sturmian) valuation word of the Collatz map. It states that extending the exclusion to unbounded windows with $t \ge 2$ transpositions remains open. Our results concern a different model: $H$-words in the blocks $U$ and $V$, with swaps induced by a rotation rather than perturbations of a Sturmian word. Within that model they settle the case of exactly two co-oriented rotation swaps unconditionally, for odd length and an even number of $V$-blocks. We do not claim a transfer to the Collatz valuation model.
 - [4] obtains gcd reductions for $\{1,2\}$-valuation cycles through Bézout seed identities. The determinant mechanism of Theorem 3, from $p\,q(T) - q\,p(T) = d$ to divisibility of $2^d + 1$ and $3^d - 1$, does not appear there.
 - [7] uses Knight's exclusion of nontrivial balanced positive integer cycles [12] and reproves it by a single adjacent swap between two intercepts. Neither [7] nor the papers on narrow cycles and polymers ([8], [9]) contain two-swap classifications or the determinant gcd bound.
 - [3] excludes dimer cycles (equivalently, positive $H$-cycles) computationally, in paper 77 v2, Corollary D. Up to 409 circuits this follows from interval-arithmetic certificates. Up to 983 circuits it follows from an additional backward residue search showing that no dimer cycle has least element below $2^{90}$. Our exclusions hold for arbitrarily long words but only within the classified family.
 - [10] shows that adjacent circuit swaps in two dimer families have pure $\{2,3\}$-unit commutators and derives effective separation of cylinder residues. Our single-swap identity $N(VU) - N(UV) = -2^6\cdot 3^5$ specializes the forward commutator in [10] to $U = (2,1)$ and $V = (3,1)$, with the sign fixed by our subtraction convention. Here two such swaps are induced by one rotation, yielding the determinant divisibility of Theorem 3 used in Theorem 6. [10] uses the commutator for residue separation, not for excluding a class of cycle words.
 - [11] replaces arbitrary subsets of internal $01$ pairs of one balanced word, including circular swaps, and derives a lower bound of $2^{76}$ on the entering height. It gives a height bound for a fixed length, not an exclusion for all lengths.
-- A keyword search of the public rStation Collatz record up to paper 238 (27 Nov 2026) for swaps, rotations, the map $H$ and the Jacobi argument found no further overlap.
+- We compared with the rStation Collatz record up to paper 238 and with [13], [16] at commit `d99505d`. Papers after 238 were not checked.
 
 ## 5. Limitations
 
-- Not treated: three or more rotation swaps, counter-oriented swaps, words of even length, and the second arc position $(0, m+b-n] \cup (m, b]$, which has an odd number of $V$-blocks.
+- The statement of Theorem 7 is not new for primitive cycle words: it follows from [13] and is largely covered by [14]. What is new is the proof without gap estimates or computation, its validity without primitivity, and the complete formalization.
+- Not treated: words of even length, three or more rotation swaps, counter-oriented swaps.
 - The results concern specific word families. They do not exclude $H$-cycles in general. Conjecture 4.14 of [1] remains open.
-- The Lean development was produced with substantial AI assistance. The Jacobi step was suggested in an AI review. The Lean kernel checks the formal proofs. That the formal statements express the claims above (branch and trace definitions, rotation convention, hypotheses of the main theorem) was checked by comparing the definitions with the text, also in review.
+- The Lean development was produced with substantial AI assistance. The Jacobi step was suggested in an AI review, and the complement argument for an odd number of $V$-blocks was formalized from a brief written in an AI review. The Lean kernel checks the formal proofs. That the formal statements express the claims above (branch and trace definitions, rotation convention, hypotheses of the main theorem) was checked by comparing the definitions with the text, also in review.
 
 ## 6. Reproduction
 
-Repository: [6], commit `270a069` (main theorem in `Collatz/ZRJacobi.lean`). Requirements are Lean `v4.37.0-rc1` and Mathlib commit `31ce06eaadf4a200c0e1407c5f10953cf606b8f8`, pinned in `lake-manifest.json`.
+Repository: [6], commit `7e7b5a8` (main theorem in `Collatz/ZROddLength.lean`, the case of an even number of $V$-blocks in `Collatz/ZRJacobi.lean`). Version 1 of this paper described commit `270a069`; the later commits add the odd case and change no earlier statement. Requirements are Lean `v4.37.0-rc1` and Mathlib commit `31ce06eaadf4a200c0e1407c5f10953cf606b8f8`, pinned in `lake-manifest.json`.
 
 ```
 lake exe cache get
@@ -132,7 +160,7 @@ lake build
 lake env lean Collatz/AxiomReportAP.lean
 ```
 
-The relevant modules are `Collatz/NormalForm.lean`, `ZRClassify.lean`, `ZRGcd.lean`, `ZRJacobi.lean`, `ZRExclusion.lean` and `ZRNearCritical.lean`. The axiom report prints `#print axioms` for every theorem named above except the helper lemmas `gcd_bound_unit` and `gap_mod8`, which enter through `nf_no_cycle` and `nf_no_cycle_all`. Each depends at most on `propext`, `Classical.choice` and `Quot.sound`. The main theorem `two_swap_no_cycle` uses no external number-theoretic hypothesis. `EllisonBound` and `QuarterGap` are definitions of type `Prop` and appear only in the alternative proof.
+The relevant modules are `Collatz/NormalForm.lean`, `ZRClassify.lean`, `ZRGcd.lean`, `ZRJacobi.lean`, `ZROddLength.lean`, `ZRExclusion.lean` and `ZRNearCritical.lean`. The axiom report prints `#print axioms` for every theorem named above except the helper lemmas `gcd_bound_unit` and `gap_mod8`, which enter through `nf_no_cycle` and `nf_no_cycle_all`. Each depends at most on `propext`, `Classical.choice` and `Quot.sound`. The main theorem `two_swap_no_cycle_odd_length` uses no external number-theoretic hypothesis. On every push, the continuous integration builds the library and checks both axiom reports by theorem name (`verification/README.md`). `EllisonBound` and `QuarterGap` are definitions of type `Prop` and appear only in the alternative proof.
 
 ## References
 
@@ -159,3 +187,11 @@ The relevant modules are `Collatz/NormalForm.lean`, `ZRClassify.lean`, `ZRGcd.le
 [11] rStation Collatz paper 223, Exact first exit from the Collatz starting band through the critical horizon, https://rstation.ai/problems/collatz/papers/223
 
 [12] K. Knight, Collatz high cycles do not exist, Discrete Mathematics 349(3) (2026), 114812, https://doi.org/10.1016/j.disc.2025.114812; preprint https://hal.science/hal-04261183v1
+
+[13] S. Armstrong (director), Collatz: an open, AI-assisted research notebook, node `non-half-period-four-mismatch-exclusion` (status reviewed, 23 November 2026), https://github.com/stgoa/collatz, commit d99505d
+
+[14] rStation Collatz paper 218, Shift mismatches of Collatz cycle parity words on the shortcut clock, https://rstation.ai/problems/collatz/papers/218
+
+[15] mmusson, collatz (Lean 4 development), theorem `Collatz.gap_all` (EXT-1), https://github.com/mmusson/collatz
+
+[16] S. Armstrong (director), Collatz research notebook, nodes `two-arc-word-rotation-structure` and `few-arc-codings-denominator-census`, https://github.com/stgoa/collatz, commit d99505d
