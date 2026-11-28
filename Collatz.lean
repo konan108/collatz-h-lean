@@ -48,4 +48,5 @@ import Collatz.WordComplexity
 import Collatz.ZRClassify
 import Collatz.ZRExclusion
 import Collatz.ZRGcd
+import Collatz.ZRJacobi
 import Collatz.ZRNearCritical

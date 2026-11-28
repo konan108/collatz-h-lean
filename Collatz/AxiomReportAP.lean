@@ -16,6 +16,7 @@ import Collatz.ZRExclusion
 import Collatz.ZRNearCritical
 import Collatz.FollowWord
 import Collatz.StairSum
+import Collatz.ZRJacobi
 
 /-!
 Axiom-Bericht für AP2–AP5 (Abstandssatz, Wortfamilie, rationaler Umlauf, Asymptotik).
@@ -175,3 +176,12 @@ open Collatz414
 #check @trace_of_dvd
 #check @z6_iff_stairQ
 #print StairQ
+-- Zwei Rotations-Tausche bedingungslos (ZRJacobi)
+#print axioms not_dvd_two_pow_odd_add_one
+#print axioms nf_no_cycle_all
+#print axioms zr_classified_all
+#print axioms ex_gap_neg
+#print axioms two_swap_no_cycle
+#check @not_dvd_two_pow_odd_add_one
+#check @nf_no_cycle_all
+#check @two_swap_no_cycle
