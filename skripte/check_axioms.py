@@ -6,40 +6,58 @@ Aufruf: check_axioms.py BERICHT.txt QUELLE.lean [BERICHT2.txt QUELLE2.lean ...]
 Fehler (Exit 1), wenn
 - ein Satz von einem Axiom ausserhalb {propext, Classical.choice, Quot.sound} abhaengt
   (insbesondere sorryAx, Lean.ofReduceBool, Lean.trustCompiler),
-- die Zahl der Eintraege nicht der Zahl der `#print axioms`-Zeilen der Quelle entspricht.
+- die ausgegebenen Satznamen (mit Vielfachheit) nicht genau den `#print axioms`-Zeilen
+  der Quelle entsprechen: fehlende, unerwartete und doppelte Eintraege werden gemeldet.
+
+Namen werden ohne das Praefix `Collatz414.` verglichen.
 """
 import os
 import re
 import sys
+from collections import Counter
 
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
-DEP = re.compile(r"^'(.+?)' depends on axioms: \[([^\]]*)\]", re.M | re.S)
-NODEP = re.compile(r"^'(.+?)' does not depend on any axioms", re.M)
+PREFIX = "Collatz414."
+PRINT = re.compile(r"^#print axioms\s+(\S+)", re.M)
+
+
+def norm(name):
+    name = name.strip()
+    return name[len(PREFIX):] if name.startswith(PREFIX) else name
+DEP = re.compile(r"^'([^\n]+?)' depends on axioms: \[([^\]]*)\]", re.M)
+NODEP = re.compile(r"^'([^\n]+?)' does not depend on any axioms", re.M)
+
+
+def check_text(text, src, label="Bericht", source="Quelle"):
+    expected = Counter(norm(n) for n in PRINT.findall(src))
+    found, bad = Counter(), []
+    for m in DEP.finditer(text):
+        found[norm(m.group(1))] += 1
+        axioms = {a.strip() for a in m.group(2).replace("\n", " ").split(",") if a.strip()}
+        extra = axioms - ALLOWED
+        if extra:
+            bad.append(f"{m.group(1)}: {sorted(extra)}")
+    for n in NODEP.findall(text):
+        found[norm(n)] += 1
+    if "sorryAx" in text and not any("sorryAx" in b for b in bad):
+        bad.append("sorryAx kommt in der Ausgabe vor")
+    missing = sorted((expected - found).elements())
+    unexpected = sorted((found - expected).elements())
+    ok = not bad and not missing and not unexpected
+    lines = [f"### {label}",
+             f"- Eintraege: {sum(found.values())} (erwartet {sum(expected.values())} laut {source})",
+             f"- Zulaessige Axiome: {', '.join(sorted(ALLOWED))}"]
+    lines += [f"- VERSTOSS: {b}" for b in bad]
+    lines += [f"- FEHLT: {n}" for n in missing]
+    lines += [f"- UNERWARTET/DOPPELT: {n}" for n in unexpected]
+    lines.append(f"- Ergebnis: {'OK' if ok else 'FEHLER'}")
+    return ok, "\n".join(lines)
 
 
 def check(report, source):
     text = open(report, encoding="utf-8").read()
     src = open(source, encoding="utf-8").read()
-    expected = len(re.findall(r"^#print axioms ", src, re.M))
-    entries, bad = 0, []
-    for m in DEP.finditer(text):
-        entries += 1
-        axioms = {a.strip() for a in m.group(2).replace("\n", " ").split(",") if a.strip()}
-        extra = axioms - ALLOWED
-        if extra:
-            bad.append(f"{m.group(1)}: {sorted(extra)}")
-    entries += len(NODEP.findall(text))
-    if "sorryAx" in text and not any("sorryAx" in b for b in bad):
-        bad.append("sorryAx kommt in der Ausgabe vor")
-    ok = not bad and entries == expected
-    lines = [f"### {os.path.basename(report)}",
-             f"- Eintraege: {entries} (erwartet {expected} laut {source})",
-             f"- Zulaessige Axiome: {', '.join(sorted(ALLOWED))}"]
-    lines += [f"- VERSTOSS: {b}" for b in bad]
-    if entries != expected:
-        lines.append("- FEHLER: Eintragszahl weicht ab")
-    lines.append(f"- Ergebnis: {'OK' if ok else 'FEHLER'}")
-    return ok, "\n".join(lines)
+    return check_text(text, src, os.path.basename(report), source)
 
 
 def main(argv):

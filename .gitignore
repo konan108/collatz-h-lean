@@ -6,6 +6,7 @@ lake-packages/
 # local outputs and archive
 *.txt
 !requirements.txt
+!verification/*.txt
 archiv/
 out/
 
