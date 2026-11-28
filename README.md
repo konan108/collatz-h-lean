@@ -26,11 +26,13 @@ All results use only the axioms `propext`, `Classical.choice` and `Quot.sound`. 
 
 ### Cycle-family exclusions (no hypotheses unless stated)
 
-- **Two co-oriented rotation swaps** (`NormalForm`, `ZRClassify`, `ZRGcd`, `ZRExclusion`, `ZRNearCritical`):
-  - Every cyclic U/V-word (U = B²A, V = B³A) of odd length with an even number of V-blocks, a U-majority and no UUU/VVV, whose rotation differs from it by exactly two disjoint swaps UV → VU, is a normal form "block ℓ is V ⇔ bℓ mod n ∈ (0,b] ∪ (m,m+b]" (`zr2_forward`, `zr2_backward`).
-  - For these words gcd(Δ, N) divides 2^d + 1 and 3^d − 1, where d = n − 2m (`nf_gcd`).
-  - No rotation is an H-cycle if d ∈ {1, 3} (`nf_no_cycle`), and for all admissible m under `EllisonBound` (`nf_no_cycle_ellison'`, `zr5_classified`).
-  - A near-critical subfamily with slope arbitrarily close to 1 is excluded without hypothesis (`zr6_exists`).
+- **Two co-oriented rotation swaps** (`NormalForm`, `ZRClassify`, `ZRGcd`, `ZRJacobi`, `ZRNearCritical`), unconditional:
+  - **Main theorem** (`two_swap_no_cycle`): Let l be a cyclic U/V-word (U = B²A, V = B³A) of odd length with an even number of V-blocks, whose rotation differs from it by exactly two disjoint swaps UV → VU. Then no rotation of the expanded H-word is an H-cycle. No run condition and no gap hypothesis is needed.
+  - Classification (`TwoSwapRot.classify`, `NFParams.twoSwap`): such a word is a rotation of the normal form "block ℓ is V ⇔ bℓ mod n ∈ (0,b] ∪ (m,m+b]"; with a U-majority the parameters are admissible. No UUU/VVV ⇔ n ≤ m + 3b (`NFParams.noRun3_iff`, `zr2_forward`, `zr2_backward`).
+  - gcd(Δ, N) divides 2^d + 1 and 3^d − 1, where d = n − 2m is odd (`nf_gcd`).
+  - Jacobi step (`not_dvd_two_pow_odd_add_one`): Δ ≡ 5 (mod 8) and d odd give Δ ∤ 2^d + 1, since (−2 | Δ) = −1. Hence no admissible normal form is a cycle (`nf_no_cycle_all`). With a V-majority, 3^q > 2^p and no positive cycle exists (`ex_gap_neg`).
+  - A near-critical subfamily with slope arbitrarily close to 1 lies in the class (`zr6_exists`).
+  - Earlier proofs under `EllisonBound` (`nf_no_cycle_ellison'`, `zr5_classified`) are kept but superseded.
 - **Replacements in power words U^k:**
   - one replacement: gcd(S_k, N) = gcd(S_k, dist(N X, N Y)) (`local_gcd`, `local_no_cycle`);
   - two replacements at any distance (`no_two_swap_cycle`);
@@ -58,7 +60,7 @@ Kraft inequality, survivor and forward-minimum counts (`survivor_count_orbits`, 
 1. **StairQ** (equivalently: no positive H-cycle).
    - In the coprime case gcd(p,q) = 1, write z^q = 2 and z^p = 3 in ℤ/Δ. StairQ then says that the 0/1-polynomial of the heights {qx − py} does not vanish at z.
    - Equivalently: it does not lie in the ideal (X^q − 2, X^p − 3) ⊂ ℤ[X].
-   - The two-term case is the swap theorem above. Three or more terms are open.
+   - The two-term case is the gcd bound of the swap theorem above. Three or more terms are open.
 2. **Divergent orbits:** no positive integer has an injective H-orbit.
 
 Two barriers are documented for anyone attacking (1):
