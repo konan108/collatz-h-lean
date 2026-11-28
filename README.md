@@ -33,6 +33,7 @@ All results use only the axioms `propext`, `Classical.choice` and `Quot.sound`. 
   - Jacobi step (`not_dvd_two_pow_odd_add_one`): Δ ≡ 5 (mod 8) and d odd give Δ ∤ 2^d + 1, since (−2 | Δ) = −1. Hence no admissible normal form is a cycle (`nf_no_cycle_all`). With a V-majority, 3^q > 2^p and no positive cycle exists (`ex_gap_neg`).
   - A near-critical subfamily with slope arbitrarily close to 1 lies in the class (`zr6_exists`).
   - Earlier proofs under `EllisonBound` (`nf_no_cycle_ellison'`, `zr5_classified`) are kept but superseded.
+  - Paper: *Two co-oriented rotation swaps in the Yolcu–Aaronson–Heule map: a Lean-verified cycle exclusion*, rStation Collatz paper 242 (accepted), https://rstation.ai/problems/collatz/papers/242
 - **Replacements in power words U^k:**
   - one replacement: gcd(S_k, N) = gcd(S_k, dist(N X, N Y)) (`local_gcd`, `local_no_cycle`);
   - two replacements at any distance (`no_two_swap_cycle`);
