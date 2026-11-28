@@ -1,0 +1,88 @@
+{
+  "titel": "Lean-Verifikation Vermutung 4.14 (Abbildung H)",
+  "stand": "2026-11-28 15:45",
+  "art": "Fortschreibung (Delta) zu LEAN_VERIFIKATION_2026-11-28_1215.json",
+  "toolchain": "leanprover/lean4:v4.37.0-rc1",
+  "mathlib_commit": "31ce06eaadf4a200c0e1407c5f10953cf606b8f8",
+  "anlass": "Bedingungsloser Ausschluss der Zwei-Tausch-Klasse (Jacobi-Schritt, Empfehlung aus KI-Review); Reduktion Schritt 2; Veröffentlichung",
+  "repository": {
+    "url": "https://github.com/konan108/collatz-h-lean",
+    "commit": "270a069",
+    "autor": "konan108",
+    "lizenz": "Apache-2.0",
+    "ci": "Lean Action CI ohne docgen; Lauf #3 (Commit 270a069) grün. Läufe #1/#2 (alter Workflow mit docgen) abgebrochen, nicht relevant"
+  },
+  "build": {
+    "vollbuild": "28.11.2026 nachmittags fehlerfrei (Rückmeldung Nutzer: lake build ist durch)",
+    "collatz_lean": "52 Importe: RunPair, RunBAB, DoubleSwap entfernt; RotBasis, SwapBasis, StairSum, ZRJacobi enthalten",
+    "neue_abhaengigkeit": "Mathlib.NumberTheory.LegendreSymbol.JacobiSymbol (nur ZRJacobi)"
+  },
+  "pruefung": {
+    "axiom_report_AP": "87 Einträge; 85 mit [propext, Classical.choice, Quot.sound], nw_eq_stairSum nur [propext], ctrl_21_4_9_counts ohne Axiome",
+    "verbotene_axiome": "keine (kein sorryAx, kein Lean.ofReduceBool, kein Lean.trustCompiler)",
+    "sorry": 0,
+    "native_decide": 0
+  },
+  "neue_saetze": [
+    {
+      "satz": "Collatz414.not_dvd_two_pow_odd_add_one",
+      "aussage": "D % 8 = 5, d ungerade ⇒ ¬ (D:ℤ) ∣ 2^d + 1 (Jacobi-Symbol (−2|D) = −1)",
+      "hypothesen": []
+    },
+    {
+      "satz": "Collatz414.nf_no_cycle_all",
+      "aussage": "NFParams n b m t L, n ungerade ⇒ keine Rotation von nfWord n b m ist ein H-Zyklus (alle zulässigen m)",
+      "hypothesen": []
+    },
+    {
+      "satz": "Collatz414.zr_classified_all",
+      "aussage": "wie zr5_classified (U-Mehrheit), aber ohne EllisonBound",
+      "hypothesen": []
+    },
+    {
+      "satz": "Collatz414.ex_gap_neg",
+      "aussage": "V-Mehrheit (2·#V ≥ Länge) ⇒ 2^p < 3^q für ex l",
+      "hypothesen": []
+    },
+    {
+      "satz": "Collatz414.two_swap_no_cycle",
+      "aussage": "TwoSwapRot l t a e, Länge ungerade, #V gerade ⇒ ∀ r s, ¬Trace ((ex l).rotate r) s s",
+      "hypothesen": []
+    }
+  ],
+  "entfernt_aus_berichten": {
+    "anzahl": 17,
+    "module": [
+      "RunBAB (bab_*, run_pair_entry_exact, run_pair_stepA)",
+      "DoubleSwap (dsWord-Familie, ds_gcd, no_ds_cycle)"
+    ],
+    "grund": "archiviert; DoubleSwap-Familie ist Spezialfall von two_swap_no_cycle, RunBAB ohne Z6-Beitrag",
+    "hinweis": "alle entfernten Sätze waren hypothesenfrei; Beweise in archiv\\ erhalten"
+  },
+  "ueberholt": [
+    "Collatz414.zr5_classified (EllisonBound) durch zr_classified_all / two_swap_no_cycle",
+    "Collatz414.nf_no_cycle_ellison' (EllisonBound) durch nf_no_cycle_all"
+  ],
+  "zusammenfassung": {
+    "saetze_gesamt": 162,
+    "zaehlweise": "76 (AxiomReport) + 87 (AxiomReportAP) − 1 (no_early_repeat doppelt)",
+    "ohne_hypothese": 136,
+    "davon_unter_StairQ": 1,
+    "davon_unter_RhinBound": 2,
+    "davon_unter_SixthGap": 2,
+    "davon_unter_QuarterGap": 6,
+    "davon_unter_FiveSixthGap": 1,
+    "davon_unter_Gap1720": 1,
+    "davon_unter_EllisonBound": 13,
+    "rechnung": "174 − 17 entfernt + 5 neu = 162; 148 − 17 + 5 = 136 ohne Hypothese; bedingte Sätze unverändert 26",
+    "sorry": 0,
+    "native_decide": 0
+  },
+  "einordnung": "Bedingungslos ausgeschlossene, vollständig klassifizierte Klasse, definiert durch eine Rotationseigenschaft statt durch ein festes Muster. StairQ (Z6) und D4 bleiben offen; Vermutung 4.14 bleibt offen.",
+  "offen": [
+    "StairQ (= Z6), Kernproblem",
+    "D4 (divergente Bahnen), Kernproblem",
+    "Docstring zr6_exists präzisieren",
+    "Komplement-Lage (ungerade V-Anzahl) und drei oder mehr Tausche nicht untersucht"
+  ]
+}

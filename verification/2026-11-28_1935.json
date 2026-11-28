@@ -1,0 +1,82 @@
+{
+  "titel": "Lean-Verifikation Vermutung 4.14 (Abbildung H)",
+  "stand": "2026-11-28 19:35",
+  "art": "Fortschreibung (Delta) zu LEAN_VERIFIKATION_2026-11-28_1545.json",
+  "toolchain": "leanprover/lean4:v4.37.0-rc1",
+  "mathlib_commit": "31ce06eaadf4a200c0e1407c5f10953cf606b8f8",
+  "anlass": "Zwei-Tausch-Ausschluss auf jede ungerade Blocklänge erweitert (Auftrag 'Lean-Formalisierung des Zwei-Tausch-Ausschlusses bei ungerader Blocklänge')",
+  "repository": {
+    "url": "https://github.com/konan108/collatz-h-lean",
+    "commit": "dd95f30",
+    "weg": "Zweig zr-odd-length, nach grünem CI-Lauf #9 per Fast-Forward nach main übernommen",
+    "ci": "Lauf #9 (zr-odd-length, dd95f30) grün"
+  },
+  "build": {
+    "einzelbuild": "lake build Collatz.ZROddLength fehlerfrei (Nutzer)",
+    "vollbuild": "CI-Lauf #9 fehlerfrei",
+    "collatz_lean": "53 Importe (ZROddLength neu)",
+    "lokaler_vortest": "gegen echte Definitionen von NormalForm/ZRClassify/ZRJacobi und Platzhalter gleicher Signatur für gap_cop, rot_gap_dvd, double_diff, UV_N, VU_N; ohne Warnungen"
+  },
+  "pruefung": {
+    "axiom_report_AP": "92 Einträge; alle höchstens [propext, Classical.choice, Quot.sound] (nw_eq_stairSum nur [propext], ctrl_21_4_9_counts ohne Axiome)",
+    "sorry": 0,
+    "native_decide": 0
+  },
+  "neue_saetze": [
+    {
+      "satz": "Collatz414.gcd_bound_d_rev",
+      "aussage": "q ungerade, q·p_T = p·q_T + d, g ∣ 2^p − 3^q, g ∣ 2^p_T + 3^q_T ⇒ g ∣ 2^d + 1 (keine Paritätsbedingung an p)",
+      "hypothesen": []
+    },
+    {
+      "satz": "Collatz414.swap_pair_gcd_rev",
+      "aussage": "Wortform zu gcd_bound_d_rev: A++B = P·UV·Z·UV·Q, B++A = P·VU·Z·VU·Q, q(AB) ungerade, q·p(UVZ) = p·q(UVZ) + d ⇒ gcd(Δ, N(AB)) ∣ 2^d + 1",
+      "hypothesen": []
+    },
+    {
+      "satz": "Collatz414.TwoSwapRot.compl",
+      "aussage": "TwoSwapRot l t a e ⇒ TwoSwapRot ((l.rotate t).map not) ((|l| − t) mod |l|) a e",
+      "hypothesen": []
+    },
+    {
+      "satz": "Collatz414.cnf_no_cycle",
+      "aussage": "NFParamsW n b m t L (ohne 4b < n), n ungerade ⇒ ex (map not (nfBits n b m)) ist kein geschlossener Umlauf; Schnittdeterminante −(n − 2m)",
+      "hypothesen": []
+    },
+    {
+      "satz": "Collatz414.two_swap_no_cycle_odd_length",
+      "aussage": "TwoSwapRot l t a e, |l| ungerade ⇒ ∀ r s, ¬Trace ((ex l).rotate r) s s",
+      "hypothesen": []
+    }
+  ],
+  "hilfsdefinitionen": [
+    "NFParamsW (Normalformparameter ohne 4b < n)",
+    "NFParams.toW",
+    "paramsW_of_inv",
+    "NFParamsW.bits_split, rot_split, mid_length, mid_count u. a.",
+    "count_map_not"
+  ],
+  "zusammenfassung": {
+    "saetze_gesamt": 167,
+    "zaehlweise": "76 (AxiomReport) + 92 (AxiomReportAP) − 1",
+    "ohne_hypothese": 141,
+    "davon_unter_StairQ": 1,
+    "davon_unter_RhinBound": 2,
+    "davon_unter_SixthGap": 2,
+    "davon_unter_QuarterGap": 6,
+    "davon_unter_FiveSixthGap": 1,
+    "davon_unter_Gap1720": 1,
+    "davon_unter_EllisonBound": 13,
+    "sorry": 0,
+    "native_decide": 0
+  },
+  "gegenprobe": "Python: Komplementstruktur [V,U]·Mitte·[V,U]·Rest bzw. [U,V]·… der Rotation und q·p_T − p·q_T = n − 2m für alle 955 zulässigen Normalformen (ohne 4b < n) mit n ≤ 39 bestätigt",
+  "einordnung": "two_swap_no_cycle_odd_length ersetzt two_swap_no_cycle (Paper 242) als stärkste Aussage: nur ungerade Blocklänge, keine Bedingung an V-Parität, Mehrheiten oder Läufe. Offen: gerade Blocklänge, drei oder mehr Tausche, gegenläufige Tausche; StairQ (Z6) und D4.",
+  "offen": [
+    "StairQ (= Z6), Kernproblem",
+    "D4 (divergente Bahnen), Kernproblem",
+    "Zwei Tausche bei gerader Blocklänge",
+    "Einordnung in Paper 242 (v3) oder eigenes Paper",
+    "Docstring zr6_exists präzisieren"
+  ]
+}
