@@ -9,7 +9,10 @@
     "url": "https://github.com/konan108/collatz-h-lean",
     "commit": "dd95f30",
     "weg": "Zweig zr-odd-length, nach grünem CI-Lauf #9 per Fast-Forward nach main übernommen",
-    "ci": "Lauf #9 (zr-odd-length, dd95f30) grün"
+    "ci": {
+      "build": "Lauf #9 (Zweig zr-odd-length, dd95f30) grün, ohne Axiom-Schritte: https://github.com/konan108/collatz-h-lean/actions/runs/46176066084",
+      "axiompruefung": "Lauf #12 (Zweig ci-axiom-report, 9374f41, Lean-Dateien identisch mit dd95f30) grün mit Erzeugung und Prüfung beider Axiom-Berichte, Artefakt angehängt: https://github.com/konan108/collatz-h-lean/actions/runs/46177014838"
+    }
   },
   "build": {
     "einzelbuild": "lake build Collatz.ZROddLength fehlerfrei (Nutzer)",
@@ -18,14 +21,14 @@
     "lokaler_vortest": "gegen echte Definitionen von NormalForm/ZRClassify/ZRJacobi und Platzhalter gleicher Signatur für gap_cop, rot_gap_dvd, double_diff, UV_N, VU_N; ohne Warnungen"
   },
   "pruefung": {
-    "axiom_report_AP": "92 Einträge; alle höchstens [propext, Classical.choice, Quot.sound] (nw_eq_stairSum nur [propext], ctrl_21_4_9_counts ohne Axiome)",
+    "axiom_report_AP": "92 Einträge; alle höchstens [propext, Classical.choice, Quot.sound] (nw_eq_stairSum nur [propext], ctrl_21_4_9_counts ohne Axiome); Ausgabe in verification/axioms_ap_dd95f30.txt",
     "sorry": 0,
     "native_decide": 0
   },
   "neue_saetze": [
     {
       "satz": "Collatz414.gcd_bound_d_rev",
-      "aussage": "q ungerade, q·p_T = p·q_T + d, g ∣ 2^p − 3^q, g ∣ 2^p_T + 3^q_T ⇒ g ∣ 2^d + 1 (keine Paritätsbedingung an p)",
+      "aussage": "p ≠ 0, q ≠ 0, q ungerade, q·p_T = p·q_T + d, g ∣ 2^p − 3^q, g ∣ 2^p_T + 3^q_T ⇒ g ∣ 2^d + 1 (keine Paritätsbedingung an p)",
       "hypothesen": []
     },
     {
@@ -78,5 +81,7 @@
     "Zwei Tausche bei gerader Blocklänge",
     "Einordnung in Paper 242 (v3) oder eigenes Paper",
     "Docstring zr6_exists präzisieren"
-  ]
+  ],
+  "hinweis_hypothesen": "Das Feld 'hypothesen' listet nur externe zahlentheoretische Annahmen (EllisonBound, RhinBound, QuarterGap, StairQ usw.), nicht die gewöhnlichen Voraussetzungen der Sätze.",
+  "externe_pruefung": "ChatGPT, 28.11.2026: Hauptaussage und Beweis ohne Befund bestätigt; Befunde zur CI-Prüfung (nur Anzahl statt Namen verglichen) und zur Nachweisablage am 28.11. abends behoben"
 }

@@ -1,0 +1,307 @@
+'Collatz414.no_early_repeat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz414.wfam_marked_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz414.wfam_rotate_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz414.wfam_window_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz414.wfam_rational_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz414.wfam_rational_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz414.exists_rr_close' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz414.wfam_asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz414.conj414_iff_H_terminates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz414.conj414_iff_no_forward_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz414.trace_eval5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz414.min_cycle_mod5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz414.min_cycle_translation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz414.no_PQ_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz414.no_ABBA_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+@min_cycle_mod5 : ∀ {w : List Bool} {s : ℕ},
+  0 < s →
+    w ≠ [] →
+      Trace w s s →
+        (∀ (w₁ w₂ : List Bool) (z : ℕ), w₁ ++ w₂ = w → Trace w₁ s z → s ≤ z) →
+          ∃ U, w = false :: (U ++ [true]) ∧ eval5 U.reverse (3 * ↑s) = 3 * ↑s + 2
+no_PQ_cycle : ∀ (l : List Bool) {s : ℕ},
+  0 < s →
+    Trace (false :: ((PQword l).reverse ++ [true])) s s →
+      (∀ (w₁ w₂ : List Bool) (z : ℕ), w₁ ++ w₂ = false :: ((PQword l).reverse ++ [true]) → Trace w₁ s z → s ≤ z) → False
+'Collatz414.wpow_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz414.wpow_closed_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz414.wfam_gap_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz414.no_wfam_cycle_ellison' depends on axioms: [propext, Classical.choice, Quot.sound]
+wpow_closed_dvd : ∀ (W T : List Bool) (k : ℕ) {s : ℕ},
+  Trace (wpow W k ++ T) s s →
+    false ∈ wpow W k ++ T →
+      2 ^ pExp (wpow W k ++ T) - 3 ^ qExp (wpow W k ++ T) ∣
+        (3 ^ qExp T - 2 ^ pExp T) * ↑(Nw W) + (2 ^ pExp W - 3 ^ qExp W) * ↑(Nw T)
+wfam_gap_bound : EllisonBound →
+  ∀ (u v : ℕ),
+    3 ^ (9 + 7 * u + 5 * v) < 2 ^ (14 + 11 * u + 8 * v) →
+      0 < (3 ^ (9 + 7 * u) - 2 ^ (14 + 11 * u)) * 51 + 13 * ↑(Nw (tw u)) ∧
+        (3 ^ (9 + 7 * u) - 2 ^ (14 + 11 * u)) * 51 + 13 * ↑(Nw (tw u)) <
+          2 ^ (14 + 11 * u + 8 * v) - 3 ^ (9 + 7 * u + 5 * v)
+no_wfam_cycle_ellison : EllisonBound → ∀ (u v k s : ℕ), ¬Trace ((wfam u v).rotate k) s s
+'Collatz414.db_gcd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz414.no_db_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+db_gcd : ∀ (V : List Bool), (dbS V).gcd (Nw (dbWord V)) ∣ 37
+no_db_cycle : ∀ (V : List Bool) (k s : ℕ), ¬Trace ((dbWord V).rotate k) s s
+'Collatz414.local_gcd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz414.local_no_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz414.le3_gcd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz414.no_le3_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+local_gcd : ∀ (U P X Y Q : List Bool) (k : ℕ),
+  U ≠ [] →
+    1 ≤ k →
+      wpow U k = P ++ X ++ Q →
+        pExp X = pExp Y →
+          qExp X = qExp Y →
+            (geoS (3 ^ qExp U) (2 ^ pExp U) k).gcd (Nw (P ++ Y ++ Q)) =
+              (geoS (3 ^ qExp U) (2 ^ pExp U) k).gcd ((Nw X).dist (Nw Y))
+local_no_cycle : ∀ (U P X Y Q : List Bool) (k : ℕ),
+  U ≠ [] →
+    1 ≤ k →
+      wpow U k = P ++ X ++ Q →
+        pExp X = pExp Y →
+          qExp X = qExp Y →
+            ¬geoS (3 ^ qExp U) (2 ^ pExp U) k ∣ (Nw X).dist (Nw Y) → ∀ (r s : ℕ), ¬Trace ((P ++ Y ++ Q).rotate r) s s
+no_le3_cycle : ∀ (V : List Bool) (j r s : ℕ), ¬Trace ((le3Word V j).rotate r) s s
+'Collatz414.suffix_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz414.not_M_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz414.two_swap_gcd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz414.tsE_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz414.no_two_swap_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+suffix_val : ∀ (X Y : List Bool),
+  X ≠ Y → pExp X = pExp Y → qExp X = qExp Y → ∃ e z, ↑(Nw Y) - ↑(Nw X) = 3 ^ e * z ∧ ¬3 ∣ z ∧ e < qExp X
+two_swap_gcd : ∀ (U V1 V2 : List Bool),
+  U ≠ [] →
+    pExp V1 = pExp U →
+      qExp V1 = qExp U →
+        pExp V2 = pExp U →
+          qExp V2 = qExp U →
+            ∀ (a b : ℕ),
+              (geoS (3 ^ qExp U) (2 ^ pExp U) (a + b + 2)).gcd (Nw (V1 ++ wpow U a ++ V2 ++ wpow U b)) =
+                (geoS (3 ^ qExp U) (2 ^ pExp U) (a + b + 2)).gcd (tsE U V1 V2 a).natAbs
+tsE_ne_zero : ∀ (U V1 V2 : List Bool), V2 ≠ U → pExp V2 = pExp U → qExp V2 = qExp U → ∀ (a : ℕ), tsE U V1 V2 a ≠ 0
+no_two_swap_cycle : ∀ (U V1 V2 : List Bool),
+  U ≠ [] →
+    V1 ≠ U →
+      V2 ≠ U →
+        pExp V1 = pExp U →
+          qExp V1 = qExp U →
+            pExp V2 = pExp U →
+              qExp V2 = qExp U →
+                ∀ (a b : ℕ),
+                  2 * ((↑(Nw V1) - ↑(Nw U)).natAbs + (↑(Nw V2) - ↑(Nw U)).natAbs + 2) ≤ a + b + 2 →
+                    ∀ (r s : ℕ), ¬Trace ((V1 ++ wpow U a ++ V2 ++ wpow U b).rotate r) s s
+'Collatz414.blocks_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz414.blocks_Nw_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+blocks_Nw_ne : ∀ (U : List Bool) (Vs : List (List Bool)),
+  (∀ V ∈ Vs, pExp V = pExp U ∧ qExp V = qExp U) → (∃ V ∈ Vs, V ≠ U) → Nw Vs.flatten ≠ Nw (wpow U Vs.length)
+'Collatz414.gt1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz414.double_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz414.rot_gap_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+@gt1 : ∀ {p q pT qT : ℕ},
+  p ≠ 0 → q ≠ 0 → q * pT = p * qT + 3 → ∀ {g : ℤ}, g ∣ 2 ^ p - 3 ^ q → g ∣ 2 ^ pT + 3 ^ qT → g ∣ 7
+'Collatz414.gcd_bound_d' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz414.swap_pair_gcd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz414.swap_pair_no_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+@gcd_bound_d : ∀ {p q pT qT d : ℕ},
+  p ≠ 0 →
+    q ≠ 0 →
+      Even p →
+        Odd q → p * qT = q * pT + d → ∀ {g : ℤ}, g ∣ 2 ^ p - 3 ^ q → g ∣ 2 ^ pT + 3 ^ qT → g ∣ 2 ^ d + 1 ∧ g ∣ 3 ^ d - 1
+swap_pair_gcd : ∀ (A B P Z Q : List Bool) (d : ℕ),
+  A ++ B = P ++ (Uh ++ Vh) ++ Z ++ (Uh ++ Vh) ++ Q →
+    B ++ A = P ++ (Vh ++ Uh) ++ Z ++ (Vh ++ Uh) ++ Q →
+      Even (pExp (A ++ B)) →
+        Odd (qExp (A ++ B)) →
+          pExp (A ++ B) * qExp (Uh ++ Vh ++ Z) = qExp (A ++ B) * pExp (Uh ++ Vh ++ Z) + d →
+            gcd (2 ^ pExp (A ++ B) - 3 ^ qExp (A ++ B)) ↑(Nw (A ++ B)) ∣ 2 ^ d + 1 ∧
+              gcd (2 ^ pExp (A ++ B) - 3 ^ qExp (A ++ B)) ↑(Nw (A ++ B)) ∣ 3 ^ d - 1
+swap_pair_no_cycle : ∀ (A B P Z Q : List Bool) (d : ℕ),
+  d = 1 ∨ d = 3 →
+    A ++ B = P ++ (Uh ++ Vh) ++ Z ++ (Uh ++ Vh) ++ Q →
+      B ++ A = P ++ (Vh ++ Uh) ++ Z ++ (Vh ++ Uh) ++ Q →
+        Even (pExp (A ++ B)) →
+          Odd (qExp (A ++ B)) →
+            pExp (A ++ B) * qExp (Uh ++ Vh ++ Z) = qExp (A ++ B) * pExp (Uh ++ Vh ++ Z) + d →
+              ∀ (r s : ℕ), ¬Trace ((A ++ B).rotate r) s s
+'Collatz414.params_of_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz414.NFParams.word_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz414.NFParams.word_rot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz414.NFParams.count_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz414.NFParams.count_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz414.nf_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz414.nf_cut_counts_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz414.nf_gcd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz414.nf_no_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz414.ctrl_21_4_9_counts' does not depend on any axioms
+@NFParams.word_split : ∀ {n b m t L : ℕ},
+  NFParams n b m t L → nfWord n b m = [] ++ (Uh ++ Vh) ++ ex (nfMid n b m L) ++ (Uh ++ Vh) ++ ex (nfTail n b m L)
+@NFParams.word_rot : ∀ {n b m t L : ℕ},
+  NFParams n b m t L →
+    ex (List.drop t (nfBits n b m)) ++ ex (List.take t (nfBits n b m)) =
+      [] ++ (Vh ++ Uh) ++ ex (nfMid n b m L) ++ (Vh ++ Uh) ++ ex (nfTail n b m L)
+@nf_det : ∀ {n b m t L : ℕ},
+  NFParams n b m t L →
+    pExp (nfWord n b m) * qExp (Uh ++ Vh ++ ex (nfMid n b m L)) =
+      qExp (nfWord n b m) * pExp (Uh ++ Vh ++ ex (nfMid n b m L)) + (n - 2 * m)
+@nf_cut_counts_det : ∀ {n b m t L : ℕ},
+  NFParams n b m t L →
+    (List.take L (nfBits n b m)).length = L ∧
+      List.count true (List.take L (nfBits n b m)) = 2 * (b * L / n) + 1 ∧
+        List.count true (nfBits n b m) = 2 * b ∧
+          (↑n - 2 * ↑b) * (2 * ↑(b * L / n) + 1) - 2 * ↑b * (↑L - (2 * ↑(b * L / n) + 1)) = ↑n - 2 * ↑m
+nf_gcd : ∀ (n b m : ℕ),
+  0 < b →
+    4 * b < n →
+      b + 1 ≤ m →
+        2 * m < n →
+          n % 2 = 1 →
+            b.Coprime n →
+              gcd (2 ^ pExp (nfWord n b m) - 3 ^ qExp (nfWord n b m)) ↑(Nw (nfWord n b m)) ∣ 2 ^ (n - 2 * m) + 1 ∧
+                gcd (2 ^ pExp (nfWord n b m) - 3 ^ qExp (nfWord n b m)) ↑(Nw (nfWord n b m)) ∣ 3 ^ (n - 2 * m) - 1
+nf_no_cycle : ∀ (n b m : ℕ),
+  0 < b →
+    4 * b < n →
+      b + 1 ≤ m →
+        2 * m < n → b.Coprime n → n - 2 * m = 1 ∨ n - 2 * m = 3 → ∀ (r s : ℕ), ¬Trace ((nfWord n b m).rotate r) s s
+'Collatz414.SwapData.exists_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz414.SwapData.classify_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz414.TwoSwapRot.classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz414.TwoSwapRot.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz414.TwoSwapRot.rotate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz414.NFParams.twoSwap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz414.NFParams.noRun3_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz414.NFParams.m_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz414.NFParams.offset_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz414.zr2_forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz414.zr2_backward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz414.ctrl_23_5_8_noRun3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz414.ctrl_23_5_7_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TwoSwapRot.classify : ∀ {l : List Bool} {t a e : ℕ},
+  TwoSwapRot l t a e →
+    l.length % 2 = 1 →
+      List.count true l % 2 = 0 →
+        ∃ b m,
+          ∃ r < l.length,
+            b < l.length ∧
+              b * t % l.length = 1 ∧
+                b + 1 ≤ m ∧ 2 * m < l.length ∧ l.rotate r = nfBits l.length b m ∧ List.count true l = 2 * b
+@NFParams.noRun3_iff : ∀ {n b m t L : ℕ}, NFParams n b m t L → (NoRun3 (nfBits n b m) ↔ n ≤ m + 3 * b)
+@NFParams.m_unique : ∀ {n b m t L : ℕ},
+  NFParams n b m t L → ∀ {m' L' : ℕ}, NFParams n b m' t L' → ∀ {r : ℕ}, (nfBits n b m).rotate r = nfBits n b m' → m = m'
+@NFParams.offset_unique : ∀ {n b m t L : ℕ},
+  NFParams n b m t L → n % 2 = 1 → ∀ {t' a e : ℕ}, TwoSwapRot (nfBits n b m) t' a e → t' = t
+@zr2_forward : ∀ {l : List Bool} {t a e : ℕ},
+  TwoSwapRot l t a e →
+    l.length % 2 = 1 →
+      List.count true l % 2 = 0 →
+        2 * List.count true l < l.length →
+          NoRun3 l →
+            ∃ b m,
+              ∃ r < l.length,
+                b * t % l.length = 1 ∧
+                  4 * b < l.length ∧
+                    l.length < 6 * b ∧
+                      b + 1 ≤ m ∧ l.length ≤ m + 3 * b ∧ 2 * m < l.length ∧ l.rotate r = nfBits l.length b m
+@zr2_backward : ∀ {n b m t L : ℕ},
+  NFParams n b m t L →
+    n ≤ m + 3 * b →
+      NoRun3 (nfBits n b m) ∧ TwoSwapRot (nfBits n b m) t 0 L ∧ List.count true (nfBits n b m) = 2 * b ∧ n < 6 * b
+'Collatz414.nf_no_cycle_quarter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz414.nf_no_cycle_ellison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz414.nf_no_cycle_ellison'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz414.zr5_classified' depends on axioms: [propext, Classical.choice, Quot.sound]
+nf_no_cycle_quarter : QuarterGap 9 →
+  ∀ {n b m t L : ℕ}, NFParams n b m t L → n % 2 = 1 → ∀ (r s : ℕ), ¬Trace ((nfWord n b m).rotate r) s s
+nf_no_cycle_ellison' : EllisonBound →
+  ∀ (n b m : ℕ),
+    0 < b →
+      4 * b < n → b + 1 ≤ m → 2 * m < n → n % 2 = 1 → b.Coprime n → ∀ (r s : ℕ), ¬Trace ((nfWord n b m).rotate r) s s
+zr5_classified : EllisonBound →
+  ∀ {l : List Bool} {t a e : ℕ},
+    TwoSwapRot l t a e →
+      l.length % 2 = 1 →
+        List.count true l % 2 = 0 → 2 * List.count true l < l.length → ∀ (r s : ℕ), ¬Trace ((ex l).rotate r) s s
+'Collatz414.zR_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz414.zR_exists_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz414.zR_exists_coprime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz414.zr6_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz414.zr6_params' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz414.zr6_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+@zR_window : ∀ {n b : ℕ}, 1 < zR n b → zR n b ≤ 101 / 100 → 4 * b < n ∧ n + 3 ≤ 6 * b
+zr6_params : ∀ (K N : ℕ),
+  ∃ n b,
+    n % 2 = 1 ∧
+      b.Coprime n ∧
+        N ≤ n ∧
+          4 * b < n ∧
+            n + 3 ≤ 6 * b ∧
+              3 ^ (5 * n + 4 * b) < 2 ^ (8 * n + 6 * b) ∧
+                K * (2 ^ (8 * n + 6 * b) - 3 ^ (5 * n + 4 * b)) < 2 ^ (8 * n + 6 * b)
+zr6_exists : ∀ (K N : ℕ),
+  ∃ n b,
+    n % 2 = 1 ∧
+      b.Coprime n ∧
+        N ≤ n ∧
+          4 * b < n ∧
+            n + 3 ≤ 6 * b ∧
+              b + 1 ≤ (n - 3) / 2 ∧
+                n ≤ (n - 3) / 2 + 3 * b ∧
+                  n - 2 * ((n - 3) / 2) = 3 ∧
+                    pExp (nfWord n b ((n - 3) / 2)) = 8 * n + 6 * b ∧
+                      qExp (nfWord n b ((n - 3) / 2)) = 5 * n + 4 * b ∧
+                        3 ^ (5 * n + 4 * b) < 2 ^ (8 * n + 6 * b) ∧
+                          K * (2 ^ (8 * n + 6 * b) - 3 ^ (5 * n + 4 * b)) < 2 ^ (8 * n + 6 * b) ∧
+                            List.count true (nfBits n b ((n - 3) / 2)) = 2 * b ∧
+                              NoRun3 (nfBits n b ((n - 3) / 2)) ∧
+                                ∀ (r s : ℕ), ¬Trace ((nfWord n b ((n - 3) / 2)).rotate r) s s
+'Collatz414.eq_of_common_follow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz414.height_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz414.fq_b_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz414.fq_Q_fix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz414.fq_no_cycle_quarter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz414.fq_no_cycle_ellison' depends on axioms: [propext, Classical.choice, Quot.sound]
+@eq_of_common_follow : ∀ {F : List Bool} {x y u v : ℕ}, Trace F x u → Trace F y v → x.dist y < 2 ^ pExp F → x = y
+height_bound : QuarterGap 9 →
+  ∀ {l : List Bool},
+    l ≠ [] →
+      9 ≤ pExp (ex l) →
+        ∀ {x : ℕ}, Trace (ex l) x x → x ^ 4 ≤ l.length ^ 4 * 2 ^ (pExp (ex l) + 4 * ((l.length + 7) / 8))
+@fq_b_ge : ∀ {a b H : ℕ}, 20 ≤ H → 3 ^ (19 * a + 17 * b + 12 * H) < 2 ^ (30 * a + 27 * b + 19 * H) → 2 * a + 7 ≤ b
+fq_Q_fix : ∀ (x : ℕ), ¬Trace (ex fqQ) x x
+fq_no_cycle_quarter : QuarterGap 9 →
+  ∀ (a b h r s : ℕ), 20 ≤ a → 20 ≤ b → h = 8 ∨ h = 9 ∨ h = 10 → ¬Trace ((fqWord a b h).rotate r) s s
+fq_no_cycle_ellison : EllisonBound →
+  ∀ (a b h r s : ℕ), 20 ≤ a → 20 ≤ b → h = 8 ∨ h = 9 ∨ h = 10 → ¬Trace ((fqWord a b h).rotate r) s s
+'Collatz414.nw_eq_stairSum' depends on axioms: [propext]
+'Collatz414.no_cycle_of_stairQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz414.trace_of_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz414.stairQ_of_noCycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz414.z6_iff_stairQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+nw_eq_stairSum : ∀ (w : List Bool), Nw w = stairSum w
+no_cycle_of_stairQ : StairQ → ∀ {w : List Bool} {s : ℕ}, w ≠ [] → 0 < s → ¬Trace w s s
+@trace_of_dvd : ∀ {w : List Bool},
+  false ∈ w →
+    3 ^ qExp w < 2 ^ pExp w →
+      2 ^ pExp w - 3 ^ qExp w ∣ Nw w → Trace w (Nw w / (2 ^ pExp w - 3 ^ qExp w)) (Nw w / (2 ^ pExp w - 3 ^ qExp w))
+z6_iff_stairQ : (∀ (w : List Bool) (s : ℕ), w ≠ [] → 0 < s → ¬Trace w s s) ↔ StairQ
+def Collatz414.StairQ : Prop :=
+∀ (w : List Bool), false ∈ w → 3 ^ qExp w < 2 ^ pExp w → ¬2 ^ pExp w - 3 ^ qExp w ∣ stairSum w
+'Collatz414.not_dvd_two_pow_odd_add_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz414.nf_no_cycle_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz414.zr_classified_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz414.ex_gap_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz414.two_swap_no_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+@not_dvd_two_pow_odd_add_one : ∀ {D : ℕ}, D % 8 = 5 → ∀ {d : ℕ}, d % 2 = 1 → ¬↑D ∣ 2 ^ d + 1
+@nf_no_cycle_all : ∀ {n b m t L : ℕ}, NFParams n b m t L → n % 2 = 1 → ∀ (r s : ℕ), ¬Trace ((nfWord n b m).rotate r) s s
+@two_swap_no_cycle : ∀ {l : List Bool} {t a e : ℕ},
+  TwoSwapRot l t a e → l.length % 2 = 1 → List.count true l % 2 = 0 → ∀ (r s : ℕ), ¬Trace ((ex l).rotate r) s s
+'Collatz414.gcd_bound_d_rev' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz414.swap_pair_gcd_rev' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz414.TwoSwapRot.compl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz414.cnf_no_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz414.two_swap_no_cycle_odd_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+@cnf_no_cycle : ∀ {n b m t L : ℕ},
+  NFParamsW n b m t L → n % 2 = 1 → ∀ (s : ℕ), ¬Trace (ex (List.map not (nfBits n b m))) s s
+@two_swap_no_cycle_odd_length : ∀ {l : List Bool} {t a e : ℕ},
+  TwoSwapRot l t a e → l.length % 2 = 1 → ∀ (r s : ℕ), ¬Trace ((ex l).rotate r) s s

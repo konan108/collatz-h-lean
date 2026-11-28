@@ -9,7 +9,7 @@ lake env lean Collatz/AxiomReport.lean
 lake env lean Collatz/AxiomReportAP.lean
 ```
 
-`skripte/check_axioms.py` fails the run if any reported theorem depends on an axiom other than `propext`, `Classical.choice` and `Quot.sound` (in particular `sorryAx`, `Lean.ofReduceBool`, `Lean.trustCompiler`), or if the number of entries differs from the number of `#print axioms` lines in the report file. The raw output is attached to each run as the artifact `axiom-report-<commit>`, and a summary appears on the run page.
+`skripte/check_axioms.py` fails the run if any reported theorem depends on an axiom other than `propext`, `Classical.choice` and `Quot.sound` (in particular `sorryAx`, `Lean.ofReduceBool`, `Lean.trustCompiler`), or if the reported theorem names (with multiplicity) differ from the `#print axioms` lines in the report file. Missing, unexpected and duplicate entries are listed. `skripte/test_check_axioms.py` runs as a regression test before every build. The raw output is attached to each run as the artifact `axiom-report-<commit>`, and a summary appears on the run page.
 
 A green run on a commit therefore certifies: the full build succeeds, and every theorem in the axiom reports uses only the three standard axioms. External inputs (`EllisonBound`, `RhinBound`, `QuarterGap`, `StairQ`, …) appear only as visible hypotheses of type `Prop`.
 
