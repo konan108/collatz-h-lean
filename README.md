@@ -32,6 +32,7 @@ All results use only the axioms `propext`, `Classical.choice` and `Quot.sound`. 
   - gcd(Δ, N) divides 2^d + 1 and 3^d − 1, where d = n − 2m is odd (`nf_gcd`).
   - Jacobi step (`not_dvd_two_pow_odd_add_one`): Δ ≡ 5 (mod 8) and d odd give Δ ∤ 2^d + 1, since (−2 | Δ) = −1. Hence no admissible normal form is a cycle (`nf_no_cycle_all`). With a V-majority, 3^q > 2^p and no positive cycle exists (`ex_gap_neg`).
   - A near-critical subfamily with slope arbitrarily close to 1 lies in the class (`zr6_exists`).
+  - **Extension to every odd block length** (`ZROddLength`, `two_swap_no_cycle_odd_length`): the parity of the V-count is no longer needed. For an odd V-count, the block complement of the rotation, compared with the inverse rotation, again has exactly two swaps UV → VU; its normal form may have a V-majority (`NFParamsW`, no 4b < n), the cut determinant changes sign, and Δ ∣ 2^(n−2m) + 1 follows from q odd alone (`gcd_bound_d_rev`, `cnf_no_cycle`). Not yet part of paper 242.
   - Earlier proofs under `EllisonBound` (`nf_no_cycle_ellison'`, `zr5_classified`) are kept but superseded.
   - Paper: *Two co-oriented rotation swaps in the Yolcu–Aaronson–Heule map: a Lean-verified cycle exclusion*, rStation Collatz paper 242 (accepted), https://rstation.ai/problems/collatz/papers/242
 - **Replacements in power words U^k:**
