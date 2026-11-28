@@ -6,7 +6,8 @@ This folder is the canonical source for all manuscripts written about this libra
 
 | File | Content |
 |---|---|
-| `rstation-242-v2.md` | Manuscript, version 2 of rStation Collatz paper 242 (LaTeX math, no front matter). Relates the result to Armstrong's four-mismatch theorem and rStation 218 and adds the case of an odd number of V-blocks (Lean commit 7e7b5a8). |
+| `rstation-242-v2.md` | Manuscript, version 2 of rStation Collatz paper 242: review items from v1 and the corrected relation to Armstrong's theorems and rStation 218. The odd-V extension was moved to a separate paper at the reviewer's request. |
+| `rstation-oddv-v1.md`, `rstation-oddv-v1-abstract.md` | Separate paper: two rotation swaps with an odd number of V-blocks (complement argument, Lean module `ZROddLength`). Not yet submitted. |
 | `rstation-242-v2-abstract.md` | Abstract for the metadata field of version 2 |
 | `archive/rstation-242-v1-draft.md` | Last local draft before the v1 submission. The published v1 on rStation is authoritative. |
 
