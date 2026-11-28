@@ -28,7 +28,7 @@ All results use only the axioms `propext`, `Classical.choice` and `Quot.sound`. 
 
 - **Two co-oriented rotation swaps** (`NormalForm`, `ZRClassify`, `ZRGcd`, `ZRJacobi`, `ZRNearCritical`), unconditional:
   - **Main theorem** (`two_swap_no_cycle`): Let l be a cyclic U/V-word (U = B²A, V = B³A) of odd length with an even number of V-blocks, whose rotation differs from it by exactly two disjoint swaps UV → VU. Then no rotation of the expanded H-word is an H-cycle. No run condition and no gap hypothesis is needed.
-  - Classification (`TwoSwapRot.classify`, `NFParams.twoSwap`): such a word is a rotation of the normal form "block ℓ is V ⇔ bℓ mod n ∈ (0,b] ∪ (m,m+b]"; with a U-majority the parameters are admissible. No UUU/VVV ⇔ n ≤ m + 3b (`NFParams.noRun3_iff`, `zr2_forward`, `zr2_backward`).
+  - Classification (`TwoSwapRot.classify`, `NFParams.twoSwap`): such a word is a rotation of the normal form "block ℓ is V ⇔ bℓ mod n ∈ (0,b] ∪ (m,m+b]"; with a U-majority the parameters are admissible (4b < n). For admissible parameters: no UUU/VVV ⇔ n ≤ m + 3b (`NFParams.noRun3_iff`, `zr2_forward`, `zr2_backward`).
   - gcd(Δ, N) divides 2^d + 1 and 3^d − 1, where d = n − 2m is odd (`nf_gcd`).
   - Jacobi step (`not_dvd_two_pow_odd_add_one`): Δ ≡ 5 (mod 8) and d odd give Δ ∤ 2^d + 1, since (−2 | Δ) = −1. Hence no admissible normal form is a cycle (`nf_no_cycle_all`). With a V-majority, 3^q > 2^p and no positive cycle exists (`ex_gap_neg`).
   - A near-critical subfamily with slope arbitrarily close to 1 lies in the class (`zr6_exists`).
