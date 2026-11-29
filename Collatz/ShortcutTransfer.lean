@@ -287,7 +287,8 @@ theorem psum_append (u v : List Bool) :
     simp only [List.cons_append, psum, ih, List.count_append, List.length_cons]
     ring
 
-/-- Rotation verschiebt die Positionssumme um −h·q (mod p), exakt: S(PQ) + p·c(P) = S(QP) + |P|·q. -/
+/-- Rotation verschiebt die Positionssumme um −h·q (mod p), exakt:
+S(PQ) + p·c(P) = S(QP) + |P|·q. -/
 theorem psum_swap (P Q : List Bool) :
     psum (P ++ Q) + (P ++ Q).length * P.count true =
       psum (Q ++ P) + P.length * (P ++ Q).count true := by
