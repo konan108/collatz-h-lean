@@ -112,7 +112,12 @@ theorem ex_injective : ∀ {l l' : List Bool}, ex l = ex l' → l = l'
   | [], c :: l', h => by cases c <;> simp [ex, Uh, Vh] at h
   | c :: l, [], h => by cases c <;> simp [ex, Uh, Vh] at h
   | c :: l, c' :: l', h => by
-    cases c <;> cases c' <;> simp [ex_cons, Uh, Vh] at h ⊢ <;> exact ex_injective h
+    rw [ex_cons, ex_cons] at h
+    cases c <;> cases c'
+    · rw [ex_injective (List.append_cancel_left h)]
+    · exact absurd (congrArg (List.getD · 2 false) h) (by simp [Uh, Vh])
+    · exact absurd (congrArg (List.getD · 2 false) h) (by simp [Uh, Vh])
+    · rw [ex_injective (List.append_cancel_left h)]
 
 /-! ### AP1: die beiden Kontexte auf Blockebene -/
 
@@ -224,17 +229,18 @@ theorem cB_pos (c : Bool) : 0 < cB c := by
   cases c <;> norm_num [cB]
 
 theorem block_real {c : Bool} {x m : ℕ} (hm : Trace (if c then Vh else Uh) x m) (hx : 0 < x) :
-    (2:ℝ) ^ pExp (if c then Vh else Uh) * m = 3 ^ qExp (if c then Vh else Uh) * x * (1 + cB c / x) := by
-  have hxr : (0:ℝ) < x := by exact_mod_cast hx
+    (2 : ℝ) ^ pExp (if c then Vh else Uh) * m =
+      3 ^ qExp (if c then Vh else Uh) * x * (1 + cB c / x) := by
+  have hxr : (0 : ℝ) < x := by exact_mod_cast hx
   cases c
   · simp only [Bool.false_eq_true, ↓reduceIte] at hm ⊢
-    have e1 : (256:ℝ) * m = 3 * (81 * x + 17) := by exact_mod_cast (trace_Uh hm).1
+    have e1 : (256 : ℝ) * m = 3 * (81 * x + 17) := by exact_mod_cast (trace_Uh hm).1
     rw [show pExp Uh = 8 from rfl, show qExp Uh = 5 from rfl]
     simp only [cB, Bool.false_eq_true, ↓reduceIte]
     field_simp
     linarith
   · simp only [↓reduceIte] at hm ⊢
-    have e1 : (2048:ℝ) * m = 3 * (729 * x + 217) := by exact_mod_cast (trace_Vh hm).1
+    have e1 : (2048 : ℝ) * m = 3 * (729 * x + 217) := by exact_mod_cast (trace_Vh hm).1
     rw [show pExp Vh = 11 from rfl, show qExp Vh = 7 from rfl]
     simp only [cB, ↓reduceIte]
     field_simp
@@ -246,8 +252,8 @@ theorem blocks_of_trace : ∀ (l : List Bool) {x y : ℕ}, Trace (ex l) x y → 
       (∀ i < l.length, Trace (ex (l.take i)) x (zs.getD i 0) ∧ 0 < zs.getD i 0 ∧
         (l.getD i false = false → zs.getD i 0 % 768 = 63) ∧
         (l.getD i false = true → zs.getD i 0 % 6144 = 2559)) ∧
-      (2:ℝ) ^ pExp (ex l) * y =
-        3 ^ qExp (ex l) * x * (List.zipWith (fun c (z : ℕ) => 1 + cB c / (z:ℝ)) l zs).prod
+      (2 : ℝ) ^ pExp (ex l) * y =
+        3 ^ qExp (ex l) * x * (List.zipWith (fun c (z : ℕ) => 1 + cB c / (z : ℝ)) l zs).prod
   | [], x, y, h, _, _ => by
     have hxy : x = y := h
     subst hxy
@@ -281,8 +287,9 @@ theorem blocks_of_trace : ∀ (l : List Bool) {x y : ℕ}, Trace (ex l) x y → 
         exact trace_append.mpr ⟨m, hm, t1⟩
     · rw [ex_cons, pExp_append, qExp_append, pow_add, pow_add, List.zipWith_cons_cons,
         List.prod_cons]
-      linear_combination (2:ℝ) ^ pExp (if c then Vh else Uh) * hprod +
-        ((3:ℝ) ^ qExp (ex l) * (List.zipWith (fun c (z : ℕ) => 1 + cB c / (z:ℝ)) l zs).prod) * hid
+      linear_combination (2 : ℝ) ^ pExp (if c then Vh else Uh) * hprod +
+        ((3 : ℝ) ^ qExp (ex l) *
+          (List.zipWith (fun c (z : ℕ) => 1 + cB c / (z : ℝ)) l zs).prod) * hid
 
 /-! ### AP1: vom Produkt zur Masse -/
 
@@ -310,7 +317,7 @@ theorem prod_one_add_lt_exp : ∀ {ts : List ℝ}, (∀ t ∈ ts, 0 < t) → ts 
       _ ≤ Real.exp t * Real.exp ts.sum := mul_le_mul_of_nonneg_left hle (Real.exp_pos t).le
 
 theorem zip_sum_eq : ∀ (l : List Bool) (zs : List ℕ), zs.length = l.length →
-    (List.zipWith (fun c (z : ℕ) => cB c / (z:ℝ)) l zs).sum =
+    (List.zipWith (fun c (z : ℕ) => cB c / (z : ℝ)) l zs).sum =
       ∑ i ∈ Finset.range l.length, cB (l.getD i false) / ((zs.getD i 0 : ℕ) : ℝ)
   | [], _, _ => by simp
   | _ :: _, [], h => by simp at h
@@ -322,12 +329,13 @@ theorem zip_sum_eq : ∀ (l : List Bool) (zs : List ℕ), zs.length = l.length �
 /-- 9Λ < Σ 9 c_i / z_i für einen positiven Zyklus über `ex l` (l ≠ []). -/
 theorem lam_lt_mass {l : List Bool} (hl : l ≠ []) {y : ℕ} (hy : 0 < y)
     (zs : List ℕ) (hlen : zs.length = l.length) (hpos : ∀ i < l.length, 0 < zs.getD i 0)
-    (hprod : (2:ℝ) ^ pExp (ex l) * y =
-      3 ^ qExp (ex l) * y * (List.zipWith (fun c (z : ℕ) => 1 + cB c / (z:ℝ)) l zs).prod) :
+    (hprod : (2 : ℝ) ^ pExp (ex l) * y =
+      3 ^ qExp (ex l) * y * (List.zipWith (fun c (z : ℕ) => 1 + cB c / (z : ℝ)) l zs).prod) :
     9 * ((pExp (ex l) : ℝ) * Real.log 2 - (qExp (ex l) : ℝ) * Real.log 3) <
       9 * ∑ i ∈ Finset.range l.length, cB (l.getD i false) / ((zs.getD i 0 : ℕ) : ℝ) := by
-  set ts := List.zipWith (fun c (z : ℕ) => cB c / (z:ℝ)) l zs with hts
-  have hmap : List.zipWith (fun c (z : ℕ) => 1 + cB c / (z:ℝ)) l zs = ts.map (fun t => 1 + t) := by
+  set ts := List.zipWith (fun c (z : ℕ) => cB c / (z : ℝ)) l zs with hts
+  have hmap : List.zipWith (fun c (z : ℕ) => 1 + cB c / (z : ℝ)) l zs =
+      ts.map (fun t => 1 + t) := by
     rw [hts, List.map_zipWith]
   have htpos : ∀ t ∈ ts, 0 < t := by
     intro t ht
@@ -347,8 +355,8 @@ theorem lam_lt_mass {l : List Bool} (hl : l ≠ []) {y : ℕ} (hy : 0 < y)
     simp only [List.length_zipWith, List.length_nil] at this
     have : 0 < l.length := List.length_pos_iff.mpr hl
     omega
-  have hyr : (0:ℝ) < y := by exact_mod_cast hy
-  have h2 : (2:ℝ) ^ pExp (ex l) = 3 ^ qExp (ex l) * (ts.map (fun t => 1 + t)).prod := by
+  have hyr : (0 : ℝ) < y := by exact_mod_cast hy
+  have h2 : (2 : ℝ) ^ pExp (ex l) = 3 ^ qExp (ex l) * (ts.map (fun t => 1 + t)).prod := by
     rw [← hmap]
     have := hprod
     field_simp at this ⊢
@@ -429,7 +437,7 @@ theorem sum_le_sum_range_card (f : ℕ → ℝ) (hf : Antitone f) (T : Finset �
 
 theorem sum_inv_le_progression (S : Finset ℕ) {a M : ℕ} (hM : 0 < M) (ha : 0 < a)
     (hS : ∀ s ∈ S, s % M = a) :
-    ∑ s ∈ S, (1:ℝ) / s ≤ ∑ r ∈ Finset.range S.card, (1:ℝ) / (a + M * r) := by
+    ∑ s ∈ S, (1 : ℝ) / s ≤ ∑ r ∈ Finset.range S.card, (1 : ℝ) / (a + M * r) := by
   have key : ∀ s ∈ S, s = a + M * (s / M) := by
     intro s hs
     have := Nat.mod_add_div s M
@@ -439,34 +447,34 @@ theorem sum_inv_le_progression (S : Finset ℕ) {a M : ℕ} (hM : 0 < M) (ha : 0
     intro s hs t ht h
     simp only at h
     rw [key s hs, key t ht, h]
-  have hanti : Antitone (fun r : ℕ => (1:ℝ) / (a + M * r)) := by
+  have hanti : Antitone (fun r : ℕ => (1 : ℝ) / (a + M * r)) := by
     intro x y hxy
-    have hx : (0:ℝ) < a + M * x := by positivity
+    have hx : (0 : ℝ) < a + M * x := by positivity
     apply one_div_le_one_div_of_le hx
-    have : (x:ℝ) ≤ y := by exact_mod_cast hxy
-    have hM' : (0:ℝ) ≤ M := by positivity
+    have : (x : ℝ) ≤ y := by exact_mod_cast hxy
+    have hM' : (0 : ℝ) ≤ M := by positivity
     nlinarith
-  calc ∑ s ∈ S, (1:ℝ) / s = ∑ s ∈ S, (1:ℝ) / ((a:ℝ) + M * ((s / M : ℕ) : ℝ)) := by
+  calc ∑ s ∈ S, (1 : ℝ) / s = ∑ s ∈ S, (1 : ℝ) / ((a : ℝ) + M * ((s / M : ℕ) : ℝ)) := by
         apply Finset.sum_congr rfl
         intro s hs
         conv_lhs => rw [key s hs]
         push_cast
         ring
-    _ = ∑ t ∈ S.image (fun s => s / M), (1:ℝ) / ((a:ℝ) + M * (t : ℝ)) :=
-        (Finset.sum_image (f := fun t : ℕ => (1:ℝ) / ((a:ℝ) + M * (t : ℝ))) hinj).symm
-    _ ≤ ∑ r ∈ Finset.range (S.image (fun s => s / M)).card, (1:ℝ) / ((a:ℝ) + M * (r : ℝ)) :=
+    _ = ∑ t ∈ S.image (fun s => s / M), (1 : ℝ) / ((a : ℝ) + M * (t : ℝ)) :=
+        (Finset.sum_image (f := fun t : ℕ => (1 : ℝ) / ((a : ℝ) + M * (t : ℝ))) hinj).symm
+    _ ≤ ∑ r ∈ Finset.range (S.image (fun s => s / M)).card, (1 : ℝ) / ((a : ℝ) + M * (r : ℝ)) :=
         sum_le_sum_range_card _ hanti _
-    _ = ∑ r ∈ Finset.range S.card, (1:ℝ) / ((a:ℝ) + M * (r : ℝ)) := by
+    _ = ∑ r ∈ Finset.range S.card, (1 : ℝ) / ((a : ℝ) + M * (r : ℝ)) := by
         rw [Finset.card_image_of_injOn hinj]
 
 theorem log_succ_sub_le (k : ℕ) :
-    1 / ((k:ℝ) + 2) ≤ Real.log ((k:ℝ) + 2) - Real.log ((k:ℝ) + 1) := by
-  have h1 : (0:ℝ) < (k:ℝ) + 1 := by positivity
-  have h2 : (0:ℝ) < (k:ℝ) + 2 := by positivity
+    1 / ((k : ℝ) + 2) ≤ Real.log ((k : ℝ) + 2) - Real.log ((k : ℝ) + 1) := by
+  have h1 : (0 : ℝ) < (k : ℝ) + 1 := by positivity
+  have h2 : (0 : ℝ) < (k : ℝ) + 2 := by positivity
   rw [← Real.log_div h2.ne' h1.ne']
   have := Real.one_sub_inv_le_log_of_pos (div_pos h2 h1)
   rw [inv_div] at this
-  have e : 1 - ((k:ℝ) + 1) / ((k:ℝ) + 2) = 1 / ((k:ℝ) + 2) := by field_simp; ring
+  have e : 1 - ((k : ℝ) + 1) / ((k : ℝ) + 2) = 1 / ((k : ℝ) + 2) := by field_simp; ring
   linarith
 
 /-- Erster Summand und harmonischer Rest getrennt:
@@ -475,52 +483,53 @@ theorem progression_bound (a M : ℝ) (ha : 0 < a) (hM : 0 < M) (N : ℕ) :
     ∑ r ∈ Finset.range N, 1 / (a + M * r) ≤ 1 / a + 1 / (a + M) + Real.log N / M := by
   have hb1 : 0 < 1 / (a + M) := by positivity
   have aux : ∀ k : ℕ, ∑ r ∈ Finset.range (k + 2), 1 / (a + M * r) ≤
-      1 / a + 1 / (a + M) + Real.log ((k:ℝ) + 1) / M := by
+      1 / a + 1 / (a + M) + Real.log ((k : ℝ) + 1) / M := by
     intro k
     induction k with
     | zero => simp [Finset.sum_range_succ]
     | succ k ih =>
       rw [Finset.sum_range_succ]
       have hstep : 1 / (a + M * ((k + 2 : ℕ) : ℝ)) ≤
-          (Real.log ((k:ℝ) + 2) - Real.log ((k:ℝ) + 1)) / M := by
+          (Real.log ((k : ℝ) + 2) - Real.log ((k : ℝ) + 1)) / M := by
         have hl := log_succ_sub_le k
-        have hpos : (0:ℝ) < (k:ℝ) + 2 := by positivity
-        have h1 : 1 / (a + M * ((k + 2 : ℕ) : ℝ)) ≤ 1 / (M * ((k:ℝ) + 2)) := by
+        have hpos : (0 : ℝ) < (k : ℝ) + 2 := by positivity
+        have h1 : 1 / (a + M * ((k + 2 : ℕ) : ℝ)) ≤ 1 / (M * ((k : ℝ) + 2)) := by
           apply one_div_le_one_div_of_le (by positivity)
           push_cast
           linarith
-        have h2 : 1 / (M * ((k:ℝ) + 2)) = (1 / ((k:ℝ) + 2)) / M := by field_simp
+        have h2 : 1 / (M * ((k : ℝ) + 2)) = (1 / ((k : ℝ) + 2)) / M := by field_simp
         rw [h2] at h1
-        calc _ ≤ (1 / ((k:ℝ) + 2)) / M := h1
+        calc _ ≤ (1 / ((k : ℝ) + 2)) / M := h1
           _ ≤ _ := by gcongr
       push_cast at ih hstep ⊢
-      have e : ((k:ℝ) + 1 + 1) = (k:ℝ) + 2 := by ring
+      have e : ((k : ℝ) + 1 + 1) = (k : ℝ) + 2 := by ring
       rw [e]
-      have : Real.log ((k:ℝ) + 1) / M + (Real.log ((k:ℝ) + 2) - Real.log ((k:ℝ) + 1)) / M =
-          Real.log ((k:ℝ) + 2) / M := by field_simp; ring
+      have : Real.log ((k : ℝ) + 1) / M + (Real.log ((k : ℝ) + 2) - Real.log ((k : ℝ) + 1)) / M =
+          Real.log ((k : ℝ) + 2) / M := by field_simp; ring
       linarith
   rcases N with _ | _ | k
   · simp only [Finset.range_zero, Finset.sum_empty, CharP.cast_eq_zero, Real.log_zero, zero_div,
       add_zero]
     positivity
-  · simp
-    positivity
+  · rw [zero_add, Finset.sum_range_one, Nat.cast_zero, mul_zero, add_zero, Nat.cast_one,
+      Real.log_one, zero_div, add_zero]
+    linarith
   · have := aux k
-    have hle : Real.log ((k:ℝ) + 1) ≤ Real.log (((k + 2 : ℕ) : ℝ)) := by
+    have hle : Real.log ((k : ℝ) + 1) ≤ Real.log (((k + 2 : ℕ) : ℝ)) := by
       apply Real.log_le_log (by positivity)
       push_cast
       linarith
-    have : Real.log ((k:ℝ) + 1) / M ≤ Real.log (((k + 2 : ℕ) : ℝ)) / M := by gcongr
+    have : Real.log ((k : ℝ) + 1) / M ≤ Real.log (((k + 2 : ℕ) : ℝ)) / M := by gcongr
     linarith
 
-theorem log_card_le {k n : ℕ} (hk : k ≤ n) (hn : 1 ≤ n) {B : ℝ} (hB : (n:ℝ) ≤ B) :
+theorem log_card_le {k n : ℕ} (hk : k ≤ n) (hn : 1 ≤ n) {B : ℝ} (hB : (n : ℝ) ≤ B) :
     Real.log k ≤ Real.log B := by
-  have hn' : (1:ℝ) ≤ n := by exact_mod_cast hn
+  have hn' : (1 : ℝ) ≤ n := by exact_mod_cast hn
   rcases Nat.eq_zero_or_pos k with rfl | hk0
   · simp only [CharP.cast_eq_zero, Real.log_zero]
     exact Real.log_nonneg (le_trans hn' hB)
   · apply Real.log_le_log (by exact_mod_cast hk0)
-    have : (k:ℝ) ≤ n := by exact_mod_cast hk
+    have : (k : ℝ) ≤ n := by exact_mod_cast hk
     linarith
 
 /-! ### AP2: notwendige Zyklusungleichung -/
@@ -552,7 +561,7 @@ theorem context_mass_bound {l : List Bool} (hprim : ∀ k, 0 < k → k < l.lengt
   have hVeq : ∑ i ∈ (Finset.range n).filter (fun i => l.getD i false = true),
       cB (l.getD i false) / ((zs.getD i 0 : ℕ) : ℝ) =
       217 / 729 * ∑ i ∈ (Finset.range n).filter (fun i => l.getD i false = true),
-        (1:ℝ) / (zs.getD i 0 : ℕ) := by
+        (1 : ℝ) / (zs.getD i 0 : ℕ) := by
     rw [Finset.mul_sum]
     apply Finset.sum_congr rfl
     intro i hi
@@ -562,7 +571,7 @@ theorem context_mass_bound {l : List Bool} (hprim : ∀ k, 0 < k → k < l.lengt
   have hUeq : ∑ i ∈ (Finset.range n).filter (fun i => ¬ l.getD i false = true),
       cB (l.getD i false) / ((zs.getD i 0 : ℕ) : ℝ) =
       17 / 81 * ∑ i ∈ (Finset.range n).filter (fun i => ¬ l.getD i false = true),
-        (1:ℝ) / (zs.getD i 0 : ℕ) := by
+        (1 : ℝ) / (zs.getD i 0 : ℕ) := by
     rw [Finset.mul_sum]
     apply Finset.sum_congr rfl
     intro i hi
@@ -583,8 +592,8 @@ theorem context_mass_bound {l : List Bool} (hprim : ∀ k, 0 < k → k < l.lengt
     intro i hi j hj h
     rw [Finset.mem_coe, hFV, Finset.mem_filter, Finset.mem_range] at hi hj
     exact hinj i hi.1 j hj.1 h
-  have hU : ∑ i ∈ FU, (1:ℝ) / (zs.getD i 0 : ℕ) ≤ 1 / 63 + 1 / 831 + Real.log FU.card / 768 := by
-    have e := Finset.sum_image (f := fun s : ℕ => (1:ℝ) / s) hinjU
+  have hU : ∑ i ∈ FU, (1 : ℝ) / (zs.getD i 0 : ℕ) ≤ 1 / 63 + 1 / 831 + Real.log FU.card / 768 := by
+    have e := Finset.sum_image (f := fun s : ℕ => (1 : ℝ) / s) hinjU
     rw [← e]
     have hres : ∀ s ∈ FU.image (fun i => zs.getD i 0), s % 768 = 63 := by
       intro s hs
@@ -596,13 +605,13 @@ theorem context_mass_bound {l : List Bool} (hprim : ∀ k, 0 < k → k < l.lengt
       (by norm_num) (by norm_num) hres
     rw [Finset.card_image_of_injOn hinjU] at h1
     have h2 := progression_bound 63 768 (by norm_num) (by norm_num) FU.card
-    have e3 : (1:ℝ) / (63 + 768) = 1 / 831 := by norm_num
+    have e3 : (1 : ℝ) / (63 + 768) = 1 / 831 := by norm_num
     push_cast at h1
     rw [e3] at h2
     linarith
-  have hV : ∑ i ∈ FV, (1:ℝ) / (zs.getD i 0 : ℕ) ≤
+  have hV : ∑ i ∈ FV, (1 : ℝ) / (zs.getD i 0 : ℕ) ≤
       1 / 2559 + 1 / 8703 + Real.log FV.card / 6144 := by
-    have e := Finset.sum_image (f := fun s : ℕ => (1:ℝ) / s) hinjV
+    have e := Finset.sum_image (f := fun s : ℕ => (1 : ℝ) / s) hinjV
     rw [← e]
     have hres : ∀ s ∈ FV.image (fun i => zs.getD i 0), s % 6144 = 2559 := by
       intro s hs
@@ -614,15 +623,15 @@ theorem context_mass_bound {l : List Bool} (hprim : ∀ k, 0 < k → k < l.lengt
       (by norm_num) (by norm_num) hres
     rw [Finset.card_image_of_injOn hinjV] at h1
     have h2 := progression_bound 2559 6144 (by norm_num) (by norm_num) FV.card
-    have e3 : (1:ℝ) / (2559 + 6144) = 1 / 8703 := by norm_num
+    have e3 : (1 : ℝ) / (2559 + 6144) = 1 / 8703 := by norm_num
     push_cast at h1
     rw [e3] at h2
     linarith
   -- log der Klassengrößen ≤ log(b/2)
-  have hb2 : (n:ℝ) ≤ ((ex l).count false : ℝ) / 2 := by
+  have hb2 : (n : ℝ) ≤ ((ex l).count false : ℝ) / 2 := by
     rw [ex_count_false]
     push_cast
-    have : (0:ℝ) ≤ l.count true := by positivity
+    have : (0 : ℝ) ≤ l.count true := by positivity
     linarith
   have hlogU : Real.log FU.card ≤ Real.log (((ex l).count false : ℝ) / 2) :=
     log_card_le (by simpa using Finset.card_filter_le (Finset.range n) _) hn1 hb2
@@ -640,33 +649,33 @@ noncomputable def famAlpha : ℝ := Real.log (256 / 243)
 noncomputable def famBeta : ℝ := Real.log (9 / 8)
 /-- j_n = ⌊(nα − log n / 900)/β⌋ (ganzzahliger Floor, dann natürliche Zahl). -/
 noncomputable def famJ (n : ℕ) : ℕ :=
-  (⌊((n:ℝ) * famAlpha - Real.log n / 900) / famBeta⌋).toNat
+  (⌊((n : ℝ) * famAlpha - Real.log n / 900) / famBeta⌋).toNat
 
 theorem famJ_eq (n : ℕ) :
-    famJ n = ⌊((n:ℝ) * famAlpha - Real.log n / 900) / famBeta⌋₊ := Int.floor_toNat _
+    famJ n = ⌊((n : ℝ) * famAlpha - Real.log n / 900) / famBeta⌋₊ := Int.floor_toNat _
 
 theorem famAlpha_eq : famAlpha = 8 * Real.log 2 - 5 * Real.log 3 := by
   rw [famAlpha, Real.log_div (by norm_num) (by norm_num),
-    show (256:ℝ) = 2 ^ 8 by norm_num, show (243:ℝ) = 3 ^ 5 by norm_num,
+    show (256 : ℝ) = 2 ^ 8 by norm_num, show (243 : ℝ) = 3 ^ 5 by norm_num,
     Real.log_pow, Real.log_pow]
   push_cast
   ring
 
 theorem famBeta_eq : famBeta = 2 * Real.log 3 - 3 * Real.log 2 := by
   rw [famBeta, Real.log_div (by norm_num) (by norm_num),
-    show (9:ℝ) = 3 ^ 2 by norm_num, show (8:ℝ) = 2 ^ 3 by norm_num,
+    show (9 : ℝ) = 3 ^ 2 by norm_num, show (8 : ℝ) = 2 ^ 3 by norm_num,
     Real.log_pow, Real.log_pow]
   push_cast
   ring
 
 theorem famAlpha_ge : 13 / 256 ≤ famAlpha := by
-  have := Real.one_sub_inv_le_log_of_pos (show (0:ℝ) < 256 / 243 by norm_num)
+  have := Real.one_sub_inv_le_log_of_pos (show (0 : ℝ) < 256 / 243 by norm_num)
   rw [famAlpha]
   norm_num at this ⊢
   linarith
 
 theorem famBeta_le : famBeta ≤ 1 / 8 := by
-  have := Real.log_le_sub_one_of_pos (show (0:ℝ) < 9 / 8 by norm_num)
+  have := Real.log_le_sub_one_of_pos (show (0 : ℝ) < 9 / 8 by norm_num)
   rw [famBeta]
   norm_num at this ⊢
   linarith
@@ -676,7 +685,7 @@ theorem famBeta_pos : 0 < famBeta := Real.log_pos (by norm_num)
 theorem famAlpha_pos : 0 < famAlpha := by linarith [famAlpha_ge]
 
 theorem two_famAlpha_le : 2 * famAlpha ≤ famBeta := by
-  rw [famAlpha, famBeta, show (2:ℝ) * Real.log (256 / 243) = Real.log ((256 / 243) ^ 2) by
+  rw [famAlpha, famBeta, show (2 : ℝ) * Real.log (256 / 243) = Real.log ((256 / 243) ^ 2) by
     rw [Real.log_pow]; norm_num]
   apply Real.log_le_log (by norm_num)
   norm_num
@@ -692,13 +701,13 @@ theorem lam_ex_eq (l : List Bool) :
 /-- Grundabschätzungen für j = j_n bei n ≥ 3. -/
 theorem famJ_facts {n : ℕ} (hn : 3 ≤ n) :
     1 ≤ famJ n ∧ 2 * famJ n ≤ n ∧ famJ n < n ∧
-      Real.log n / 900 ≤ (n:ℝ) * famAlpha - famJ n * famBeta ∧
-      (n:ℝ) * famAlpha - famJ n * famBeta < Real.log n / 900 + famBeta := by
-  set X := (n:ℝ) * famAlpha - Real.log n / 900 with hX
-  have hnr : (3:ℝ) ≤ n := by exact_mod_cast hn
+      Real.log n / 900 ≤ (n : ℝ) * famAlpha - famJ n * famBeta ∧
+      (n : ℝ) * famAlpha - famJ n * famBeta < Real.log n / 900 + famBeta := by
+  set X := (n : ℝ) * famAlpha - Real.log n / 900 with hX
+  have hnr : (3 : ℝ) ≤ n := by exact_mod_cast hn
   have hb := famBeta_pos
   have hlogn : Real.log n ≤ n := by
-    have := Real.log_le_sub_one_of_pos (show (0:ℝ) < n by linarith)
+    have := Real.log_le_sub_one_of_pos (show (0 : ℝ) < n by linarith)
     linarith
   have hlog0 : 0 ≤ Real.log n := Real.log_nonneg (by linarith)
   have hXb : famBeta ≤ X := by
@@ -711,23 +720,23 @@ theorem famJ_facts {n : ℕ} (hn : 3 ≤ n) :
   have hlt := Nat.lt_floor_add_one (X / famBeta)
   rw [famJ_eq, ← hX]
   set j := ⌊X / famBeta⌋₊ with hj
-  have hjX : (j:ℝ) * famBeta ≤ X := by
+  have hjX : (j : ℝ) * famBeta ≤ X := by
     have := (le_div_iff₀ hb).mp hfl
     linarith
-  have hXj : X < ((j:ℝ) + 1) * famBeta := by
+  have hXj : X < ((j : ℝ) + 1) * famBeta := by
     have := (div_lt_iff₀ hb).mp hlt
     linarith
-  have hXa : X ≤ (n:ℝ) * famAlpha := by rw [hX]; linarith
+  have hXa : X ≤ (n : ℝ) * famAlpha := by rw [hX]; linarith
   refine ⟨?_, ?_, ?_, ?_, ?_⟩
   · apply Nat.le_floor
     rw [Nat.cast_one, le_div_iff₀ hb]
     linarith
   · have h2 := two_famAlpha_le
-    have : (2 * j : ℝ) * famBeta ≤ (n:ℝ) * famBeta := by nlinarith [famAlpha_pos]
+    have : (2 * j : ℝ) * famBeta ≤ (n : ℝ) * famBeta := by nlinarith [famAlpha_pos]
     have : (2 * j : ℝ) ≤ n := le_of_mul_le_mul_right this hb
     exact_mod_cast this
   · have h2 := two_famAlpha_le
-    have : (j : ℝ) * famBeta < (n:ℝ) * famBeta := by nlinarith [famAlpha_pos]
+    have : (j : ℝ) * famBeta < (n : ℝ) * famBeta := by nlinarith [famAlpha_pos]
     have : (j : ℝ) < n := lt_of_mul_lt_mul_right this hb.le
     exact_mod_cast this
   · rw [hX] at hjX
@@ -767,7 +776,7 @@ theorem family_rplus_lt {n : ℕ} (hn : 3 ≤ n) (h5 : 5 ≤ Real.log n) {l : Li
       9 * ((pExp (ex l) : ℝ) * Real.log 2 - (qExp (ex l) : ℝ) * Real.log 3) := by
   obtain ⟨hlow, -⟩ := family_lambda_bounds hn hlen hcnt
   obtain ⟨-, -, hjn, -, -⟩ := famJ_facts hn
-  have hnr : (3:ℝ) ≤ n := by exact_mod_cast hn
+  have hnr : (3 : ℝ) ≤ n := by exact_mod_cast hn
   have hb : ((ex l).count false : ℝ) / 2 ≤ 3 / 2 * n := by
     rw [ex_count_false, hlen, hcnt]
     push_cast
@@ -781,7 +790,7 @@ theorem family_rplus_lt {n : ℕ} (hn : 3 ≤ n) (h5 : 5 ≤ Real.log n) {l : Li
     calc Real.log (((ex l).count false : ℝ) / 2) ≤ Real.log (3 / 2 * n) := Real.log_le_log hbpos hb
       _ = Real.log (3 / 2) + Real.log n := Real.log_mul (by norm_num) (by positivity)
       _ ≤ 1 / 2 + Real.log n := by
-          have := Real.log_le_sub_one_of_pos (show (0:ℝ) < 3 / 2 by norm_num)
+          have := Real.log_le_sub_one_of_pos (show (0 : ℝ) < 3 / 2 by norm_num)
           linarith
       _ = Real.log n + 1 / 2 := by ring
   nlinarith
@@ -843,10 +852,10 @@ where
       · cases c <;> simp [Uh, Vh, List.isChain_cons]
       · exact ex_chain l
       · intro x hx y hy
-        have hx' : x = true := by cases c <;> simp [Uh, Vh] at hx <;> exact hx
+        have hx' : x = true := by cases c <;> simp_all [Uh, Vh]
         rcases l with _ | ⟨d, l'⟩
         · simp [ex] at hy
-        · cases d <;> simp [ex_cons, Uh, Vh] at hy <;> exact fun _ => hy
+        · cases d <;> simp_all [ex_cons, Uh, Vh]
   ex_getLast : ∀ l : List Bool, l ≠ [] → (ex l).getLast? = some true
     | [], h => absurd rfl h
     | c :: l, _ => by
@@ -859,7 +868,7 @@ where
 /-! ### AP4: Trennung von den Vorfiltern -/
 
 /-- Harmonischer Vorfilter H(b) = Σ_{r<b} 1/(7+8r). -/
-noncomputable def harmonicH (b : ℕ) : ℝ := ∑ r ∈ Finset.range b, 1 / (7 + 8 * (r:ℝ))
+noncomputable def harmonicH (b : ℕ) : ℝ := ∑ r ∈ Finset.range b, 1 / (7 + 8 * (r : ℝ))
 
 /-- S(2) = 1/63 + 1/71. -/
 noncomputable def S2 : ℝ := 1 / 63 + 1 / 71
@@ -867,32 +876,32 @@ noncomputable def S2 : ℝ := 1 / 63 + 1 / 71
 noncomputable def S3 : ℝ := 1 / 511 + 1 / 575 + 1 / 647
 
 theorem log_succ_le_sum (b : ℕ) :
-    Real.log ((b:ℝ) + 1) ≤ ∑ r ∈ Finset.range b, 1 / ((r:ℝ) + 1) := by
+    Real.log ((b : ℝ) + 1) ≤ ∑ r ∈ Finset.range b, 1 / ((r : ℝ) + 1) := by
   induction b with
   | zero => simp
   | succ b ih =>
     rw [Finset.sum_range_succ]
-    have h1 : (0:ℝ) < (b:ℝ) + 1 := by positivity
-    have h2 : (0:ℝ) < (b:ℝ) + 2 := by positivity
-    have : Real.log ((b:ℝ) + 2) - Real.log ((b:ℝ) + 1) ≤ 1 / ((b:ℝ) + 1) := by
+    have h1 : (0 : ℝ) < (b : ℝ) + 1 := by positivity
+    have h2 : (0 : ℝ) < (b : ℝ) + 2 := by positivity
+    have : Real.log ((b : ℝ) + 2) - Real.log ((b : ℝ) + 1) ≤ 1 / ((b : ℝ) + 1) := by
       rw [← Real.log_div h2.ne' h1.ne']
       have := Real.log_le_sub_one_of_pos (div_pos h2 h1)
-      have e : ((b:ℝ) + 2) / ((b:ℝ) + 1) - 1 = 1 / ((b:ℝ) + 1) := by field_simp; ring
+      have e : ((b : ℝ) + 2) / ((b : ℝ) + 1) - 1 = 1 / ((b : ℝ) + 1) := by field_simp; ring
       linarith
     push_cast
-    have e : (b:ℝ) + 1 + 1 = (b:ℝ) + 2 := by ring
+    have e : (b : ℝ) + 1 + 1 = (b : ℝ) + 2 := by ring
     rw [e]
     linarith
 
-theorem harmonicH_ge (b : ℕ) : Real.log ((b:ℝ) + 1) / 8 ≤ harmonicH b := by
+theorem harmonicH_ge (b : ℕ) : Real.log ((b : ℝ) + 1) / 8 ≤ harmonicH b := by
   have h := log_succ_le_sum b
-  have : ∑ r ∈ Finset.range b, 1 / ((r:ℝ) + 1) ≤ 8 * harmonicH b := by
+  have : ∑ r ∈ Finset.range b, 1 / ((r : ℝ) + 1) ≤ 8 * harmonicH b := by
     rw [harmonicH, Finset.mul_sum]
     apply Finset.sum_le_sum
     intro r _
-    have h1 : (0:ℝ) < (r:ℝ) + 1 := by positivity
-    have h2 : (0:ℝ) < 7 + 8 * (r:ℝ) := by positivity
-    rw [show 8 * (1 / (7 + 8 * (r:ℝ))) = 8 / (7 + 8 * (r:ℝ)) by ring, div_le_div_iff₀ h1 h2]
+    have h1 : (0 : ℝ) < (r : ℝ) + 1 := by positivity
+    have h2 : (0 : ℝ) < 7 + 8 * (r : ℝ) := by positivity
+    rw [show 8 * (1 / (7 + 8 * (r : ℝ))) = 8 / (7 + 8 * (r : ℝ)) by ring, div_le_div_iff₀ h1 h2]
     linarith
   linarith
 
@@ -900,12 +909,12 @@ theorem harmonicH_ge (b : ℕ) : Real.log ((b:ℝ) + 1) / 8 ≤ harmonicH b := b
 der Laufmasse R = (n − j)S(2) + j S(3); zusammen mit `family_rplus_lt` trennt das R⁺ von
 beiden Vorfiltern. -/
 theorem family_beats_prefilters : ∃ N : ℕ, ∀ n, N ≤ n →
-    9 * ((n:ℝ) * famAlpha - famJ n * famBeta) < harmonicH (2 * n + famJ n) ∧
-      9 * ((n:ℝ) * famAlpha - famJ n * famBeta) < ((n:ℝ) - famJ n) * S2 + famJ n * S3 := by
+    9 * ((n : ℝ) * famAlpha - famJ n * famBeta) < harmonicH (2 * n + famJ n) ∧
+      9 * ((n : ℝ) * famAlpha - famJ n * famBeta) < ((n : ℝ) - famJ n) * S2 + famJ n * S3 := by
   refine ⟨max 2000 ⌈Real.exp 10⌉₊, ?_⟩
   intro n hN
   have hn : 2000 ≤ n := le_trans (le_max_left _ _) hN
-  have hnr : (2000:ℝ) ≤ n := by exact_mod_cast hn
+  have hnr : (2000 : ℝ) ≤ n := by exact_mod_cast hn
   have h10 : 10 ≤ Real.log n := by
     have hc : (⌈Real.exp 10⌉₊ : ℝ) ≤ n := by exact_mod_cast le_trans (le_max_right _ _) hN
     have := Nat.le_ceil (Real.exp 10)
@@ -913,26 +922,26 @@ theorem family_beats_prefilters : ∃ N : ℕ, ∀ n, N ≤ n →
     exact Real.log_le_log (Real.exp_pos 10) (by linarith)
   obtain ⟨-, h2j, hjn, -, hup⟩ := famJ_facts (show 3 ≤ n by omega)
   have hbeta := famBeta_le
-  have hlam : 9 * ((n:ℝ) * famAlpha - famJ n * famBeta) < Real.log n / 100 + 9 / 8 := by
+  have hlam : 9 * ((n : ℝ) * famAlpha - famJ n * famBeta) < Real.log n / 100 + 9 / 8 := by
     nlinarith
   constructor
   · have hH := harmonicH_ge (2 * n + famJ n)
     have hlog : Real.log n ≤ Real.log (((2 * n + famJ n : ℕ) : ℝ) + 1) := by
       apply Real.log_le_log (by linarith)
       push_cast
-      have : (0:ℝ) ≤ famJ n := by positivity
+      have : (0 : ℝ) ≤ famJ n := by positivity
       linarith
     linarith
   · -- log n ≤ n/1000 + 998
     have hlogn : Real.log n ≤ n / 1000 + 998 := by
-      have h1 := Real.log_le_sub_one_of_pos (show (0:ℝ) < n / 1000 by linarith)
-      have h2 := Real.log_le_sub_one_of_pos (show (0:ℝ) < 1000 by norm_num)
+      have h1 := Real.log_le_sub_one_of_pos (show (0 : ℝ) < n / 1000 by linarith)
+      have h2 := Real.log_le_sub_one_of_pos (show (0 : ℝ) < 1000 by norm_num)
       rw [Real.log_div (by linarith) (by norm_num)] at h1
       linarith
     have hj2 : (2 * famJ n : ℝ) ≤ n := by exact_mod_cast h2j
-    have hS2 : (1:ℝ) / 63 ≤ S2 := by rw [S2]; norm_num
-    have hS3 : (0:ℝ) ≤ S3 := by rw [S3]; norm_num
-    have hj0 : (0:ℝ) ≤ famJ n := by positivity
+    have hS2 : (1 : ℝ) / 63 ≤ S2 := by rw [S2]; norm_num
+    have hS3 : (0 : ℝ) ≤ S3 := by rw [S3]; norm_num
+    have hj0 : (0 : ℝ) ≤ famJ n := by positivity
     nlinarith
 
 end Collatz414
