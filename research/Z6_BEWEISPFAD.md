@@ -67,6 +67,8 @@ Die rechte Seite wächst in c. Ist sie bei c = k−1 höchstens 9Λ, braucht der
    - Je länger das Fenster, desto näher kommt man an die Nennerbedingung. Beim vollen Fenster ist r_i ≡ −N_i·3^(−q) mod 2^p, und die Aussage „r_i liegt nicht in [s, Y)“ ist für einen echten Zyklus genau Δ ∤ N.
    - Das ist derselbe Befund wie im Zirkularitätstest und bei Armstrong `rotation-lattice-single-divisibility`. Ein Gewinn muss also aus Fenstern mittlerer Länge kommen, deren Restklassen sich für eine ganze Familie explizit kontrollieren lassen.
 
+**Stand Issue #3 (29.11.):** Die Langlaufklasse ist durch die Laufmasse leer, und das P-unabhängige Kontextkriterium R+ hat in allen Daten jedes Fenster-Ergebnis mit erledigt. Siehe [Bericht](Z6_ISSUE3_BERICHT.md).
+
 ## 3. Nächster prüfbarer Schritt
 
 1. **Obere Schranke aus der tatsächlichen Reihenfolge.**
