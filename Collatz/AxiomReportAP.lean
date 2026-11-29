@@ -18,6 +18,7 @@ import Collatz.FollowWord
 import Collatz.StairSum
 import Collatz.ZRJacobi
 import Collatz.ZROddLength
+import Collatz.ContextMass
 
 /-!
 Axiom-Bericht für AP2–AP5 (Abstandssatz, Wortfamilie, rationaler Umlauf, Asymptotik).
@@ -194,3 +195,23 @@ open Collatz414
 #print axioms two_swap_no_cycle_odd_length
 #check @cnf_no_cycle
 #check @two_swap_no_cycle_odd_length
+-- Kontextmasse R⁺ und Ausschluss der U/V-Familie (ContextMass, Issue #5). Ohne Hypothese.
+#print axioms trace_Uh
+#print axioms trace_Vh
+#print axioms trace_replicate_B
+#print axioms blocks_of_trace
+#print axioms lam_lt_mass
+#print axioms block_states_injective
+#print axioms sum_inv_le_progression
+#print axioms progression_bound
+#print axioms context_mass_bound
+#print axioms family_lambda_bounds
+#print axioms rot_ne_of_prime
+#print axioms family_rplus_lt
+#print axioms family_no_cycle
+#print axioms family_nonvacuous
+#print axioms family_beats_prefilters
+#check @context_mass_bound
+#check @family_no_cycle
+#check @family_beats_prefilters
+#print famJ
