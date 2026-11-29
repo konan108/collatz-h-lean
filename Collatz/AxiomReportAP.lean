@@ -18,6 +18,7 @@ import Collatz.FollowWord
 import Collatz.StairSum
 import Collatz.ZRJacobi
 import Collatz.ZROddLength
+import Collatz.ShortcutTransfer
 
 /-!
 Axiom-Bericht für AP2–AP5 (Abstandssatz, Wortfamilie, rationaler Umlauf, Asymptotik).
@@ -194,3 +195,21 @@ open Collatz414
 #print axioms two_swap_no_cycle_odd_length
 #check @cnf_no_cycle
 #check @two_swap_no_cycle_odd_length
+-- Transfer auf das Shortcut-Paritätswort; Zyklusausschluss unter rStation 218 Kor. 3(c)
+-- (ShortcutTransfer, Issue #1). Nur two_swap_no_cycle_218 hat den Literaturparameter.
+#print axioms sbits_trace
+#print axioms sbits_ex_length
+#print axioms sbits_ex_count
+#print axioms sbits_ex_rotate
+#print axioms sbits_UV_VU_diff
+#print axioms shiftMismatch_rotate
+#print axioms shiftMismatch_even
+#print axioms TwoSwapRot.shortcut_four
+#print axioms gcd_dvd_two_of_mod
+#print axioms period_reduction
+#print axioms not_reach_one
+#print axioms two_swap_no_cycle_218
+#check @TwoSwapRot.shortcut_four
+#check @period_reduction
+#check @two_swap_no_cycle_218
+#print ShortcutShiftBound218
