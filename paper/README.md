@@ -7,6 +7,7 @@ This folder is the canonical source for all manuscripts written about this libra
 | File | Content |
 |---|---|
 | `rstation-242-v2.md` | Manuscript, version 2 of rStation Collatz paper 242: review items from v1 and the corrected relation to Armstrong's theorems and rStation 218. The odd-V extension was moved to a separate paper at the reviewer's request. |
+| `rstation-242-v3.md`, `rstation-242-v3-abstract.md` | Version 3 of paper 242: the two optional clarifications of the v2 review (n, j defined at q = 5n + 2j, U-majority kept in the proof outline, shortcut-word primitivity explicit), Armstrong statuses marked as repository statuses, no mention of a separate paper. Abstract unchanged from v2. |
 | `rstation-oddv-v1.md`, `rstation-oddv-v1-abstract.md` | Separate paper: two rotation swaps with an odd number of V-blocks (complement argument, Lean module `ZROddLength`). Not yet submitted. |
 | `rstation-242-v2-abstract.md` | Abstract for the metadata field of version 2 |
 | `archive/rstation-242-v1-draft.md` | Last local draft before the v1 submission. The published v1 on rStation is authoritative. |
