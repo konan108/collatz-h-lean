@@ -91,6 +91,9 @@ The two axiom reports print `#print axioms` for every main theorem.
 - `Collatz/`: library modules, all in namespace `Collatz414`. Comments and docstrings are mostly in German.
 - `Collatz.lean`: root file importing all modules.
 - `Collatz/AxiomReport*.lean`: axiom reports. They are not imported by the root file.
+- `research/`: research notes. [`DENKRAHMEN_NEUE_MATHEMATIK.md`](research/DENKRAHMEN_NEUE_MATHEMATIK.md) records how new results arose here and how to look for the next one.
+  [`FORSCHUNGSAUFTRAG_P250_M3_M4.md`](research/FORSCHUNGSAUFTRAG_P250_M3_M4.md) is the research brief on four mismatches at the third- and quarter-period shift (after rStation paper 250; its core is now settled by rStation paper 252, open: the factor-free classes); supporting material is in `research/hilfsunterlagen/`.
+  [`FORSCHUNGSAUFTRAG_WALK_MOD_P.md`](research/FORSCHUNGSAUFTRAG_WALK_MOD_P.md) is the current brief: cutoff of the affine Collatz walk x ↦ x/2, (3x+1)/2 modulo every prime (continuation of rStation paper 245).
 
 ## Credits and status
 

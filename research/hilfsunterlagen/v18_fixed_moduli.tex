@@ -1,0 +1,210 @@
+% ============================================================
+% MODULE: FIXED MODULI -- TRANSFER FORMULA AND EQUIDISTRIBUTION  (v18.8)
+% ------------------------------------------------------------
+% Uses (from foundation): def:numerator, lem:affine, cor:rotation_invariance,
+%   lem:prime_divisors, def:cycle_relevant.
+% Provides: prop:trace, thm:fixed_d, rem:trace_equiv, rem:reach, obs:gap,
+%   lem:group_order, prob:uniform_gap.
+% Proved: prop:trace, thm:fixed_d, lem:group_order. Numerical (floating point,
+%   not certified): obs:gap, from scripts/spectral_gap.py -> data/spectral_gap.json.
+% v18.6: split off from layer_c.tex so that the proved results precede the conjecture.
+% ============================================================
+
+\section{Fixed Moduli: Transfer Formula and Equidistribution}
+\label{sec:fixed}
+
+For $L>k\ge1$ and a divisor $d$ of $\Delt$ write
+\[
+A_d(L,k):=\#\{\omega\in\Strat:\ d\mid\beta_\omega\}.
+\]
+We determine $A_d(L,k)$ asymptotically for fixed $d$. Recall
+$\gcd(d,6)=1$ (Lemma~\ref{lem:prime_divisors}).
+
+\subsection{An exact transfer formula}
+\label{subsec:trace}
+
+Let $P_0,P_1$ be the permutation matrices on $\Z/d\Z$ of the bijections
+$A(x)=x/2$ and $B(x)=(3x+1)/2$.
+
+\begin{proposition}[Return formula]\label{prop:trace}
+For every $d\mid\Delt$,
+\[
+A_d(L,k)\;=\;\frac1d\,[z^{k}]\ \operatorname{Tr}\bigl(P_0+zP_1\bigr)^{L}.
+\]
+\end{proposition}
+
+\begin{proof}
+For $\omega$ of weight $k$ let $F_\omega$ be the composition of the maps
+$A$, $B$ according to $\omega_0,\dots,\omega_{L-1}$.
+By the induction of Lemma~\ref{lem:affine}, $F_\omega(x)=(3^kx+\beta_\omega)/2^L$. Since
+$d\mid2^L-3^k$ we have $3^k2^{-L}\equiv1$, so modulo $d$ the map $F_\omega$ is the
+translation by $\beta_\omega2^{-L}$. A translation of $\Z/d\Z$ has $d$ fixed points
+if it is the identity and none otherwise. Hence $\operatorname{Tr}(P_{\omega_{L-1}}\cdots P_{\omega_0})=d\cdot[d\mid\beta_\omega]$,
+and summing over all words with the weight marked by $z$ gives the formula.
+\end{proof}
+
+The identity was verified numerically for all divisors of $\Delt$ in five
+pairs $(L,k)$ (script \texttt{check\_layer\_c.py}). It rephrases
+$d\mid\beta_\omega$ as $F_\omega=\mathrm{id}$ in the affine group of $\Z/d\Z$; the
+affine word representation itself is classical
+(Halbeisen--Hungerb\"uhler~\cite{HalbeisenHungerbuhler1997}).
+
+\subsection{Equidistribution modulo a fixed divisor}
+\label{subsec:fixed_d}
+
+\begin{theorem}[Equidistribution modulo a fixed $d$]\label{thm:fixed_d}
+Let $d\ge5$ be an integer coprime to $6$ and let $0<a<b<1$. There is
+$\kappa=\kappa(d,a,b)<1$ such that for all $L,k$ with $a\le k/L\le b$ and
+$d\mid\Delt$,
+\[
+\Bigl|A_d(L,k)-\frac{N_{L,k}}{d}\Bigr|\;\le\;(L+1)\,\kappa^{L}\,N_{L,k}.
+\]
+In particular, along any sequence of pairs $(L,k)\in\mathcal L$ with $d\mid\Delt$, the proportion of
+$\omega\in\Strat$ with $d\mid\beta_\omega$ converges to $1/d$ exponentially
+fast, and the same holds for primitive sequences.
+\end{theorem}
+
+\begin{proof}
+Let $U_0,U_1$ be the operators $f\mapsto f\circ A$, $f\mapsto f\circ B$ on
+functions on $\Z/d\Z$. They are
+permutation operators, hence unitary, and they preserve the constants and the
+space $V$ of functions with sum zero. Put $M_z=U_0+zU_1$. On constants $M_z$
+acts by $1+z$, so by Proposition~\ref{prop:trace}
+\[
+d\,A_d(L,k)=[z^k]\operatorname{Tr}M_z^{L}
+=\binom Lk+[z^k]\operatorname{Tr}\bigl(M_z|_V\bigr)^{L}.
+\tag{$*$}
+\]
+
+\emph{Step 1: for $|z|=r>0$ the spectral radius of $M_z|_V$ is smaller than $1+r$.}
+Let $M_zf=\lambda f$ with $f\in V$, $f\neq0$. Then
+$|\lambda|\,\|f\|\le\|U_0f\|+r\|U_1f\|=(1+r)\|f\|$. If equality holds, then
+$zU_1f$ is a positive multiple of $U_0f$, which forces $U_0f=c_0f$ and
+$U_1f=c_1f$ with $|c_0|=|c_1|=1$. Then
+$f(B(A(x)))=c_0c_1f(x)=f(A(B(x)))$ for all $x$. Since
+$B(A(x))=(3x+2)/4=A(B(x))+\tfrac14$ and $A\circ B$ is a bijection, this gives
+$f(y+\tfrac14)=f(y)$ for all $y$. As $\tfrac14$ is a unit modulo $d$, $f$ is
+constant, and $f\in V$ forces $f=0$, a contradiction.
+
+\emph{Step 2: uniformity in $z$.} The eigenvalues of $M_z|_V$ depend continuously on
+$z$, so
+\[
+\kappa:=\max\Bigl\{\frac{\rho(M_z|_V)}{1+|z|}:\ \frac{a}{1-a}\le|z|\le\frac{b}{1-b}\Bigr\}<1
+\]
+by Step~1 and compactness.
+
+\emph{Step 3: Cauchy's estimate.} Take $r=k/(L-k)$, which lies in the range of
+Step~2. The trace of $(M_z|_V)^L$ is the sum of the $L$-th powers of the $d-1$
+eigenvalues, counted with algebraic multiplicity, so on $|z|=r$ it is at most $(d-1)\kappa^L(1+r)^L$ in absolute
+value, and
+\[
+\bigl|[z^k]\operatorname{Tr}(M_z|_V)^{L}\bigr|\le(d-1)\,\kappa^{L}\,\frac{(1+r)^{L}}{r^{k}}
+=(d-1)\,\kappa^{L}\,\frac{L^{L}}{k^{k}(L-k)^{L-k}}
+\le(d-1)\,\kappa^{L}\,(L+1)\binom Lk ,
+\]
+because $\binom Lk(k/L)^k(1-k/L)^{L-k}$ is the largest of the $L+1$ terms of a
+binomial distribution. Dividing $(*)$ by $d$ gives the claim. Periodic
+sequences number at most $L\,2^{h(k/L)L/2}$, which is exponentially smaller than
+$N_{L,k}\ge2^{h(k/L)L}/(L+1)$; this gives the statement for primitive sequences
+with a possibly larger $\kappa<1$.
+\end{proof}
+
+\begin{remark}[Related work]\label{rem:related_walks}
+Random walks $X_{n+1}=a_nX_n+b_n$ on $\Z/p\Z$ have been studied since
+Chung--Diaconis--Graham~\cite{ChungDiaconisGraham1987}; see
+Hildebrand~\cite{Hildebrand1993} for random multipliers and
+Eberhard--Varj\'u~\cite{EberhardVarju2021} for sharp mixing times with a fixed
+multiplier and almost all moduli. In the present walk the multiplier and the
+translation are coupled ($x/2$ or $(3x+1)/2$), and Theorem~\ref{thm:fixed_d}
+concerns closed words with a prescribed number of letters of each kind. A
+literature search carried out for this paper (October 2026) found neither this
+statement nor a result on the walk generated by $A$ and $B$; the search cannot be
+exhaustive, and the proof uses only the soft argument above.
+\end{remark}
+
+\subsection{What the fixed-modulus results do and do not give}
+
+\begin{remark}[Reformulation of the entropy bound]\label{rem:trace_equiv}
+By Corollary~\ref{cor:rotation_invariance}, the number
+$A^{\mathrm{prim}}_d(L,k)$ of primitive $\omega\in\Strat$ with $d\mid\beta_\omega$ is a multiple of $L$, so $A^{\mathrm{prim}}_d<L$ is
+the same as $A^{\mathrm{prim}}_d=0$. Hence the statement ``for every
+$\varepsilon>0$ and all sufficiently large $L$, $A^{\mathrm{prim}}_d(L,k)=0$ for
+all $d\mid\Delt$ with $d>N_{L,k}e^{\varepsilon L}$'' is exactly Conjecture~\ref{conj:entropy} below
+(the difference between $d>Ne^{\varepsilon L}$ and $d\ge Ne^{\varepsilon L}$ is absorbed by the quantifier over $\varepsilon$).
+It is a reformulation, not a reduction. Its value is that it works directly with composite
+moduli (a large gcd may be a product of mid-sized primes, which statements about single primes do not control) and that
+for $d>N_{L,k}$ only an absolute bound on the number of returns is needed, not
+equidistribution.
+\end{remark}
+
+\begin{remark}[Reach of Theorem~\ref{thm:fixed_d}]\label{rem:reach}
+The theorem is not uniform in $d$: the constant $\kappa(d,a,b)$ comes from a
+compactness argument and is not explicit. In relative terms it states
+\[
+\Bigl|\frac{A_d(L,k)}{N_{L,k}/d}-1\Bigr|\le d\,(L+1)\,\kappa^{L},
+\]
+which is nontrivial only if $d(L+1)\kappa^L<1$. Suppose that
+$\kappa(d,a,b)\le\kappa_0<1$ for all $d$ in some family $\mathcal D$ and for a
+fixed interval $[a,b]$ containing $\gamma$ in its interior. Then
+$A_d(L,k)=(1+o(1))N_{L,k}/d$ uniformly for $d\in\mathcal D$, $d\mid\Delt$,
+$d\le e^{cL}$, for every fixed $c<-\ln\kappa_0$. Such a statement cannot reach the moduli
+$d\ge N_{L,k}$ that matter for Conjecture~\ref{conj:entropy} unless
+$\kappa_0<e^{-h(\gamma)\ln2}\approx0.52$, and the method bounds a sum of $d-1$
+eigenvalue powers by its largest term, which is wasteful. The numerical values
+below make $\kappa_0<0.52$ implausible.
+\end{remark}
+
+\begin{observation}[Numerical values of the gap]\label{obs:gap}
+We computed in floating-point arithmetic
+$\kappa_d(r):=\max_{|z|=r}\rho(M_z|_V)/(1+r)$, the maximum being taken over a grid of $33$ arguments of $z$
+(Experiment~9, \texttt{scripts/exp9\_spectral\_gap.py}; an earlier run with $49$ arguments for $p\le\dGapPmax$ agrees).
+\begin{itemize}[nosep]
+\item \emph{Primes, $r=r_\gamma=\gamma/(1-\gamma)$.} For the $\dNineN$ primes computed (all primes $5\le p\le\dNineAllTo$ and
+every eighth prime up to $\dNinePmax$) the values lie between $\dNineMin$ and $\dNineMax$, the largest at $p=5$; for
+$p\ge100$ the largest is $\dNineMaxB$. The mean is $\dNineMeanLo$ for $p<100$ and $\dNineMeanHi$ for $p\ge600$: there is no
+visible drift towards $1$. For comparison, $\sqrt{1+r_\gamma^2}/(1+r_\gamma)\approx\dGapRandom$.
+\item \emph{Other radii.} For $r=0.9\,r_\gamma$ and $r=1.1\,r_\gamma$ (primes up to $\dNineAllTo$) the largest values for
+$p\ge100$ are $\dNineRLoMaxB$ and $\dNineRHiMaxB$.
+\item \emph{Composite moduli.} For the $\dNineCompN$ composite $d\le700$ coprime to $6$, $\kappa_d(r_\gamma)$ is at least the
+maximum over the prime divisors of $d$ (functions on $\Z/d\Z$ that factor through $\Z/p\Z$), and it exceeds that maximum for
+$\dNineCompAbove$ of them, by at most $\dNineCompExc$ (at $d=\dNineCompExcD$). The largest value is $\dNineCompMax$, inherited from $p=5$.
+\end{itemize}
+These numbers illustrate Theorem~\ref{thm:fixed_d}; they are not certified bounds (a grid gives a lower
+bound for the maximum, and eigenvalues of non-normal matrices are computed
+with rounding errors), and the range of moduli is small.
+\end{observation}
+
+\begin{lemma}[Order of $\langle2,3\rangle$]\label{lem:group_order}
+For a prime $p\ge5$ let $h_p$ be the order of the subgroup of
+$(\Z/p\Z)^{\times}$ generated by $2$ and $3$. Then
+$h_p\ge(M+1)^2$ with $M=\lfloor\log(p-1)/\log6\rfloor$; in particular
+$h_p\gg(\log p)^2$.
+\end{lemma}
+
+\begin{proof}
+The $(M+1)^2$ integers $2^a3^b$ with $0\le a,b\le M$ are distinct and lie in
+$[1,6^M]\subseteq[1,p-1]$, so they are distinct modulo $p$.
+\end{proof}
+
+\begin{problem}[Uniform spectral gap]\label{prob:uniform_gap}
+Fix $a<\gamma<b$. Is
+$\sup_d\kappa(d,a,b)<1$, where $d$ ranges over
+\begin{enumerate}[nosep,label=(\alph*)]
+\item all primes $p\ge5$;
+\item all integers $d\ge5$ coprime to $6$, including prime powers?
+\end{enumerate}
+By Remark~\ref{rem:reach}, a positive answer to (a) would give
+$A_p(L,k)=(1+o(1))N_{L,k}/p$ uniformly for primes $p\mid\Delt$ with
+$p\le e^{cL}$, for some $c>0$; (b) is needed for composite moduli and does not
+follow from (a). The radius must be allowed to vary because $k/(L-k)$ differs
+from $r_\gamma$ for finite $L$; Observation~\ref{obs:gap} covers three radii and moduli up to about $10^3$ only, and shows that (b) is not a consequence of (a). The group generated by $A$ and $B$ modulo $p$ is
+$\mathbf F_p\rtimes\langle2,3\rangle$, whose multiplicative part has order
+$h_p\gg(\log p)^2$ (Lemma~\ref{lem:group_order}) but may be a small subgroup
+of $\mathbf F_p^{\times}$; the size of the group and expansion are different
+questions. The question is about eigenvalues of a non-normal operator and cannot be
+approached through singular values: since $A^{-1}B(x)=3x+1$ has several orbits on $\mathbf F_p$,
+there are $f\in V$, $f\ne0$, with $U_0f=U_1f$, so the largest singular value of $(U_0+rU_1)/(1+r)$ on
+$V$ equals $1$ for every $p$ and $r>0$. In particular the walk is not an expander in the usual
+sense, in accordance with the fact that the group is metabelian. A positive answer would not prove Conjecture~\ref{conj:entropy}
+(Remark~\ref{rem:reach}).
+\end{problem}
