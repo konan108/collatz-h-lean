@@ -106,6 +106,7 @@ Einzelwort-Barriere (T5 durchgefallen).
 - Das ist derzeit der **beste Kandidat** nach diesem Rahmen.
 - Nächster Schritt: T5 zuerst. Rechnerisch prüfen, ob das Vorzeichenargument bei M = 4 überhaupt eine Lücke lässt, bevor Lean-Aufwand entsteht.
 - Ausgearbeitet als [`FORSCHUNGSAUFTRAG_P250_M3_M4.md`](FORSCHUNGSAUFTRAG_P250_M3_M4.md). Die Vorabmessung (T5) ist dort schon erledigt.
+- **Nachtrag 30.11.:** rStation 252 (Fenstersatz) schließt alle Fälle mit M ∣ k und damit die Kernklassen O3/O4, bevor wir angefangen haben. Lehre zu P5: Eine offene Nische, die ein Paper selbst benennt, ist binnen Stunden besetzt. Offen bleiben die faktorlosen Klassen.
 
 **c) Z6-Fensterüberdeckung (Issue #3) und ContextMass.**
 - Hier sind Mechanismen bewiesen und abgesichert. Es fehlt aber T4: Die Zutaten sind bekannt (rStation 8, 24/31, 71/77, 74).

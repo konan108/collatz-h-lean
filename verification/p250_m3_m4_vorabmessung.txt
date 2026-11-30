@@ -43,3 +43,15 @@
  l=6: M=3 offen {'<=4': 144, '>4': 96} | M=4 offen {'<=4': 75, '>4': 165}
  l=7: M=3 offen {'<=4': 147, '>4': 525} | M=4 offen {'<=4': 93, '>4': 579}
  l=8: M=3 offen {'<=4': 304, '>4': 1488} | M=4 offen {'<=4': 162, '>4': 1630}
+
+== window252 M=3: rStation 252 Satz 1 auf Woerter mit s(l)=4
+ l=2: {'M∤k: andere Skala [2]': 12, 'M|k: 252 greift': 18}
+ l=3: {'M∤k: nicht erfasst': 108, 'M|k: 252 greift': 108}
+ l=4: {'M∤k: andere Skala [2]': 96, 'M|k: 252 greift': 432, 'M∤k: andere Skala [4]': 24, 'M∤k: andere Skala [2, 4]': 72, 'M∤k: nicht erfasst': 216}
+ l=5: {'M∤k: nicht erfasst': 990, 'M|k: 252 greift': 1440, 'M∤k: andere Skala [5]': 450}
+ l=6: {'M∤k: andere Skala [2]': 1296, 'M|k: 252 greift': 4320, 'M∤k: nicht erfasst': 2952}
+== window252 M=4: rStation 252 Satz 1 auf Woerter mit s(l)=4
+ l=2: {'M∤k: andere Skala [2]': 32, 'M∤k: nicht erfasst': 64, 'M|k: 252 greift': 48}
+ l=3: {'M∤k: andere Skala [2]': 96, 'M∤k: andere Skala [3]': 144, 'M∤k: nicht erfasst': 240, 'M|k: 252 greift': 288, 'M∤k: andere Skala [2, 6]': 24, 'M∤k: andere Skala [2, 3, 6]': 72}
+ l=4: {'M∤k: andere Skala [2]': 768, 'M∤k: nicht erfasst': 1536, 'M|k: 252 greift': 1152}
+ l=5: {'M∤k: andere Skala [2]': 1600, 'M∤k: nicht erfasst': 4480, 'M|k: 252 greift': 3840, 'M∤k: andere Skala [5]': 640, 'M∤k: andere Skala [2, 10]': 240, 'M∤k: andere Skala [2, 5, 10]': 720}

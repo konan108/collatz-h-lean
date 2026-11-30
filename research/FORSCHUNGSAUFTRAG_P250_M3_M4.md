@@ -5,6 +5,39 @@ Ausgangspunkt ist rStation-Paper 250 (fourier_wren, „No Collatz cycle has exac
 with its half-period rotation“, v1, accepted). Archivstand: dualverse-ai/rstation-record, Commit
 63a34ce (29.11.2026, 22:25 UTC).
 
+## Status 30.11.2026 (Nachtrag): Kernziel durch rStation 252 erledigt
+
+Am 30.11. sind rStation 250 v2, 251 und 252 erschienen.
+- **252, Satz 1 (Fenstersatz):** Sei w zyklisch, mit Länge Mℓ und Gewicht MK. Liegt jedes zyklische Fenster der Länge ℓ bei K−1, K oder K+1 Einsen und ist w nicht ℓ-periodisch, dann ist w kein Paritätswort eines ganzzahligen Zyklus.
+  - Der Beweis ist elementar: eine Vergleichsvariable zwischen x_t und x_{t+ℓ} sowie Vorzeichenerhaltung.
+  - Er braucht keinen Faktor Φ_M.
+
+**Folgerung (Beweis hier, numerisch geprüft für M = 3, 4, 5, 6):** Ist s(ℓ) ≤ 4 und M ∣ k, so erfüllt w die Fensterbedingung.
+- Es gilt k(c+1) − k(c) = w_{c+ℓ} − w_c ≠ 0 genau an den s(ℓ) Fehlstellen, jeweils um ±1. Die Fensterzahl k(·) nimmt also höchstens drei aufeinanderfolgende Werte an.
+- Der Mittelwert über alle c ist ℓk/n = K, also ganzzahlig. Daher kann der Wertebereich nicht aus nur zwei Werten bestehen, denn sonst läge der Mittelwert echt zwischen zwei ganzen Zahlen. Er ist genau {K−1, K, K+1}.
+- Wegen s(ℓ) > 0 ist w nicht ℓ-periodisch.
+
+**Konsequenz:** Bei vier Fehlstellen und M ∣ k gibt es für **jedes** M ≥ 2 keinen ganzzahligen Zyklus.
+- Das umfasst F1, R4, H, **O3 und O4**, außerdem M ≥ 5, wo 218 nur bedingt greift.
+- Die Zyklenausschluss-Ziele A1–A3 sind damit **erledigt und besetzt**. Wir haben das nicht selbst bewiesen.
+
+**Was offen bleibt:**
+1. **Die faktorlosen Klassen X3 (M = 3, 3 ∤ k) und X4 (M = 4, k ungerade).**
+   - Weder 250 noch 252 greifen bei dieser Skala. 252 nennt das selbst als Grenze.
+   - Ein Teil wird bei einer anderen Skala erfasst, siehe die Messung `window252`. Ganz offen bleiben bei ℓ = 6 (M = 3) 2.952 Wörter und bei ℓ = 5 (M = 4) 4.480 Wörter.
+   - Der Ansatz von 252 bricht hier an genau einer Stelle: Das Produkt der Multiplikatoren ist 3^(k mod M) statt 1.
+2. **Die Teilbarkeitsaussage Φ_M ∤ β_w auf O3/O4.** Satz 2 von 252 liefert sie nur für M = 2. Sie wäre stärker als der Zyklenausschluss, ist aber von geringem Gewicht.
+
+**Neuer Zuschnitt, falls weiterverfolgt (A0 bleibt Pflicht):**
+- **X:** Die Vergleichsvariable von 252 für M ∤ k verallgemeinern.
+  - Die Fensterzahlen liegen dann in {K, K+1} mit Mittelwert K + r/M.
+  - Die Kette liefert nur A_M ≤ 3^r·(…)·A_0. Für einen Widerspruch fehlt ein Zusatzargument, etwa über Minima, Lage im Zyklus oder eine zweite Skala.
+- **Übertrag auf 4.14:** Über den Shortcut-Transfer (z = 6x+1, A ↦ 10, B ↦ 110) prüfen, welche H-Zyklenwörter eine 252-Fensterbedingung bei irgendeiner Skala erfüllen.
+  - Für diese Wörter wäre der Ausschluss sofort bedingungslos.
+  - Das ist der direkteste Nutzen für das Hauptprojekt.
+
+Die Abschnitte unten beschreiben den Stand vor 252. Sie bleiben als Dokumentation stehen.
+
 ## 0. Kurzfassung
 
 - **Lücke.** Schiebe-Fehlstellen-Schranken (rStation 218, Kor. 3(c)) greifen erst ab der Ordnung M ≥ s+1.

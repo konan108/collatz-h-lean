@@ -11,6 +11,7 @@ Befehle:
   open LMAX          Offene Klassen direkt: Phi_M teilt beta? plus Identitaetspruefung
   nofactor LMAX      Woerter ohne zyklotomischen Faktor (M=3: k nicht 0 mod 3; M=4: k ungerade)
   valuation LMAX     Offene Klassen auf der Valuations-Uhr: minimale Fehlstellenzahl (Abgleich Armstrong)
+  window252 M LMAX   Abdeckung durch rStation 252, Satz 1 (Fensterbedingung), auch bei anderen Skalen
   all                Standardlauf (census 3 7, census 4 6, orient 6, open 12, nofactor 6, valuation 8)
 
 Nur Standardbibliothek. Laufzeit des Standardlaufs: wenige Minuten.
@@ -187,6 +188,28 @@ def valuation(L):
                     if a < b: c4['<=4' if min_val_mismatch(val_word(u + u + q2 + q2)) <= 4 else '>4'] += 1
         print(f" l={l}: M=3 offen {dict(c3)} | M=4 offen {dict(c4)}")
 
+# ---------- window252 ----------
+def window_ok(w, L, M):
+    n = len(w); k = sum(w)
+    if k % M or w == w[L:] + w[:L]: return False
+    K = k // M; ww = w + w
+    return all(K - 1 <= sum(ww[c:c + L]) <= K + 1 for c in range(n))
+
+def window252(M, L):
+    print(f"== window252 M={M}: rStation 252 Satz 1 auf Woerter mit s(l)=4")
+    for l in range(2, L + 1):
+        st = Counter()
+        for w in words_s4(M, l):
+            if not primitive(w): continue
+            n = len(w)
+            if sum(w) % M == 0:
+                st['M|k: 252 greift' if window_ok(w, l, M) else 'M|k: 252 greift NICHT'] += 1
+            else:
+                sc = [Mp for Mp in range(2, n + 1) if n % Mp == 0 and window_ok(w, n // Mp, Mp)]
+                st['M∤k: andere Skala ' + str(sc) if sc else 'M∤k: nicht erfasst'] += 1
+        print(f" l={l}: {dict(st)}")
+        sys.stdout.flush()
+
 if __name__ == '__main__':
     cmd = sys.argv[1] if len(sys.argv) > 1 else 'all'
     if cmd == 'census': census(int(sys.argv[2]), int(sys.argv[3]))
@@ -194,5 +217,6 @@ if __name__ == '__main__':
     elif cmd == 'open': open_classes(int(sys.argv[2]))
     elif cmd == 'nofactor': nofactor(int(sys.argv[2]))
     elif cmd == 'valuation': valuation(int(sys.argv[2]))
+    elif cmd == 'window252': window252(int(sys.argv[2]), int(sys.argv[3]))
     else:
         census(3, 7); census(4, 6); orient(6); open_classes(12); nofactor(6); valuation(8)
