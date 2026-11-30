@@ -1,0 +1,45 @@
+# Ausgabe von: python3 research/p250_m3_m4_vorabmessung.py all  (30.11.2026)
+== census M=3
+ l=2: k nicht = 0 mod 3 (kein Phi3-Faktor): 12; auf uuv rotierbar (Familie 1): 12; nicht primitiv: 6; offen (Familie 2): 6
+ l=3: k nicht = 0 mod 3 (kein Phi3-Faktor): 108; auf uuv rotierbar (Familie 1): 72; offen (Familie 2): 36
+ l=4: k nicht = 0 mod 3 (kein Phi3-Faktor): 408; auf uuv rotierbar (Familie 1): 288; nicht primitiv: 24; offen (Familie 2): 144
+ l=5: k nicht = 0 mod 3 (kein Phi3-Faktor): 1440; auf uuv rotierbar (Familie 1): 960; offen (Familie 2): 480
+ l=6: k nicht = 0 mod 3 (kein Phi3-Faktor): 4248; auf uuv rotierbar (Familie 1): 2880; nicht primitiv: 72; offen (Familie 2): 1440
+ l=7: k nicht = 0 mod 3 (kein Phi3-Faktor): 12096; auf uuv rotierbar (Familie 1): 8064; offen (Familie 2): 4032
+== census M=4
+ l=2: s(2l)=4: Paper 250 Satz 1: 64; k ungerade (kein Faktor): 64; s(2l)=8: 16;   davon offen: 8; nicht primitiv: 8;   davon auf gleichgew. uuvv rotierbar: 8; A+B teilt beta (wertlos): 8
+ l=3: s(2l)=4: Paper 250 Satz 1: 384; k ungerade (kein Faktor): 384; s(2l)=8: 96;   davon offen: 48; nicht primitiv: 24;   davon auf gleichgew. uuvv rotierbar: 48; A+B teilt beta (wertlos): 48
+ l=4: s(2l)=4: Paper 250 Satz 1: 1536; k ungerade (kein Faktor): 1536; s(2l)=8: 384;   davon offen: 192; nicht primitiv: 64;   davon auf gleichgew. uuvv rotierbar: 192; A+B teilt beta (wertlos): 192
+ l=5: s(2l)=4: Paper 250 Satz 1: 5120; k ungerade (kein Faktor): 5120; s(2l)=8: 1280;   davon offen: 640; nicht primitiv: 160;   davon auf gleichgew. uuvv rotierbar: 640; A+B teilt beta (wertlos): 640
+ l=6: s(2l)=4: Paper 250 Satz 1: 15360; k ungerade (kein Faktor): 15360; s(2l)=8: 3840;   davon offen: 1920; nicht primitiv: 384;   davon auf gleichgew. uuvv rotierbar: 1920; A+B teilt beta (wertlos): 1920
+== orient: Treppe u,u+e_a,u+e_a+e_b (M=3) bzw. uuvv mit v=u+e_a+e_b (M=4)
+ l=3: {('M3', 'a<b', 'reduziert'): 6, ('M4', 'a<b', 'offen'): 6, ('M3', 'a>b', 'offen'): 6, ('M4', 'a>b', 'offen'): 6}
+ l=4: {('M3', 'a<b', 'reduziert'): 24, ('M4', 'a<b', 'offen'): 24, ('M3', 'a>b', 'offen'): 24, ('M4', 'a>b', 'offen'): 24}
+ l=5: {('M3', 'a<b', 'reduziert'): 80, ('M4', 'a<b', 'offen'): 80, ('M3', 'a>b', 'offen'): 80, ('M4', 'a>b', 'offen'): 80}
+ l=6: {('M3', 'a<b', 'reduziert'): 240, ('M4', 'a<b', 'offen'): 240, ('M3', 'a>b', 'offen'): 240, ('M4', 'a>b', 'offen'): 240}
+== open: offene Klassen in Normalform (Teilbarkeit rotationsinvariant)
+ l=2: M=3 offen 1, Phi3|beta: 0, Identitaet (V3) verletzt: 0 | M=4 offen 1, Phi4|beta: 0, Identitaet (V4) verletzt: 0
+ l=3: M=3 offen 6, Phi3|beta: 0, Identitaet (V3) verletzt: 0 | M=4 offen 6, Phi4|beta: 0, Identitaet (V4) verletzt: 0
+ l=4: M=3 offen 24, Phi3|beta: 0, Identitaet (V3) verletzt: 0 | M=4 offen 24, Phi4|beta: 0, Identitaet (V4) verletzt: 0
+ l=5: M=3 offen 80, Phi3|beta: 0, Identitaet (V3) verletzt: 0 | M=4 offen 80, Phi4|beta: 0, Identitaet (V4) verletzt: 0
+ l=6: M=3 offen 240, Phi3|beta: 0, Identitaet (V3) verletzt: 0 | M=4 offen 240, Phi4|beta: 0, Identitaet (V4) verletzt: 0
+ l=7: M=3 offen 672, Phi3|beta: 0, Identitaet (V3) verletzt: 0 | M=4 offen 672, Phi4|beta: 0, Identitaet (V4) verletzt: 0
+ l=8: M=3 offen 1792, Phi3|beta: 0, Identitaet (V3) verletzt: 0 | M=4 offen 1792, Phi4|beta: 0, Identitaet (V4) verletzt: 0
+ l=9: M=3 offen 4608, Phi3|beta: 0, Identitaet (V3) verletzt: 0 | M=4 offen 4608, Phi4|beta: 0, Identitaet (V4) verletzt: 0
+ l=10: M=3 offen 11520, Phi3|beta: 0, Identitaet (V3) verletzt: 0 | M=4 offen 11520, Phi4|beta: 0, Identitaet (V4) verletzt: 0
+ l=11: M=3 offen 28160, Phi3|beta: 0, Identitaet (V3) verletzt: 0 | M=4 offen 28160, Phi4|beta: 0, Identitaet (V4) verletzt: 0
+ l=12: M=3 offen 67584, Phi3|beta: 0, Identitaet (V3) verletzt: 0 | M=4 offen 67584, Phi4|beta: 0, Identitaet (V4) verletzt: 0
+== nofactor: Woerter mit s(l)=4 ohne zyklotomischen Faktor von Delta
+ l=2: M=3 {'uuv, v=u+-2 Flips': 12} | M=4 k ungerade {'s(2l)=6': 64}
+ l=3: M=3 {'uuv, v=u+-2 Flips': 72, 'Treppe u, u+e_a, u+e_a-e_b': 36} | M=4 k ungerade {'s(2l)=6': 384}
+ l=4: M=3 {'uuv, v=u+-2 Flips': 288, 'Treppe u, u+e_a, u+e_a-e_b': 120} | M=4 k ungerade {'s(2l)=6': 1536}
+ l=5: M=3 {'uuv, v=u+-2 Flips': 960, 'Treppe u, u+e_a, u+e_a-e_b': 480} | M=4 k ungerade {'s(2l)=6': 5120}
+ l=6: M=3 {'uuv, v=u+-2 Flips': 2880, 'Treppe u, u+e_a, u+e_a-e_b': 1368} | M=4 k ungerade {'s(2l)=6': 15360}
+== valuation: offene Klassen, minimale Fehlstellenzahl des Valuationsworts ueber alle Rotationen
+   (<=4: von Armstrong-Knoten zu <=4 Fehlstellen erfasst, bedingt auf EXT-1)
+ l=3: M=3 offen {'<=4': 6} | M=4 offen {'<=4': 6}
+ l=4: M=3 offen {'<=4': 24} | M=4 offen {'<=4': 14, '>4': 10}
+ l=5: M=3 offen {'<=4': 55, '>4': 25} | M=4 offen {'<=4': 36, '>4': 44}
+ l=6: M=3 offen {'<=4': 144, '>4': 96} | M=4 offen {'<=4': 75, '>4': 165}
+ l=7: M=3 offen {'<=4': 147, '>4': 525} | M=4 offen {'<=4': 93, '>4': 579}
+ l=8: M=3 offen {'<=4': 304, '>4': 1488} | M=4 offen {'<=4': 162, '>4': 1630}
