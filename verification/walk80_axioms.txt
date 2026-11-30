@@ -1,0 +1,6 @@
+'WalkModP.beta_injective_on_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WalkModP.slice_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WalkModP.countMean_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WalkModP.countMean_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WalkModP.entropy_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WalkModP.conditional_slice' depends on axioms: [propext, Classical.choice, Quot.sound]
