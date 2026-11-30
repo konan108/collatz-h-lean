@@ -16,3 +16,9 @@ rev = "v4.37.0-rc1"
 
 [[lean_lib]]
 name = "Collatz"
+
+# rStation paper 245 (Gleichverteilung mod d), Lean-Stand des Papers, Commit e347290
+[[require]]
+name = "CollatzLean"
+git = "https://github.com/konan108/collatz-numerator-equidistribution"
+rev = "e3472905ad70f873abde2bacc1b252af0894860a"

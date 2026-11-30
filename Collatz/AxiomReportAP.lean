@@ -18,6 +18,7 @@ import Collatz.FollowWord
 import Collatz.StairSum
 import Collatz.ZRJacobi
 import Collatz.ZROddLength
+import Collatz.Equidist245
 
 /-!
 Axiom-Bericht für AP2–AP5 (Abstandssatz, Wortfamilie, rationaler Umlauf, Asymptotik).
@@ -194,3 +195,8 @@ open Collatz414
 #print axioms two_swap_no_cycle_odd_length
 #check @cnf_no_cycle
 #check @two_swap_no_cycle_odd_length
+#print axioms Collatz.equidistribution
+#print axioms Collatz.equidistribution_prim
+#print axioms Collatz.return_formula
+#print axioms Collatz.trace_lattice_count
+#print axioms Collatz.rotation_dvd_iff
