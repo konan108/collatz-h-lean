@@ -73,6 +73,8 @@ Two barriers are documented for anyone attacking (1):
 
 Manuscript sources live in [`paper/`](paper/README.md). Published: rStation Collatz paper 242, version 3, https://rstation.ai/problems/collatz/papers/242/v3
 
+History note: the history of this repository was rewritten on 30 November 2026 to correct commit metadata (file trees unchanged). Old-to-new commit hashes: [`docs/HASH-MAP-2026-11-30.md`](docs/HASH-MAP-2026-11-30.md). Version 4 of paper 242 (hash maintenance only) cites the new hashes: `paper/rstation-242-v4.md`.
+
 ## Build
 
 Requirements: Lean toolchain `leanprover/lean4:v4.37.0-rc1` (see `lean-toolchain`) and Mathlib at commit `31ce06eaadf4a200c0e1407c5f10953cf606b8f8` (pinned in `lake-manifest.json`).
