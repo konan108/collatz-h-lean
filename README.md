@@ -91,6 +91,7 @@ The two axiom reports print `#print axioms` for every main theorem.
 - `Collatz/`: library modules, all in namespace `Collatz414`. Comments and docstrings are mostly in German.
 - `Collatz.lean`: root file importing all modules.
 - `Collatz/AxiomReport*.lean`: axiom reports. They are not imported by the root file.
+- `research/`: research notes. [`DENKRAHMEN_NEUE_MATHEMATIK.md`](research/DENKRAHMEN_NEUE_MATHEMATIK.md) records how new results arose here and how to look for the next one.
 
 ## Credits and status
 
