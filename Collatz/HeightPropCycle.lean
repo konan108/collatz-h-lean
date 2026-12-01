@@ -64,45 +64,45 @@ theorem aRun_iff_trace : ∀ (l y z : ℕ), ARun l y z ↔ Trace (List.replicate
 
 /-- Zerlegung in Blöcke (zwei verschränkte Aussagen, starke Induktion über die Länge). -/
 theorem blocks_aux : ∀ n (w : List Bool), w.length = n →
-    (∀ k l : ℕ, 1 ≤ k → (w = [] ∨ endsT w) →
-      ∃ P, (∀ p ∈ P, 1 ≤ p.1) ∧
+    (∀ k l : ℕ, 1 ≤ k → 1 ≤ l → (w = [] ∨ endsT w) →
+      ∃ P, (∀ p ∈ P, 1 ≤ p.1 ∧ 1 ≤ p.2) ∧
         List.replicate k false ++ List.replicate l true ++ w = blocksWord P) ∧
     (∀ k : ℕ, 1 ≤ k → endsT w →
-      ∃ P, (∀ p ∈ P, 1 ≤ p.1) ∧ List.replicate k false ++ w = blocksWord P) := by
+      ∃ P, (∀ p ∈ P, 1 ≤ p.1 ∧ 1 ≤ p.2) ∧ List.replicate k false ++ w = blocksWord P) := by
   intro n
   induction n using Nat.strong_induction_on with
   | _ n ih =>
     intro w hw
     cases w with
     | nil =>
-      refine ⟨fun k l hk _ => ⟨[(k, l)], ?_, ?_⟩, fun k hk he => absurd he (by simp [endsT])⟩
+      refine ⟨fun k l hk hl _ => ⟨[(k, l)], ?_, ?_⟩, fun k hk he => absurd he (by simp [endsT])⟩
       · intro p hp
         simp only [List.mem_singleton] at hp
         subst hp
-        exact hk
+        exact ⟨hk, hl⟩
       · simp [blocksWord]
     | cons a w' =>
       have hlt : w'.length < n := by simp at hw; omega
       obtain ⟨ihT, ihU⟩ := ih w'.length hlt w' rfl
       cases a with
       | true =>
-        refine ⟨fun k l hk hend => ?_, fun k hk he => ?_⟩
+        refine ⟨fun k l hk hl hend => ?_, fun k hk he => ?_⟩
         · have hw' : w' = [] ∨ endsT w' := by
             rcases hend with h | h
             · exact absurd h (List.cons_ne_nil _ _)
             · rcases endsT_cons h with ⟨h1, _⟩ | h1
               · exact Or.inl h1
               · exact Or.inr h1
-          obtain ⟨P, hv, he⟩ := ihT k (l + 1) hk hw'
+          obtain ⟨P, hv, he⟩ := ihT k (l + 1) hk (by omega) hw'
           exact ⟨P, hv, by rw [← he]; simp [List.replicate_succ', List.append_assoc]⟩
         · have hw' : w' = [] ∨ endsT w' := by
             rcases endsT_cons he with ⟨h1, _⟩ | h1
             · exact Or.inl h1
             · exact Or.inr h1
-          obtain ⟨P, hv, he'⟩ := ihT k 1 hk hw'
+          obtain ⟨P, hv, he'⟩ := ihT k 1 hk le_rfl hw'
           exact ⟨P, hv, by rw [← he']; simp [List.append_assoc]⟩
       | false =>
-        refine ⟨fun k l hk hend => ?_, fun k hk he => ?_⟩
+        refine ⟨fun k l hk hl hend => ?_, fun k hk he => ?_⟩
         · have hend' : endsT w' := by
             rcases hend with h | h
             · exact absurd h (List.cons_ne_nil _ _)
@@ -113,7 +113,7 @@ theorem blocks_aux : ∀ n (w : List Bool), w.length = n →
           refine ⟨(k, l) :: P', ?_, ?_⟩
           · intro p hp
             rcases List.mem_cons.mp hp with rfl | hp
-            · exact hk
+            · exact ⟨hk, hl⟩
             · exact hv p hp
           · show _ = List.replicate k false ++ List.replicate l true ++ blocksWord P'
             rw [← he']
@@ -125,8 +125,9 @@ theorem blocks_aux : ∀ n (w : List Bool), w.length = n →
           obtain ⟨P, hv, he'⟩ := ihU (k + 1) (by omega) hend'
           exact ⟨P, hv, by rw [← he']; simp [List.replicate_succ', List.append_assoc]⟩
 
-theorem blocks_of_word (w' : List Bool) (h : endsT (false :: w')) :
-    ∃ P : List (ℕ × ℕ), (∀ p ∈ P, 1 ≤ p.1) ∧ P ≠ [] ∧ false :: w' = blocksWord P := by
+/-- Wie `blocks_of_word`, aber mit `k ≥ 1` und `l ≥ 1` in jedem Block. -/
+theorem blocks_of_word_pos (w' : List Bool) (h : endsT (false :: w')) :
+    ∃ P : List (ℕ × ℕ), (∀ p ∈ P, 1 ≤ p.1 ∧ 1 ≤ p.2) ∧ P ≠ [] ∧ false :: w' = blocksWord P := by
   have hend' : endsT w' := by
     rcases endsT_cons h with ⟨_, h2⟩ | h1
     · exact absurd h2 (by decide)
@@ -135,6 +136,11 @@ theorem blocks_of_word (w' : List Bool) (h : endsT (false :: w')) :
   refine ⟨P, hv, ?_, by simpa using he⟩
   rintro rfl
   simp [blocksWord] at he
+
+theorem blocks_of_word (w' : List Bool) (h : endsT (false :: w')) :
+    ∃ P : List (ℕ × ℕ), (∀ p ∈ P, 1 ≤ p.1) ∧ P ≠ [] ∧ false :: w' = blocksWord P := by
+  obtain ⟨P, hv, hP, he⟩ := blocks_of_word_pos w' h
+  exact ⟨P, fun p hp => (hv p hp).1, hP, he⟩
 
 /-- Ein geschlossener Trace über einem Blockwort liefert Folgen `x y k l`. -/
 theorem blocks_trace : ∀ (P : List (ℕ × ℕ)), (∀ p ∈ P, 1 ≤ p.1) → ∀ s t : ℕ,
