@@ -60,3 +60,4 @@ import Collatz.HeightPropFloor
 import Collatz.HeightPropCycle
 import Collatz.HeightPropBig
 import Collatz.HeightPropUniq
+import Collatz.HeightPropGap
