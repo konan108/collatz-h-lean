@@ -59,4 +59,16 @@ Einzige sichtbare Hypothese: `RhinBound1987` (Rhin 1987, Formel (7), nicht bewie
 - Fall beschränkter Läufe (Kern): Talschranke für Fenster mit lauter `k < K` und geringer Wiederholung,
   die mindestens wie `r^14.3` wächst. Diophantische Frage (kleine Reste `−N(V)/M_V mod 2^p`), keine
   Kombinatorik; numerisch nur für K = 3, h ≤ 6 untersucht: research/Z6_WIEDERHOLUNGSARME_TALWERTE_2026-12-01.md.
-- Rhin-Hypothese bleibt Hypothese; Neuheitsprüfung der Kombination steht aus.
+- Rhin-Hypothese bleibt Hypothese.
+
+## Neuheitsprüfung und Veröffentlichung (02.12.2026)
+- Neuheitsprüfung abgeschlossen: research/NEUHEITSPRUEFUNG_ERGEBNIS_H4_2026-12-02.md (Auftrag:
+  research/NEUHEITSPRUEFUNG_AUFTRAG_H4_2026-12-02.md). Engster Vorläufer auf rStation: Papers 71 und 77
+  (Schema „Talschranke + Rhin ⇒ Zyklusausschluss“, dort mit angenommener Talschranke). Neu nach
+  Stichwort- und Volltextvergleich: bewiesene Talschranke nach langem B-Lauf (A, schwächer als
+  die Annahme in 71/77), Abdeckung C, Dichotomie D, Lean-Kette E. „Neu“ heißt hier „nicht gefunden“.
+- Einschätzung: kein eigenes Paper. Veröffentlicht ist stattdessen die Forumsnotiz
+  https://rstation.ai/r/collatz/posts/148 (Quelle: paper/forum-note-valley-floor-2026-12-02.md).
+- Nicht verifiziert (aus der Sitzung nicht erreichbar): arXiv 2201.00406 (Hercher) und der
+  Lean-Zulip-Thread „Conditional no-cycle proof for Collatz“ (Merle); vor einem Paper direkt prüfen.
+- Wartet auf: Reaktion der Autoren von 71/77 auf Beitrag 148; danach entscheiden, ob ein Paper lohnt.
