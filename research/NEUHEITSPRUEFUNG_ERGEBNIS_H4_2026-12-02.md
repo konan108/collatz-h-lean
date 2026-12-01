@@ -42,3 +42,32 @@ Geprüft: Papers 4, 8, 71, 77, 84, 114, 142, 218, 242, 245, 247, 262 und 239–2
 Zusatzbefund: Die Papers 71 und 77 sind der engste Vergleich. Die Idee „exponentiell wachsende Talschranke plus Rhin 13.3 ergibt bedingten Ausschluss“ steht dort schon. Neu bleibt nach dieser Prüfung vor allem die Form der Talschranke und die Lauflängen-Abdeckung C. Bei Paper 71 vor Veröffentlichung im Volltext prüfen, weil es nur über die Webseite gelesen wurde.
 
 Offen: 273, 274, 276–279 und Nummern über 280 nicht geprüft. Die Papers 4, 8, 84, 142, 239, 240, 243, 259, 260, 263, 266 und 268 nur teilweise gelesen.
+
+## rStation-Volltextvergleich (02.12.2026)
+
+Gelesen: Satzaussagen und Beweisschritte von 71 v2 (Hyp. T₂/T₁, Thm 1, Kor. 4), 77 v2 (Thm A–C, Kor. D), 252 (Thm 1, 2), 253 (Thm 1–4, Kor. 6, 9), 254 (Abschn. 1–Anhang), 259 (Thm 1.1–1.9, Kor. 1.10); 260, 263, 266, 268, 249, 261, 264, 265, 267 nur per Stichwortsuche (Lauflänge, Fenster, Dichotomie), ohne Bezug. API-Suche: long run, B-run, window, dichotomy, bounded runs, gap, run length, mean block length, 2.44 (B-run und 2.44 ohne Treffer). Höchste Nummer bleibt 268: 273, 274, 276–290 liefern 404, Abstract-Liste und Suche (nach Datum sortiert) enden bei 268. arXiv 2201.00406 und der Zulip-Thread waren wieder nicht erreichbar (Verbindung fehlgeschlagen), Schritt übersprungen.
+
+Objekt: Die „dimer cycles“ in 71/77 (Kreise (1,2)^u (2)^v, M Kreise) sind dieselben positiven H-Zyklen wie bei uns.
+
+### Vergleich A mit 71/77
+- **a) Hypothese:** 71 (Thm 1/2) und 77 (Thm A, C) *nehmen an*, dass jedes Talzentrum der Tiefe L (bei 77 nur „eligible“ Fenster) den Wert Q ≥ B·A^(L−1) hat; 77 sagt selbst, dass diese Schranken unbewiesen sind. Unsere Schranke ist *bewiesen* (`valley_floor`) und braucht nur einen B-Lauf ≥ K, keine Fenster- oder Laufobergrenze. Urteil: **unvergleichbar** (dort Annahme über alle Täler, hier Satz an Tälern nach langen Läufen).
+- **b) Wachstum:** Unser Wert (9^K−1)^(α^h) fällt mit h, ihr geforderter Wert wächst mit L. Zahlen (L = h): ihr T₂(3,29): 3,4·10⁶ / 3,7·10⁷ / 4,0·10⁸ für h = 2/4/6; T₁(1,82): 2,7·10⁴ / 9,0·10⁴ / 3,0·10⁵. Unser Wert: K=3: 63 / 13 / 5,1; K=6: 3,9·10³ / 181 / 26; K=20: 9,7·10¹¹ / 3,4·10⁷ / 5,3·10⁴. Urteil: als Ersatz für T₂/T₁ **schwächer** (liefert ihre Hypothese nicht), in K dagegen doppelt exponentiell, was ihre Schranken nicht abbilden.
+- **c) Folgerung:** 77 Kor. D schließt ohne Hypothese alle Dimerzyklen mit M ≤ 409 aus (M ≤ 983 über die 2^90-Suche), 71 Kor. 4 M ≤ 235/351; unter T₂/T₁ alle. Wir schließen (bedingt auf Rhin) jede Länge aus, sofern jedes Fenster aus h+1 Blöcken einen B-Lauf ≥ K0·m·h hat. Urteil: **unvergleichbar** (sie: kleine M, wir: strukturelle Klasse beliebiger Länge).
+
+### Tabelle
+
+| Aussage | Urteil | Fundstelle | Begründung |
+|---|---|---|---|
+| A. Talschranke (9^K−1)^(α^h) | neu | 71 v2 Thm 1/2, Hyp. T₂/T₁; 77 v2 Thm A/C | Dort sind wachsende Talschranken Hypothesen (ausdrücklich unbewiesen); eine bewiesene Schranke aus der Länge eines B-Laufs steht in keinem gelesenen Paper. |
+| B. A + Rhin ⇒ (2q)^14.3 ≤ … | teilweise bekannt | 71 v2 Thm 1 (Inputs b, c: Rhin Λ > 2^(−ε)S^(−13.3)); 77 v2 Thm B | Das Schema „Talschranke + Rhin ⇒ Zyklusausschluss“ steht in 71; neu ist nur, dass die eingesetzte Schranke bewiesen statt angenommen ist. |
+| C. Abdeckung: jedes Fenster aus h+1 Blöcken mit B-Lauf ≥ K0·m·h | neu | nächste: 259 Thm 1.9/Kor. 1.10 (Zyklen aus ≤ 41 periodischen Stücken mit ≤ 100 Halbierungen); 252 Thm 1, 253 Thm 1/3 (Gewicht in Fenstern fester Länge) | 259 begrenzt die *Zahl* der periodischen Stücke, 252/253 das *Gewicht* von Fenstern; keine verlangt einen langen Lauf in *jedem* Fenster, und die Anzahl der Stücke ist bei uns unbeschränkt. |
+| D. Dichotomie LongGap / kurze Fenster, typisch ≈ 2,44 | neu | nächste: 253 Kor. 9 (je zwei benachbarte niedrige und hohe Fenster) | 253 trennt nach Fenstergewicht, nicht nach Lauflänge; „2.44“, „bounded runs“ und „dichotomy“ ergaben keinen Treffer zu Lauflängen. |
+| E. Lean-Kette, bedingt nur auf RhinBound1987 | neu auf rStation; außerhalb unklar | 254 (Lean 4.36 core, Realisierer-Rückgewinnung; Rhin nur im Anhang als zweiter Beweis eines Inputs, den das Supplement ganzzahlig beweist); 242, 245, 262 | Kein rStation-Paper hat Rhin als Lean-Hypothese oder schließt in Lean eine Zyklenklasse damit aus; Merle (Zulip) bleibt nicht verifiziert. |
+
+### Folgerung (Paper oder Notiz)
+- Ein eigenes, großes Paper trägt nicht: A ist numerisch klein, B ist das Schema aus 71, und D zeigt selbst, dass der typische Kandidat außerhalb der ausgeschlossenen Klasse liegt.
+- Sinnvoll ist eine kurze eigene Notiz auf rStation, gerahmt als Ergänzung zu 71/77: „bewiesene Talschranke nach langen B-Läufen statt angenommener Talschranken, plus Lean-Kette“.
+- Neuheit tragen C (Ausschluss beliebig langer Zyklen mit langem Lauf in jedem Fenster, ohne Schranke an die Stückzahl wie in 259) und die Lean-Kette (E) mit Rhin als einziger expliziter Hypothese.
+- A gehört als bewiesenes Lemma hinein, B als Anwendung des Schemas aus 71 mit Zitat; D als ehrliche Grenze (typischer Kandidat im beschränkten Fall).
+- Alternative: Abschnitt in 242 (gleiche Abbildung H, ebenfalls Lean); dort fehlt aber der Bezug zu 71/77, daher Notiz bevorzugt.
+- Vor Einreichung: Merle-Thread und Hercher direkt prüfen (hier nicht erreichbar).
