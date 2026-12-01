@@ -254,4 +254,127 @@ theorem no_cycle_blocks (hR : RhinBound1987) (P : List (ℕ × ℕ)) (hP : P ≠
     rw [hsk, hsl]
     exact hbig
 
+/-! ### Rotation eines geschlossenen Wortes und der Endsatz -/
+
+theorem endsT_append_true : ∀ L : List Bool, endsT (L ++ [true])
+  | [] => by simp [endsT]
+  | [a] => by simp [endsT]
+  | a :: c :: r => by
+    have ih := endsT_append_true (c :: r)
+    show endsT (a :: c :: (r ++ [true]))
+    exact ih
+
+theorem trace_pos : ∀ (w : List Bool) (s t : ℕ), Trace w s t → 0 < s → 0 < t
+  | [], s, t, h, hs => by
+    have h' : s = t := h
+    omega
+  | b :: w, s, t, h, hs => by
+    obtain ⟨y, hy, hr⟩ := h
+    refine trace_pos w y t hr ?_
+    cases b with
+    | false =>
+      have hy' : B s y := hy
+      unfold B at hy'
+      omega
+    | true =>
+      have hy' : A s y := hy
+      unfold A at hy'
+      omega
+
+/-- "true, false" kommt als benachbartes Paar vor. -/
+def hasTF : List Bool → Prop
+  | [] => False
+  | [_] => False
+  | a :: b :: r => (a = true ∧ b = false) ∨ hasTF (b :: r)
+
+theorem hasTF_split : ∀ w : List Bool, hasTF w → ∃ u r, w = u ++ true :: false :: r
+  | [], h => by simp [hasTF] at h
+  | [_], h => by simp [hasTF] at h
+  | a :: b :: r, h => by
+    rcases h with ⟨ha, hb⟩ | h
+    · subst ha hb
+      exact ⟨[], r, rfl⟩
+    · obtain ⟨u, r', e⟩ := hasTF_split (b :: r) h
+      exact ⟨a :: u, r', by simp [e]⟩
+
+theorem noTF_form : ∀ w : List Bool, ¬ hasTF w →
+    ∃ a b : ℕ, w = List.replicate a false ++ List.replicate b true
+  | [], _ => ⟨0, 0, rfl⟩
+  | [x], _ => by
+    cases x
+    · exact ⟨1, 0, rfl⟩
+    · exact ⟨0, 1, rfl⟩
+  | x :: y :: r, hn => by
+    simp only [hasTF, not_or] at hn
+    obtain ⟨hxy, ht⟩ := hn
+    obtain ⟨a, b, e⟩ := noTF_form (y :: r) ht
+    cases x with
+    | false =>
+      exact ⟨a + 1, b, by rw [e]; simp [List.replicate_succ]⟩
+    | true =>
+      cases a with
+      | zero =>
+        exact ⟨0, b + 1, by rw [e]; simp [List.replicate_succ]⟩
+      | succ a' =>
+        rw [List.replicate_succ, List.cons_append] at e
+        exact absurd ⟨rfl, (List.cons.inj e).1⟩ hxy
+
+/-- Jedes Wort mit `true` und `false` hat eine Rotation `false :: w'`, die auf `true` endet. -/
+theorem rotate_word (w : List Bool) (hT : true ∈ w) (hF : false ∈ w) :
+    ∃ u v : List Bool, w = u ++ v ∧ ∃ w' : List Bool, v ++ u = false :: w' ∧ endsT (false :: w') := by
+  by_cases hTF : hasTF w
+  · obtain ⟨u, r, e⟩ := hasTF_split w hTF
+    refine ⟨u ++ [true], false :: r, by simp [e], r ++ (u ++ [true]), by simp, ?_⟩
+    have : false :: (r ++ (u ++ [true])) = (false :: (r ++ u)) ++ [true] := by simp
+    rw [this]
+    exact endsT_append_true _
+  · obtain ⟨a, b, e⟩ := noTF_form w hTF
+    rcases a with _ | a'
+    · simp [e] at hF
+    rcases b with _ | b'
+    · simp [e] at hT
+    refine ⟨[], w, by simp, List.replicate a' false ++ List.replicate (b' + 1) true, ?_, ?_⟩
+    · rw [e]; simp [List.replicate_succ]
+    · have : false :: (List.replicate a' false ++ List.replicate (b' + 1) true)
+          = (false :: (List.replicate a' false ++ List.replicate b' true)) ++ [true] := by
+        simp [List.replicate_succ']
+      rw [this]
+      exact endsT_append_true _
+
+/-- Jeder geschlossene positive H-Pfad mit A und B hat eine Rotation als Blockwort. -/
+theorem cycle_word_blocks (w : List Bool) (s : ℕ) (hs : 0 < s) (hw : Trace w s s)
+    (hT : true ∈ w) (hF : false ∈ w) :
+    ∃ (u v : List Bool) (P : List (ℕ × ℕ)) (s' : ℕ), w = u ++ v ∧ P ≠ [] ∧
+      (∀ p ∈ P, 1 ≤ p.1) ∧ v ++ u = blocksWord P ∧ 0 < s' ∧ Trace (blocksWord P) s' s' := by
+  obtain ⟨u, v, hw', w', hvu, hend⟩ := rotate_word w hT hF
+  obtain ⟨P, hv, hP, hPe⟩ := blocks_of_word w' hend
+  have h1 : Trace (u ++ v) s s := by rw [← hw']; exact hw
+  obtain ⟨s', hu, hv'⟩ := trace_append.mp h1
+  have hc : Trace (v ++ u) s' s' := trace_append.mpr ⟨s, hv', hu⟩
+  refine ⟨u, v, P, s', hw', hP, hv, ?_, trace_pos u s s' hu hs, ?_⟩
+  · rw [hvu]; exact hPe
+  · rw [← hPe, ← hvu]; exact hc
+
+/-- Lange-Lauf-Bedingung auf einer Blockliste (zyklisch indiziert). -/
+def LongGap (P : List (ℕ × ℕ)) (K h : ℕ) : Prop :=
+  ∀ i < P.length, ∃ j d, d ≤ h ∧ K ≤ (P.getD (j % P.length) (0, 0)).1 ∧
+    (j + d) % P.length = i
+
+/-- Größenbedingung `(2q)^14.3 ≤ (9^K − 1)^(α^h)`, `q = 2 Σk + Σl`. -/
+def BigEnough (P : List (ℕ × ℕ)) (K h : ℕ) : Prop :=
+  (((2 * (2 * (∑ i ∈ Finset.range P.length, (P.getD i (0, 0)).1) +
+      (∑ i ∈ Finset.range P.length, (P.getD i (0, 0)).2)) : ℕ) : ℝ) ^ (14.3 : ℝ))
+    ≤ ((9 : ℝ) ^ K - 1) ^ ((Real.logb 4 3) ^ h)
+
+/-- **Endsatz.** Ein positiver geschlossener H-Pfad `w` mit A und B, dessen Blockdarstellung
+(jede Rotation, die ein Blockwort ist) `LongGap` und `BigEnough` erfüllt, existiert nicht
+(unter der Hypothese `RhinBound1987`). -/
+theorem no_H_cycle_of_long_runs (hR : RhinBound1987) (w : List Bool) (s : ℕ) (hs : 0 < s)
+    (hw : Trace w s s) (hT : true ∈ w) (hF : false ∈ w) (K h : ℕ) (hK1 : 1 ≤ K) (hh : 1 ≤ h)
+    (hrot : ∀ (P : List (ℕ × ℕ)) (u v : List Bool), w = u ++ v → v ++ u = blocksWord P →
+      LongGap P K h ∧ BigEnough P K h) : False := by
+  obtain ⟨u, v, P, s', hw', hP, hv, hPe, hs', hTr⟩ := cycle_word_blocks w s hs hw hT hF
+  obtain ⟨h1, h2⟩ := hrot P u v hw' hPe
+  exact no_cycle_blocks hR P hP hv s' hs' hTr K h hK1 hh h1 h2
+
 end Collatz414

@@ -130,3 +130,5 @@ open Collatz414
 #print axioms Collatz414.no_cycle_of_long_runs_q
 #print axioms Collatz414.blocks_of_word
 #print axioms Collatz414.no_cycle_blocks
+#print axioms Collatz414.cycle_word_blocks
+#print axioms Collatz414.no_H_cycle_of_long_runs
