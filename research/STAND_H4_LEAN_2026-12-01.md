@@ -20,7 +20,15 @@ Einzige sichtbare Hypothese: `RhinBound1987` (Rhin 1987, Formel (7), nicht bewie
   - **Endsatz `no_H_cycle_of_long_runs`**: positiver geschlossener H-Pfad `w` mit A und B
     existiert nicht, wenn jede Blockrotation `LongGap P K h` und `BigEnough P K h` erfüllt.
 
-## K-Tabelle für `BigEnough` (kleinstes K, M ≤ 2q, Python-Rechnung, nicht in Lean)
+- `HeightPropBig.lean` (Rechenlemma, Branch bigenough):
+  - `logb_four_three_ge`: `α ≥ 42/53`; `big_of_bounds`, `bigEnough_of_bounds` (ganzzahlige Bedingung
+    `143·b·p·53^h ≤ 10·a·E·42^h` aus `(2Q)^a ≤ 2^b`, `2^E ≤ (9^K−1)^p`).
+  - `K0 m h = ⌈143·m·53^h/(30·42^h)⌉`, `bigEnough_of_K0`: `blockQ P ≤ Q`, `2Q ≤ 2^m`, `K ≥ K0` ⇒ `BigEnough`
+    (grob, ca. 5–7 % über der Tabelle, z. B. q = 10^6, h = 2: 160 statt 151).
+  - `bigEnough_q{3,6,9,12}_h{1..4}`: ganze Tabelle exakt in Lean (`decide +kernel`).
+  - `no_H_cycle_of_K0`: Endsatz mit `2·(2·#B + #A) ≤ 2^m`, `K0 m h ≤ K`; offen bleibt nur `LongGap`.
+
+## K-Tabelle für `BigEnough` (kleinstes K, M ≤ 2q; seit HeightPropBig in Lean bestätigt)
 | q | h=1 | h=2 | h=3 | h=4 |
 |---|---|---|---|---|
 | 10^3 | 63 | 79 | 100 | 126 |
@@ -29,7 +37,7 @@ Einzige sichtbare Hypothese: `RhinBound1987` (Rhin 1987, Formel (7), nicht bewie
 | 10^12 | 233 | 294 | 371 | 468 |
 
 ## Offen
-- Rechenlemma: `BigEnough` aus `K`, `q` und `h` (Real.logb-Abschätzung), bisher nur numerisch.
+- Rechenlemma `BigEnough`: erledigt (HeightPropBig.lean).
 - Kombinatorik: für welche Wortklassen gilt `LongGap` (Paper-Aussage, Besetzung prüfen).
 - Fall beschränkter Läufe: research/Z6_WIEDERHOLUNGSARME_TALWERTE_2026-12-01.md.
 - Rhin-Hypothese bleibt Hypothese; Neuheitsprüfung der Kombination steht aus.
