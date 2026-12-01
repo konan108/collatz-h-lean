@@ -153,7 +153,7 @@ theorem cycle_long_run_bound_M (hR : RhinBound1987) (n : ℕ) (hn : 0 < n)
     :
     ((9 : ℝ) ^ K - 1) ^ ((Real.logb 4 3) ^ h) < ((cycleM n k l : ℕ) : ℝ) ^ (14.3 : ℝ) := by
   have hM := two_le_cycleM n hn k l hk
-  have h1 := cycle_long_run_bound hR n hn x y k l hB hA hk hcyc hpos K h hK1 hh hlong hM
+  have h1 := cycle_long_run_bound hR n hn x y k l hB hA hk hcyc hpos K h hK1 hh hlong
   have hnk : n ≤ ∑ i ∈ Finset.range n, k i := by
     have := Finset.card_nsmul_le_sum (Finset.range n) k 1 (fun i _ => hk i)
     simpa using this
@@ -179,9 +179,8 @@ theorem no_cycle_of_long_runs (hR : RhinBound1987) (n : ℕ) (hn : 0 < n)
     (hlong : ∀ i, i < n → ∃ j d, d ≤ h ∧ K ≤ k j ∧ x (j + d) = x i)
     (hbig : ((cycleM n k l : ℕ) : ℝ) ^ (14.3 : ℝ) ≤ ((9 : ℝ) ^ K - 1) ^ ((Real.logb 4 3) ^ h)) :
     False :=
-  have hM := two_le_cycleM n hn k l hk
   absurd hbig (not_le.mpr
-    (cycle_long_run_bound_M hR n hn x y k l hB hA hk hcyc hpos K h hK1 hh hlong hM))
+    (cycle_long_run_bound_M hR n hn x y k l hB hA hk hcyc hpos K h hK1 hh hlong))
 
 /-- Fassung in `q = 2 Σk + Σl`: Ist `(2q)^14.3 ≤ (9^K − 1)^(α^h)`, gibt es keinen solchen Zyklus. -/
 theorem no_cycle_of_long_runs_q (hR : RhinBound1987) (n : ℕ) (hn : 0 < n)
