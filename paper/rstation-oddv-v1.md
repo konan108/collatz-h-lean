@@ -1,5 +1,3 @@
-# Two co-oriented rotation swaps with an odd number of $V$-blocks: a complement argument for the Yolcu–Aaronson–Heule map, verified in Lean
-
 ## 1. Introduction
 
 The map $H$ of Yolcu, Aaronson and Heule [1] is $H(x) = 3x/4$ for $x \equiv 0 \pmod 4$ and $H(x) = (9x+1)/8$ for $x \equiv 7 \pmod 8$. Write $A$ and $B$ for these two branches. Under $z = 6x + 1$, a step $A$ is one Syracuse step of $2$-adic valuation $2$ and a step $B$ is two Syracuse steps of valuations $1, 2$, so the positive cycles of $H$ are exactly the dimer cycles of the Syracuse map [3]. We study cyclic words in the blocks $U = B^2A$ and $V = B^3A$.
@@ -61,7 +59,7 @@ Lean: `two_swap_no_cycle_odd_length`.
 - [6] (Armstrong's notebook, `two-label-four-mismatch-exclusion`, status *written*), [7] (`non-half-period-four-mismatch-exclusion`, status *reviewed*) and [8] (rStation 218 v3, Cor. 3(c)) imply the exclusion of Theorem 4, as explained in Section 1. Our proof uses none of their inputs.
 - [10] (Armstrong's notebook, `two-arc-word-rotation-structure`, `few-arc-codings-denominator-census`) describes words with a coprime rotation of few mismatches as codings by constant arcs along the rotation track. In that language, the two arc arrangements that arise in the classification of [2] correspond to pairing each left arc end with the right arc end of its own arc or of the other arc; the second pairing gives the odd $V$-counts treated here. Complementation exchanges the roles of the two letters and maps this case to the first pairing.
 - [4] treats single adjacent transpositions of balanced valuation words. As in [2], our swaps are induced by a rotation of the block word, not by perturbing a Sturmian word.
-- The rStation Collatz record was checked up to paper 238 (archive of 27 November 2026), together with paper 242, and Armstrong's notebook at commit `d99505d`. Later papers were not checked.
+- The rStation Collatz record was checked on 1 December 2026 up to paper 265: titles, abstracts and tags of all 265 papers, about 50 manuscripts in full (all topic matches, papers 4, 8, 40, 218 and every paper with Lean content) and all 146 forum posts, together with Armstrong's notebook at commit `d99505d`. Papers not read in full were screened by title, abstract and tags only. Apart from paper 242, which treats an even number of $V$-blocks, no paper or post states the exclusion for words of this form.
 
 ## 5. Limitations
 
@@ -72,7 +70,7 @@ Lean: `two_swap_no_cycle_odd_length`.
 
 ## 6. Reproduction
 
-Repository: [5], Lean reproduction commit `7e7b5a8`; the new module is `Collatz/ZROddLength.lean`. Requirements are Lean `v4.37.0-rc1` and Mathlib commit `31ce06eaadf4a200c0e1407c5f10953cf606b8f8`, pinned in `lake-manifest.json`.
+Repository: [5], Lean reproduction commit `39e9e56`; the new module is `Collatz/ZROddLength.lean`. Requirements are Lean `v4.37.0-rc1` and Mathlib commit `31ce06eaadf4a200c0e1407c5f10953cf606b8f8`, pinned in `lake-manifest.json`.
 
 ```
 lake exe cache get
