@@ -257,7 +257,7 @@ theorem rot_blocks (P Q : List (ℕ × ℕ)) (hPc : ∀ p ∈ P, 1 ≤ p.1 ∧ 1
     · exact hPc p (List.mem_of_mem_take h)
   · rw [blocksWord_append, ← e1, ← e2]; exact hQ
 
-theorem getD_rotate (P : List (ℕ × ℕ)) (hP : P ≠ []) (r i : ℕ) :
+theorem blockGetD_rotate (P : List (ℕ × ℕ)) (hP : P ≠ []) (r i : ℕ) :
     (P.rotate r).getD (i % P.length) (0, 0) = P.getD ((i + r) % P.length) (0, 0) := by
   have hn : 0 < P.length := List.length_pos_of_ne_nil hP
   rw [List.getD_eq_getElem?_getD, List.getD_eq_getElem?_getD,
@@ -273,7 +273,7 @@ theorem longGap_rotate (P : List (ℕ × ℕ)) (hP : P ≠ []) (K h r : ℕ) (hL
   obtain ⟨m, hm⟩ : ∃ m, P.length = m + 1 := ⟨P.length - 1, by omega⟩
   obtain ⟨j, d, hd, hK, hjd⟩ := hL ((i + r) % P.length) (Nat.mod_lt _ hn)
   refine ⟨j + r * m, d, hd, ?_, ?_⟩
-  · rw [getD_rotate P hP, show j + r * m + r = j + r * P.length by rw [hm]; ring,
+  · rw [blockGetD_rotate P hP, show j + r * m + r = j + r * P.length by rw [hm]; ring,
       Nat.add_mul_mod_self_right]
     exact hK
   · have h1 : (j + r * m + d + r) % P.length = (i + r) % P.length := by
