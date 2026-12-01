@@ -55,3 +55,4 @@ import Collatz.Equidist245
 import Collatz.SignLemma
 import Collatz.HeightProp
 import Collatz.HeightPropH4
+import Collatz.HeightPropBridge
