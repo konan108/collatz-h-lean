@@ -116,7 +116,7 @@ theorem cycle_long_run_bound (hR : RhinBound1987) (n : ℕ) (hn : 0 < n)
     ((9 : ℝ) ^ K - 1) ^ ((Real.logb 4 3) ^ h) < ((cycleM n k l : ℕ) : ℝ) ^ (13.3 : ℝ) * n := by
   have hT : 0 < ((9 : ℝ) ^ K - 1) ^ ((Real.logb 4 3) ^ h) :=
     Real.rpow_pos_of_pos (by linarith [nine_pow_sub_one_ge_one hK1]) _
-  have hxT : ∀ i, ((9 : ℝ) ^ K - 1) ^ ((Real.logb 4 3) ^ h) ≤ (x i : ℝ) := by
+  have hxT : ∀ i, i < n → ((9 : ℝ) ^ K - 1) ^ ((Real.logb 4 3) ^ h) ≤ (x i : ℝ) := by
     intro i hi
     obtain ⟨j, d, hd, hKj, hx⟩ := hlong i hi
     rw [← hx]
