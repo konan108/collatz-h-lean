@@ -144,3 +144,7 @@ open Collatz414
 #print axioms Collatz414.blocksWord_inj
 #print axioms Collatz414.cycle_word_blocks_pos
 #print axioms Collatz414.no_H_cycle_canon
+#print axioms Collatz414.blocksWord_split
+#print axioms Collatz414.rot_blocks
+#print axioms Collatz414.longGap_rotate
+#print axioms Collatz414.no_H_cycle_word

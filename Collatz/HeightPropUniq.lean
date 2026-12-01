@@ -133,4 +133,186 @@ theorem no_H_cycle_canon (hR : RhinBound1987) (w : List Bool) (s : ℕ) (hs : 0 
     (hgap P u v hv hw' hPe)
     (bigEnough_of_K0 P K h _ m hK1 (blockQ_of_rot w u v P hw' hPe).le hm hK0)
 
+/-! ## Rotationen: Blockwort-Rotation ↔ Blocklisten-Rotation, `LongGap` rotationsinvariant -/
+
+theorem blocksWord_append (A B : List (ℕ × ℕ)) :
+    blocksWord (A ++ B) = blocksWord A ++ blocksWord B := by
+  induction A with
+  | nil => simp [blocksWord]
+  | cons p A ih => simp [blocksWord, ih]
+
+/-- Im Wort `B^k A^l` folgt nie ein `false` auf ein `true`. -/
+theorem no_true_false (l : ℕ) : ∀ (k : ℕ) (x c : List Bool),
+    List.replicate k false ++ List.replicate l true = x ++ c →
+    x.getLast? = some true → c.head? = some false → False := by
+  intro k
+  induction k with
+  | zero =>
+    intro x c h hx hc
+    rw [List.replicate_zero, List.nil_append] at h
+    cases c with
+    | nil => simp at hc
+    | cons a c0 =>
+      simp only [List.head?_cons, Option.some.injEq] at hc
+      subst hc
+      have hm : false ∈ List.replicate l true := by rw [h]; simp
+      simp [List.mem_replicate] at hm
+  | succ k ih =>
+    intro x c h hx hc
+    rw [List.replicate_succ, List.cons_append] at h
+    cases x with
+    | nil => simp at hx
+    | cons a x' =>
+      rw [List.cons_append, List.cons.injEq] at h
+      obtain ⟨ha, h2⟩ := h
+      subst ha
+      cases x' with
+      | nil => simp at hx
+      | cons b x'' =>
+        rw [List.getLast?_cons_cons] at hx
+        exact ih _ c h2 hx hc
+
+/-- Ein Schnitt `x | y` eines Blockworts mit `x` nicht auf B endend und `y` nicht mit A
+beginnend liegt auf einer Blockgrenze. -/
+theorem blocksWord_split : ∀ (P : List (ℕ × ℕ)) (x y : List Bool), blocksWord P = x ++ y →
+    x.getLast? ≠ some false → y.head? ≠ some true →
+    ∃ j, x = blocksWord (P.take j) ∧ y = blocksWord (P.drop j)
+  | [], x, y, h, _, _ => by
+    have h' : x = [] ∧ y = [] := by simpa [blocksWord] using h.symm
+    exact ⟨0, by simp [h'.1, blocksWord], by simp [h'.2, blocksWord]⟩
+  | p :: P, x, y, h, hxl, hyh => by
+    by_cases hx0 : x = []
+    · subst hx0
+      exact ⟨0, by simp [blocksWord], by simpa using h.symm⟩
+    simp only [blocksWord] at h
+    rcases List.append_eq_append_iff.mp h with ⟨a', hx, hb⟩ | ⟨c', hR, hy⟩
+    · have ha' : a'.getLast? ≠ some false := by
+        intro hf; apply hxl; rw [hx, List.getLast?_append, hf]; rfl
+      obtain ⟨j, e1, e2⟩ := blocksWord_split P a' y hb ha' hyh
+      refine ⟨j + 1, ?_, ?_⟩
+      · rw [hx, e1]; simp [blocksWord]
+      · rw [List.drop_succ_cons]; exact e2
+    · by_cases hc : c' = []
+      · subst hc
+        refine ⟨1, ?_, ?_⟩
+        · rw [List.append_nil] at hR; rw [← hR]; simp [blocksWord]
+        · rw [hy]; simp
+      · obtain ⟨a, c0, rfl⟩ := List.exists_cons_of_ne_nil hc
+        have ha : a = false := by
+          cases a with
+          | false => rfl
+          | true => exfalso; apply hyh; rw [hy]; rfl
+        subst ha
+        have hxt : x.getLast? = some true := by
+          cases hg : x.getLast? with
+          | none => exact absurd (List.getLast?_eq_none_iff.mp hg) hx0
+          | some b =>
+            cases b with
+            | false => exact absurd hg hxl
+            | true => rfl
+        exact no_true_false p.2 p.1 x (false :: c0) hR hxt rfl
+
+theorem blocksWord_last (P : List (ℕ × ℕ)) (hv : ∀ p ∈ P, 1 ≤ p.1 ∧ 1 ≤ p.2) :
+    (blocksWord P).getLast? ≠ some false := by
+  induction P with
+  | nil => simp [blocksWord]
+  | cons p P ih =>
+    have ih' := ih (fun q hq => hv q (List.mem_cons_of_mem _ hq))
+    intro hf
+    rw [blocksWord, List.getLast?_append] at hf
+    cases hP' : (blocksWord P).getLast? with
+    | some b =>
+      rw [hP'] at hf
+      have hb : b = false := by simpa using hf
+      exact ih' (by rw [hP', hb])
+    | none =>
+      rw [hP'] at hf
+      obtain ⟨n, hn⟩ : ∃ n, p.2 = n + 1 := ⟨p.2 - 1, by have := (hv p (by simp)).2; omega⟩
+      rw [hn, List.replicate_succ'] at hf
+      simp at hf
+
+/-- Zwei kanonische Blocklisten, deren Blockwörter Rotationen voneinander sind, sind
+Rotationen voneinander. -/
+theorem rot_blocks (P Q : List (ℕ × ℕ)) (hPc : ∀ p ∈ P, 1 ≤ p.1 ∧ 1 ≤ p.2)
+    (hQc : ∀ q ∈ Q, 1 ≤ q.1 ∧ 1 ≤ q.2) (x y : List Bool) (hP : blocksWord P = x ++ y)
+    (hQ : blocksWord Q = y ++ x) : ∃ j, Q = P.drop j ++ P.take j := by
+  have hxl : x.getLast? ≠ some false := by
+    intro hf; apply blocksWord_last Q hQc; rw [hQ, List.getLast?_append, hf]; rfl
+  have hyh : y.head? ≠ some true := by
+    intro ht
+    rcases blocksWord_head Q (fun q hq => (hQc q hq).1) with h | ⟨T, h⟩
+    · rw [hQ, List.append_eq_nil_iff] at h; rw [h.1] at ht; simp at ht
+    · rw [hQ] at h
+      cases y with
+      | nil => simp at ht
+      | cons a y' =>
+        simp only [List.head?_cons, Option.some.injEq] at ht
+        simp only [List.cons_append, List.cons.injEq] at h
+        rw [ht] at h; exact absurd h.1 (by decide)
+  obtain ⟨j, e1, e2⟩ := blocksWord_split P x y hP hxl hyh
+  refine ⟨j, blocksWord_inj Q _ hQc ?_ ?_⟩
+  · intro p hp
+    rcases List.mem_append.mp hp with h | h
+    · exact hPc p (List.mem_of_mem_drop h)
+    · exact hPc p (List.mem_of_mem_take h)
+  · rw [blocksWord_append, ← e1, ← e2]; exact hQ
+
+theorem getD_rotate (P : List (ℕ × ℕ)) (hP : P ≠ []) (r i : ℕ) :
+    (P.rotate r).getD (i % P.length) (0, 0) = P.getD ((i + r) % P.length) (0, 0) := by
+  have hn : 0 < P.length := List.length_pos_of_ne_nil hP
+  rw [List.getD_eq_getElem?_getD, List.getD_eq_getElem?_getD,
+    List.getElem?_rotate (Nat.mod_lt _ hn), Nat.mod_add_mod]
+
+/-- `LongGap` ist rotationsinvariant. -/
+theorem longGap_rotate (P : List (ℕ × ℕ)) (hP : P ≠ []) (K h r : ℕ) (hL : LongGap P K h) :
+    LongGap (P.rotate r) K h := by
+  unfold LongGap at *
+  rw [List.length_rotate]
+  intro i hi
+  have hn : 0 < P.length := List.length_pos_of_ne_nil hP
+  obtain ⟨m, hm⟩ : ∃ m, P.length = m + 1 := ⟨P.length - 1, by omega⟩
+  obtain ⟨j, d, hd, hK, hjd⟩ := hL ((i + r) % P.length) (Nat.mod_lt _ hn)
+  refine ⟨j + r * m, d, hd, ?_, ?_⟩
+  · rw [getD_rotate P hP, show j + r * m + r = j + r * P.length by rw [hm]; ring,
+      Nat.add_mul_mod_self_right]
+    exact hK
+  · have h1 : (j + r * m + d + r) % P.length = (i + r) % P.length := by
+      rw [show j + r * m + d + r = (j + d) + r * P.length by rw [hm]; ring,
+        Nat.add_mul_mod_self_right, hjd, Nat.mod_mod]
+    have h2 : (j + r * m + d) % P.length = i % P.length := Nat.ModEq.add_right_cancel' r h1
+    rw [h2, Nat.mod_eq_of_lt hi]
+
+theorem longGap_dropTake (P : List (ℕ × ℕ)) (hP : P ≠ []) (K h j : ℕ) (hL : LongGap P K h) :
+    LongGap (P.drop j ++ P.take j) K h := by
+  by_cases hj : j ≤ P.length
+  · rw [← List.rotate_eq_drop_append_take hj]; exact longGap_rotate P hP K h j hL
+  · rw [List.drop_eq_nil_of_le (by omega), List.take_of_length_le (by omega), List.nil_append]
+    exact hL
+
+/-- **Endsatz (Wortform).** Es genügt `LongGap` für **eine** kanonische Blockdarstellung
+`P0` einer Rotation von `w`; alle anderen sind Rotationen davon. -/
+theorem no_H_cycle_word (hR : RhinBound1987) (w : List Bool) (s : ℕ) (hs : 0 < s)
+    (hw : Trace w s s) (hT : true ∈ w) (hF : false ∈ w) (K h m : ℕ) (hK1 : 1 ≤ K)
+    (hh : 1 ≤ h) (hm : 2 * (2 * w.count false + w.count true) ≤ 2 ^ m) (hK0 : K0 m h ≤ K)
+    (P0 : List (ℕ × ℕ)) (hP0c : ∀ p ∈ P0, 1 ≤ p.1 ∧ 1 ≤ p.2) (u0 v0 : List Bool)
+    (hw0 : w = u0 ++ v0) (h0 : v0 ++ u0 = blocksWord P0) (hgap : LongGap P0 K h) : False := by
+  have hTm : true ∈ v0 ++ u0 := by
+    rw [hw0] at hT; rw [List.mem_append] at hT ⊢; tauto
+  have hpos : 0 < (v0 ++ u0).length := List.length_pos_of_mem hTm
+  have hP0 : P0 ≠ [] := by
+    rintro rfl; rw [h0] at hTm; simp [blocksWord] at hTm
+  refine no_H_cycle_canon hR w s hs hw hT hF K h m hK1 hh hm hK0 ?_
+  intro P u v hPc hu hvu
+  have hrot : v ++ u = (v0 ++ u0).rotate (v0.length + u.length) := by
+    rw [← List.rotate_rotate, List.rotate_append_length_eq, ← hw0, hu,
+      List.rotate_append_length_eq]
+  set k := (v0.length + u.length) % (v0 ++ u0).length with hk
+  have hkle : k ≤ (v0 ++ u0).length := (Nat.mod_lt _ hpos).le
+  have hvu' : v ++ u = (v0 ++ u0).drop k ++ (v0 ++ u0).take k := by
+    rw [hrot, ← List.rotate_mod, ← hk, List.rotate_eq_drop_append_take hkle]
+  obtain ⟨j, hj⟩ := rot_blocks P0 P hP0c hPc ((v0 ++ u0).take k) ((v0 ++ u0).drop k)
+    (by rw [← h0, List.take_append_drop]) (by rw [← hvu, hvu'])
+  rw [hj]
+  exact longGap_dropTake P0 hP0 K h j hgap
+
 end Collatz414
