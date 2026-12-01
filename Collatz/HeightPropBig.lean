@@ -64,7 +64,7 @@ theorem big_of_bounds {x : ℝ} (hx0 : 0 ≤ x) {K h a b E p : ℕ} (ha : 0 < a)
     gcongr
   rw [show (14.3 : ℝ) = 143 / 10 by norm_num]
   calc x ^ ((143 : ℝ) / 10) = (x ^ (a : ℝ)) ^ ((143 / 10 : ℝ) / a) := by
-        rw [← Real.rpow_mul hx0]; congr 1; first | (field_simp; ring) | field_simp
+        rw [← Real.rpow_mul hx0]; congr 1; field_simp
     _ ≤ ((2 : ℝ) ^ (b : ℝ)) ^ ((143 / 10 : ℝ) / a) :=
         Real.rpow_le_rpow (Real.rpow_nonneg hx0 _) hxa' (by positivity)
     _ = (2 : ℝ) ^ ((b : ℝ) * ((143 / 10) / a)) := by rw [← Real.rpow_mul (by norm_num)]
@@ -74,7 +74,7 @@ theorem big_of_bounds {x : ℝ} (hx0 : 0 ≤ x) {K h a b E p : ℕ} (ha : 0 < a)
     _ ≤ (((9 : ℝ) ^ K - 1) ^ (p : ℝ)) ^ ((42 / 53 : ℝ) ^ h / p) :=
         Real.rpow_le_rpow (by positivity) hE' (by positivity)
     _ = ((9 : ℝ) ^ K - 1) ^ ((42 / 53 : ℝ) ^ h) := by
-        rw [← Real.rpow_mul hY0]; congr 1; first | (field_simp; ring) | field_simp
+        rw [← Real.rpow_mul hY0]; congr 1; field_simp
     _ ≤ ((9 : ℝ) ^ K - 1) ^ ((Real.logb 4 3) ^ h) :=
         Real.rpow_le_rpow_of_exponent_le hY1 hal
 
@@ -85,17 +85,22 @@ def blockQ (P : List (ℕ × ℕ)) : ℕ :=
 
 /-- `BigEnough` aus Schranken `blockQ P ≤ Q`, `(2Q)^a ≤ 2^b`, `2^E ≤ (9^K − 1)^p`. -/
 theorem bigEnough_of_bounds (P : List (ℕ × ℕ)) (K h Q a b E p : ℕ) (hK : 1 ≤ K)
-    (ha : 0 < a) (hp : 0 < p) (hq : blockQ P ≤ Q) (hQ : (2 * (Q : ℝ)) ^ a ≤ 2 ^ b)
-    (hE : (2 : ℝ) ^ E ≤ ((9 : ℝ) ^ K - 1) ^ p)
+    (ha : 0 < a) (hp : 0 < p) (hq : blockQ P ≤ Q) (hQ : (2 * Q) ^ a ≤ 2 ^ b)
+    (hE : 2 ^ E ≤ (9 ^ K - 1) ^ p)
     (hc : 143 * b * p * 53 ^ h ≤ 10 * a * E * 42 ^ h) : BigEnough P K h := by
   unfold BigEnough
   change (((2 * blockQ P : ℕ) : ℝ)) ^ (14.3 : ℝ) ≤ _
-  refine big_of_bounds (Nat.cast_nonneg _) ha hp hK ?_ hE hc
+  have h9 : 0 < 9 ^ K := by positivity
+  have hc9 : ((9 ^ K - 1 : ℕ) : ℝ) = (9 : ℝ) ^ K - 1 := by rw [Nat.cast_sub h9]; push_cast; ring
+  have hE' : (2 : ℝ) ^ E ≤ ((9 : ℝ) ^ K - 1) ^ p := by
+    rw [← hc9]; exact_mod_cast hE
+  have hQ' : (2 * (Q : ℝ)) ^ a ≤ 2 ^ b := by exact_mod_cast hQ
+  refine big_of_bounds (Nat.cast_nonneg _) ha hp hK ?_ hE' hc
   have hx : (((2 * blockQ P : ℕ) : ℝ)) ≤ 2 * (Q : ℝ) := by
     have : (blockQ P : ℝ) ≤ Q := by exact_mod_cast hq
     push_cast; linarith
   calc (((2 * blockQ P : ℕ) : ℝ)) ^ a ≤ (2 * (Q : ℝ)) ^ a := by gcongr
-    _ ≤ 2 ^ b := hQ
+    _ ≤ 2 ^ b := hQ'
 
 /-- Aufgerundete Division: `n ≤ d · ⌈n/d⌉`. -/
 theorem le_mul_ceil_div (n d : ℕ) (hd : 0 < d) : n ≤ d * ((n + d - 1) / d) := by
@@ -111,12 +116,9 @@ def K0 (m h : ℕ) : ℕ := (143 * m * 53 ^ h + 30 * 42 ^ h - 1) / (30 * 42 ^ h)
 theorem bigEnough_of_K0 (P : List (ℕ × ℕ)) (K h Q m : ℕ) (hK : 1 ≤ K) (hq : blockQ P ≤ Q)
     (hm : 2 * Q ≤ 2 ^ m) (hK0 : K0 m h ≤ K) : BigEnough P K h := by
   refine bigEnough_of_bounds P K h Q 1 m (3 * K) 1 hK one_pos one_pos hq ?_ ?_ ?_
-  · rw [pow_one]; exact_mod_cast hm
+  · rw [pow_one]; exact hm
   · have h89 : 8 ^ K < 9 ^ K := Nat.pow_lt_pow_left (by norm_num) (by omega)
-    have h2 : 8 ^ K + 1 ≤ 9 ^ K := h89
-    have h3 : (8 : ℝ) ^ K + 1 ≤ 9 ^ K := by exact_mod_cast h2
-    have h8 : ((2 : ℝ) ^ 3) ^ K = 8 ^ K := by norm_num
-    rw [pow_one, pow_mul, h8]; linarith
+    rw [pow_one, pow_mul, show (2 : ℕ) ^ 3 = 8 by norm_num]; omega
   · have h1 := le_mul_ceil_div (143 * m * 53 ^ h) (30 * 42 ^ h) (by positivity)
     have h2 : 30 * 42 ^ h * ((143 * m * 53 ^ h + 30 * 42 ^ h - 1) / (30 * 42 ^ h)) ≤
         30 * 42 ^ h * K := Nat.mul_le_mul_left _ hK0
@@ -129,82 +131,82 @@ theorem bigEnough_of_K0 (P : List (ℕ × ℕ)) (K h Q m : ℕ) (hK : 1 ≤ K) (
 theorem bigEnough_q3_h1 (P : List (ℕ × ℕ)) (hq : blockQ P ≤ 10 ^ 3) :
     BigEnough P 63 1 :=
   bigEnough_of_bounds P 63 1 (10 ^ 3) 100 1097 199 1 (by norm_num) (by norm_num) (by norm_num) hq
-    (by norm_num) (by norm_num) (by norm_num)
+    (by decide +kernel) (by decide +kernel) (by norm_num)
 
 theorem bigEnough_q3_h2 (P : List (ℕ × ℕ)) (hq : blockQ P ≤ 10 ^ 3) :
     BigEnough P 79 2 :=
   bigEnough_of_bounds P 79 2 (10 ^ 3) 100 1097 250 1 (by norm_num) (by norm_num) (by norm_num) hq
-    (by norm_num) (by norm_num) (by norm_num)
+    (by decide +kernel) (by decide +kernel) (by norm_num)
 
 theorem bigEnough_q3_h3 (P : List (ℕ × ℕ)) (hq : blockQ P ≤ 10 ^ 3) :
     BigEnough P 100 3 :=
   bigEnough_of_bounds P 100 3 (10 ^ 3) 100 1097 316 1 (by norm_num) (by norm_num) (by norm_num) hq
-    (by norm_num) (by norm_num) (by norm_num)
+    (by decide +kernel) (by decide +kernel) (by norm_num)
 
 theorem bigEnough_q3_h4 (P : List (ℕ × ℕ)) (hq : blockQ P ≤ 10 ^ 3) :
     BigEnough P 126 4 :=
   bigEnough_of_bounds P 126 4 (10 ^ 3) 100 1097 399 1 (by norm_num) (by norm_num) (by norm_num) hq
-    (by norm_num) (by norm_num) (by norm_num)
+    (by decide +kernel) (by decide +kernel) (by norm_num)
 
 theorem bigEnough_q6_h1 (P : List (ℕ × ℕ)) (hq : blockQ P ≤ 10 ^ 6) :
     BigEnough P 120 1 :=
   bigEnough_of_bounds P 120 1 (10 ^ 6) 100 2094 380 1 (by norm_num) (by norm_num) (by norm_num) hq
-    (by norm_num) (by norm_num) (by norm_num)
+    (by decide +kernel) (by decide +kernel) (by norm_num)
 
 theorem bigEnough_q6_h2 (P : List (ℕ × ℕ)) (hq : blockQ P ≤ 10 ^ 6) :
     BigEnough P 151 2 :=
   bigEnough_of_bounds P 151 2 (10 ^ 6) 100 2094 478 1 (by norm_num) (by norm_num) (by norm_num) hq
-    (by norm_num) (by norm_num) (by norm_num)
+    (by decide +kernel) (by decide +kernel) (by norm_num)
 
 theorem bigEnough_q6_h3 (P : List (ℕ × ℕ)) (hq : blockQ P ≤ 10 ^ 6) :
     BigEnough P 190 3 :=
   bigEnough_of_bounds P 190 3 (10 ^ 6) 100 2094 602 1 (by norm_num) (by norm_num) (by norm_num) hq
-    (by norm_num) (by norm_num) (by norm_num)
+    (by decide +kernel) (by decide +kernel) (by norm_num)
 
 theorem bigEnough_q6_h4 (P : List (ℕ × ℕ)) (hq : blockQ P ≤ 10 ^ 6) :
     BigEnough P 240 4 :=
   bigEnough_of_bounds P 240 4 (10 ^ 6) 100 2094 760 1 (by norm_num) (by norm_num) (by norm_num) hq
-    (by norm_num) (by norm_num) (by norm_num)
+    (by decide +kernel) (by decide +kernel) (by norm_num)
 
 theorem bigEnough_q9_h1 (P : List (ℕ × ℕ)) (hq : blockQ P ≤ 10 ^ 9) :
     BigEnough P 176 1 :=
   bigEnough_of_bounds P 176 1 (10 ^ 9) 100 3090 2231 4 (by norm_num) (by norm_num) (by norm_num) hq
-    (by norm_num) (by norm_num) (by norm_num)
+    (by decide +kernel) (by decide +kernel) (by norm_num)
 
 theorem bigEnough_q9_h2 (P : List (ℕ × ℕ)) (hq : blockQ P ≤ 10 ^ 9) :
     BigEnough P 222 2 :=
   bigEnough_of_bounds P 222 2 (10 ^ 9) 100 3090 7037 10 (by norm_num) (by norm_num) (by norm_num) hq
-    (by norm_num) (by norm_num) (by norm_num)
+    (by decide +kernel) (by decide +kernel) (by norm_num)
 
 theorem bigEnough_q9_h3 (P : List (ℕ × ℕ)) (hq : blockQ P ≤ 10 ^ 9) :
     BigEnough P 281 3 :=
   bigEnough_of_bounds P 281 3 (10 ^ 9) 100 3090 890 1 (by norm_num) (by norm_num) (by norm_num) hq
-    (by norm_num) (by norm_num) (by norm_num)
+    (by decide +kernel) (by decide +kernel) (by norm_num)
 
 theorem bigEnough_q9_h4 (P : List (ℕ × ℕ)) (hq : blockQ P ≤ 10 ^ 9) :
     BigEnough P 354 4 :=
   bigEnough_of_bounds P 354 4 (10 ^ 9) 100 3090 1122 1 (by norm_num) (by norm_num) (by norm_num) hq
-    (by norm_num) (by norm_num) (by norm_num)
+    (by decide +kernel) (by decide +kernel) (by norm_num)
 
 theorem bigEnough_q12_h1 (P : List (ℕ × ℕ)) (hq : blockQ P ≤ 10 ^ 12) :
     BigEnough P 233 1 :=
   bigEnough_of_bounds P 233 1 (10 ^ 12) 100 4087 738 1 (by norm_num) (by norm_num) (by norm_num) hq
-    (by norm_num) (by norm_num) (by norm_num)
+    (by decide +kernel) (by decide +kernel) (by norm_num)
 
 theorem bigEnough_q12_h2 (P : List (ℕ × ℕ)) (hq : blockQ P ≤ 10 ^ 12) :
     BigEnough P 294 2 :=
   bigEnough_of_bounds P 294 2 (10 ^ 12) 100 4087 931 1 (by norm_num) (by norm_num) (by norm_num) hq
-    (by norm_num) (by norm_num) (by norm_num)
+    (by decide +kernel) (by decide +kernel) (by norm_num)
 
 theorem bigEnough_q12_h3 (P : List (ℕ × ℕ)) (hq : blockQ P ≤ 10 ^ 12) :
     BigEnough P 371 3 :=
   bigEnough_of_bounds P 371 3 (10 ^ 12) 100 4087 1176 1 (by norm_num) (by norm_num) (by norm_num) hq
-    (by norm_num) (by norm_num) (by norm_num)
+    (by decide +kernel) (by decide +kernel) (by norm_num)
 
 theorem bigEnough_q12_h4 (P : List (ℕ × ℕ)) (hq : blockQ P ≤ 10 ^ 12) :
     BigEnough P 468 4 :=
   bigEnough_of_bounds P 468 4 (10 ^ 12) 100 4087 1483 1 (by norm_num) (by norm_num) (by norm_num) hq
-    (by norm_num) (by norm_num) (by norm_num)
+    (by decide +kernel) (by decide +kernel) (by norm_num)
 
 /-! ## Anschluss an den Endsatz: `q` direkt am Wort -/
 
@@ -213,16 +215,16 @@ theorem blocksWord_count_false (P : List (ℕ × ℕ)) :
   induction P with
   | nil => simp [blocksWord]
   | cons p P ih =>
-    simp [blocksWord, List.count_append, List.count_replicate, Finset.sum_range_succ', ih] <;>
-      omega
+    simp [blocksWord, List.count_append, List.count_replicate, Finset.sum_range_succ', ih]
+    omega
 
 theorem blocksWord_count_true (P : List (ℕ × ℕ)) :
     (blocksWord P).count true = ∑ i ∈ Finset.range P.length, (P.getD i (0, 0)).2 := by
   induction P with
   | nil => simp [blocksWord]
   | cons p P ih =>
-    simp [blocksWord, List.count_append, List.count_replicate, Finset.sum_range_succ', ih] <;>
-      omega
+    simp [blocksWord, List.count_append, List.count_replicate, Finset.sum_range_succ', ih]
+    omega
 
 /-- `blockQ` einer Rotation von `w` ist `2·#B + #A` von `w`. -/
 theorem blockQ_of_rot (w u v : List Bool) (P : List (ℕ × ℕ)) (h1 : w = u ++ v)
