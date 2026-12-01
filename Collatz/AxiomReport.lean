@@ -17,6 +17,7 @@ import Collatz.CycleEquation
 import Collatz.EntropyCumulative
 import Collatz.RhinCycle
 import Collatz.ShortCycle
+import Collatz.HeightPropFloor
 
 /-!
 Axiom-Bericht. Nicht in Collatz.lean importieren, sondern einzeln ausführen:
@@ -118,3 +119,9 @@ open Collatz414
 #print axioms two_sided_gap
 #print axioms no_early_repeat
 #print axioms wfam_two_a_lt_b
+
+-- Höhenfortpflanzung (H1–H4, Talschranke; RhinBound1987 nur als Hypothese)
+#print axioms Collatz414.cycle_nat_bound
+#print axioms Collatz414.valley_floor
+#print axioms Collatz414.cycle_long_run_bound_M
+#print axioms Collatz414.no_cycle_of_long_runs

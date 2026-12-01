@@ -56,3 +56,4 @@ import Collatz.SignLemma
 import Collatz.HeightProp
 import Collatz.HeightPropH4
 import Collatz.HeightPropBridge
+import Collatz.HeightPropFloor
