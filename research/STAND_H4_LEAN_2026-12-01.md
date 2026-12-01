@@ -28,6 +28,14 @@ Einzige sichtbare Hypothese: `RhinBound1987` (Rhin 1987, Formel (7), nicht bewie
   - `bigEnough_q{3,6,9,12}_h{1..4}`: ganze Tabelle exakt in Lean (`decide +kernel`).
   - `no_H_cycle_of_K0`: Endsatz mit `2·(2·#B + #A) ≤ 2^m`, `K0 m h ≤ K`; offen bleibt nur `LongGap`.
 
+- `HeightPropBig.lean` (Forts.): `longGap_of_all_long`, `no_H_cycle_of_all_long` (alle B-Läufe ≥ K).
+- `HeightPropUniq.lean`:
+  - `blocks_of_word_pos` (in HeightPropCycle): Blöcke mit `k, l ≥ 1`; `blocksWord_inj` auf solchen Listen.
+  - `blocksWord_split`, `rot_blocks`: Rotation des Blockworts ⇒ Rotation der Blockliste (`drop j ++ take j`).
+  - `longGap_rotate`, `longGap_dropTake`: `LongGap` rotationsinvariant.
+  - **`no_H_cycle_word`**: Ausschluss, wenn `2·(2·#B + #A) ≤ 2^m`, `K ≥ K0 m h` und `LongGap P0 K h`
+    für **eine** kanonische Blockdarstellung `P0` einer Rotation von `w`.
+
 ## K-Tabelle für `BigEnough` (kleinstes K, M ≤ 2q; seit HeightPropBig in Lean bestätigt)
 | q | h=1 | h=2 | h=3 | h=4 |
 |---|---|---|---|---|
@@ -38,6 +46,7 @@ Einzige sichtbare Hypothese: `RhinBound1987` (Rhin 1987, Formel (7), nicht bewie
 
 ## Offen
 - Rechenlemma `BigEnough`: erledigt (HeightPropBig.lean).
-- Kombinatorik: für welche Wortklassen gilt `LongGap` (Paper-Aussage, Besetzung prüfen).
+- Kombinatorik: `LongGap` ist jetzt eine Bedingung an eine einzige Blockliste von `w`; offen ist, welche
+  Zykluskandidaten sie erfüllen (Paper-Aussage) und der Komplementärfall beschränkter Läufe.
 - Fall beschränkter Läufe: research/Z6_WIEDERHOLUNGSARME_TALWERTE_2026-12-01.md.
 - Rhin-Hypothese bleibt Hypothese; Neuheitsprüfung der Kombination steht aus.
