@@ -54,3 +54,4 @@ import Collatz.ZRNearCritical
 import Collatz.Equidist245
 import Collatz.SignLemma
 import Collatz.HeightProp
+import Collatz.HeightPropH4
