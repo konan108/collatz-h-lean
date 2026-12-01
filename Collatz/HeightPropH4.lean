@@ -11,8 +11,8 @@ set_option linter.style.header false
 * `valley_after_long_run`: nach einem B-Lauf der Länge `K ≥ 1` gilt `x_{d+1} ≥ (9^K − 1)^(α^(d+1))`.
 * `step_log`, `cycle_log_sum`, `lambda_eq`: Produktformel `Λ = Σ (log(1+1/x_i) − log(1+1/y_i))`.
 * `log_gap_lt`: jeder Summand ist `< 1/x_i`.
-* `RhinBound` (sichtbare Hypothese, Rhin 1987): `H^(-13.3) ≤ |p log 2 − q log 3|`.
-* `cycle_valley_bound`: unter `RhinBound` gilt für jeden Zyklus mit Tälern `≥ T`
+* `RhinBound1987` (sichtbare Hypothese, Rhin 1987): `H^(-13.3) ≤ |p log 2 − q log 3|`.
+* `cycle_valley_bound`: unter `RhinBound1987` gilt für jeden Zyklus mit Tälern `≥ T`
   `T < M^13.3 * n`, `M = max p q`, `n` = Anzahl der Täler.
 
 Keine Axiome, kein sorry. Rhins Schranke ist NICHT bewiesen, sondern Hypothese.
@@ -137,11 +137,11 @@ theorem lambda_eq (K L : ℕ) :
 
 /-- Rhins Schranke (1987, Formel (7)), hier nur als SICHTBARE HYPOTHESE:
 `H^(-13.3) ≤ |p log 2 − q log 3|` für `H = max p q ≥ 2`. Nicht bewiesen. -/
-def RhinBound : Prop :=
+def RhinBound1987 : Prop :=
   ∀ p q : ℕ, 2 ≤ max p q →
     ((max p q : ℕ) : ℝ) ^ (-(13.3 : ℝ)) ≤ |(p : ℝ) * Real.log 2 - (q : ℝ) * Real.log 3|
 
-theorem exclusion_of_rhin (hR : RhinBound) (p q : ℕ) (hpq : 2 ≤ max p q) (n : ℕ) (T : ℝ)
+theorem exclusion_of_rhin (hR : RhinBound1987) (p q : ℕ) (hpq : 2 ≤ max p q) (n : ℕ) (T : ℝ)
     (hT : 0 < T) (hpos : 0 < (p : ℝ) * Real.log 2 - (q : ℝ) * Real.log 3)
     (hlt : (p : ℝ) * Real.log 2 - (q : ℝ) * Real.log 3 < (n : ℝ) / T) :
     T < ((max p q : ℕ) : ℝ) ^ (13.3 : ℝ) * n := by
@@ -156,8 +156,8 @@ theorem exclusion_of_rhin (hR : RhinBound) (p q : ℕ) (hpq : 2 ≤ max p q) (n 
     _ < ((max p q : ℕ) : ℝ) ^ (13.3 : ℝ) * n := mul_lt_mul_of_pos_left h3 hMc
 
 /-- Ausschlussungleichung für Zyklen: alle Täler `≥ T`, `n ≥ 1` Täler, jeder Schritt hat
-mindestens einen B-Schritt. Unter `RhinBound` folgt `T < M^13.3 · n`, `M = max p q`. -/
-theorem cycle_valley_bound (hR : RhinBound) (n : ℕ) (hn : 0 < n)
+mindestens einen B-Schritt. Unter `RhinBound1987` folgt `T < M^13.3 · n`, `M = max p q`. -/
+theorem cycle_valley_bound (hR : RhinBound1987) (n : ℕ) (hn : 0 < n)
     (x y : ℕ → ℝ) (k l : ℕ → ℕ) (T : ℝ) (hT : 0 < T)
     (hxT : ∀ i, T ≤ x i) (hyp : ∀ i, 0 < y i) (hk : ∀ i, 1 ≤ k i)
     (hB : ∀ i, y i + 1 = (9 / 8 : ℝ) ^ (k i) * (x i + 1))
