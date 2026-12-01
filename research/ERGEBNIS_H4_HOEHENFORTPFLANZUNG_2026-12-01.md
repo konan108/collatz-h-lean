@@ -30,7 +30,7 @@ Quellen: research/FREIES_DENKEN_Z6_CHATGPT_2026-12-01.md (Behauptungen), researc
 Die Parameterwahl Lambda in (1/t, 2/t) ist unnötig, wenn man die bekannte Untergrenze
 Lambda >= p^(-13.3) (Rhin 1987, im Original geprüft, siehe unten) einsetzt. In Lean wäre das eine sichtbare
 Hypothese `def RhinBound : Prop`. Dann braucht man L >= 8.84 + 14.3 log2 q und damit
-K >= ((L/(3/4)^h) + 1)/3. Für h = 2: q = 10^3 -> K = 91; 10^6 -> 175; 10^9 -> 259; 10^12 -> 344.
+K >= ((L/(3/4)^h) + 1)/3. Für h = 2 (unbedingte Fassung, siehe Quellenprüfung): q = 10^3 -> K = 93; 10^6 -> 178; 10^9 -> 262; 10^12 -> 347.
 Ausgeschlossen wären dann alle Wörter, bei denen jedes Tal höchstens h Laufabstände hinter einem Lauf
 der Länge >= C_h log q liegt. Zu prüfen bleibt die Besetzung durch Paper 71/74/77/190 (Agent-Auftrag läuft).
 
@@ -44,10 +44,18 @@ der Länge >= C_h log q liegt. Zu prüfen bleibt die Besetzung durch Paper 71/74
   > exp(-13,3 (0,46057 + log K)). Beweis über Rhin, S. 160, mit u0 = 0, H = u1 = K+L, u2 = -K.
   Dabei ist 0,46057 = log delta mit delta = log 3 / log 2, und H = K+L ist etwa delta·K.
 - Übersetzung auf unsere Notation: K = q (Zahl der Faktoren 3), K+L = p (Gesamtzahl der Halbierungen),
-  Lambda = p ln 2 - q ln 3 (natürlicher Logarithmus). Rhin liefert direkt **Lambda >= p^(-13,3)** (p >= 2).
-  Die Form von Simons–de Weger ist dieselbe Schranke, ausgedrückt in K. Die Tabelle oben (q = Zahl der
-  Faktoren 3) bleibt damit gültig: benötigt wird L >= log2(r) + 13,3·log2(p) mit r <= q < p, also
-  L >= 14,3·log2(p) - 0,0 (Konstante 8,76 statt 8,84 bits, vernachlässigbar).
+  Lambda = p ln 2 - q ln 3 (natürlicher Logarithmus).
+- **Korrektur nach Agentenprüfung (61a302a):** Die Form mit 0,46057 gilt nur unter der Verhältnisbedingung
+  K+L < 1,000001·delta·K (Lemma 8, dort über x_min > X_0 gesichert). **Unbedingt** ist Rhins (7):
+  Lambda >= p^(-13,3). Bei H-Zyklen gilt p <= 2q, also Lambda >= (2q)^(-13,3). Damit braucht man
+  L >= log2(r) + 13,3 (1 + log2 q) <= 13,3 + 14,3 log2 q (r <= q). Innerhalb des Beweises ist die schärfere
+  delta-Form trotzdem erlaubt: Aus Lambda < r·2^(-L) folgt p/q - delta < 2^(-L)/ln 2, also die Verhältnisbedingung
+  für L >= ca. 21.
+- Nötige Mindestlänge K des langen Laufs (unbedingte Fassung, K >= ((L/(3/4)^h)+1)/3):
+  q = 10^3: K(h=1..4) = 70, 93, 124, 165
+  q = 10^6: K(h=1..4) = 133, 178, 237, 315
+  q = 10^9: K(h=1..4) = 197, 262, 349, 465
+  q = 10^12: K(h=1..4) = 260, 347, 462, 615
 - Die Schranke (8) mit dem Exponenten 7,616 würde K etwa um den Faktor 8,6/14,3 senken, wäre aber nur
   nutzbar, wenn H0 explizit bekannt ist. Wert nicht in der Quelle: nicht verwenden.
 - Die Originale liegen nicht im Repo (Urheberrecht), nur diese Notiz mit Seitenangaben.
