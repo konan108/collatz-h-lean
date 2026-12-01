@@ -41,7 +41,7 @@ theorem cycle_nat_bound (hR : RhinBound1987) (n : ℕ) (hn : 0 < n)
     (x y k l : ℕ → ℕ) (hB : ∀ i, BRun (k i) (x i) (y i))
     (hA : ∀ i, ARun (l i) (y i) (x (i + 1)))
     (hk : ∀ i, 1 ≤ k i) (hcyc : x n = x 0) (hpos : ∀ i, 0 < x i)
-    (T : ℝ) (hT : 0 < T) (hxT : ∀ i, T ≤ (x i : ℝ))
+    (T : ℝ) (hT : 0 < T) (hxT : ∀ i, i < n → T ≤ (x i : ℝ))
     (hM : 2 ≤ max (3 * (∑ i ∈ Finset.range n, k i) + 2 * (∑ i ∈ Finset.range n, l i))
                   (2 * (∑ i ∈ Finset.range n, k i) + (∑ i ∈ Finset.range n, l i))) :
     T < ((max (3 * (∑ i ∈ Finset.range n, k i) + 2 * (∑ i ∈ Finset.range n, l i))
@@ -53,7 +53,7 @@ theorem cycle_nat_bound (hR : RhinBound1987) (n : ℕ) (hn : 0 < n)
     have h2 := hpos i
     exact_mod_cast (by omega : 0 < y i)
   have hc : ((x n : ℕ) : ℝ) = (x 0 : ℝ) := by rw [hcyc]
-  exact cycle_valley_bound hR n hn (fun i => (x i : ℝ)) (fun i => (y i : ℝ)) k l T hT hxT hy hk
+  exact cycle_valley_bound hR n hn (fun i => (x i : ℝ)) (fun i => (y i : ℝ)) k l T hT (fun i => Nat.cast_pos.mpr (hpos i)) hxT hy hk
     (fun i => bRun_real (hB i)) (fun i => aRun_real (hA i)) hc hM
 
 end Collatz414

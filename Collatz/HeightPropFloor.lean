@@ -19,8 +19,7 @@ set_option linter.style.header false
 * `cycle_long_run_bound_M`: wegen `n ≤ Σ k ≤ M` sogar `(9^K − 1)^(α^h) < M^14.3`.
 * `no_cycle_of_long_runs`: gilt `M^14.3 ≤ (9^K − 1)^(α^h)`, gibt es keinen solchen Zyklus.
 
-Die Talbedingung `hlong` wird für alle Indizes verlangt (bei periodischen Zyklusfolgen
-gleichwertig zu `i < n`). Keine Axiome, kein sorry. Rhins Schranke bleibt Hypothese.
+Die Talbedingung `hlong` und die Talschranke werden nur für `i < n` verlangt. Keine Axiome, kein sorry. Rhins Schranke bleibt Hypothese.
 -/
 
 @[expose] public section
@@ -112,14 +111,14 @@ theorem cycle_long_run_bound (hR : RhinBound1987) (n : ℕ) (hn : 0 < n)
     (hA : ∀ i, ARun (l i) (y i) (x (i + 1)))
     (hk : ∀ i, 1 ≤ k i) (hcyc : x n = x 0) (hpos : ∀ i, 0 < x i)
     (K h : ℕ) (hK1 : 1 ≤ K) (hh : 1 ≤ h)
-    (hlong : ∀ i, ∃ j d, d ≤ h ∧ K ≤ k j ∧ x (j + d) = x i)
+    (hlong : ∀ i, i < n → ∃ j d, d ≤ h ∧ K ≤ k j ∧ x (j + d) = x i)
     (hM : 2 ≤ cycleM n k l) :
     ((9 : ℝ) ^ K - 1) ^ ((Real.logb 4 3) ^ h) < ((cycleM n k l : ℕ) : ℝ) ^ (13.3 : ℝ) * n := by
   have hT : 0 < ((9 : ℝ) ^ K - 1) ^ ((Real.logb 4 3) ^ h) :=
     Real.rpow_pos_of_pos (by linarith [nine_pow_sub_one_ge_one hK1]) _
   have hxT : ∀ i, ((9 : ℝ) ^ K - 1) ^ ((Real.logb 4 3) ^ h) ≤ (x i : ℝ) := by
-    intro i
-    obtain ⟨j, d, hd, hKj, hx⟩ := hlong i
+    intro i hi
+    obtain ⟨j, d, hd, hKj, hx⟩ := hlong i hi
     rw [← hx]
     exact valley_floor0 x y k l hB hA hpos K h hK1 hh j d hd hKj
   exact cycle_nat_bound hR n hn x y k l hB hA hk hcyc hpos _ hT hxT hM
@@ -130,7 +129,7 @@ theorem cycle_long_run_bound_M (hR : RhinBound1987) (n : ℕ) (hn : 0 < n)
     (hA : ∀ i, ARun (l i) (y i) (x (i + 1)))
     (hk : ∀ i, 1 ≤ k i) (hcyc : x n = x 0) (hpos : ∀ i, 0 < x i)
     (K h : ℕ) (hK1 : 1 ≤ K) (hh : 1 ≤ h)
-    (hlong : ∀ i, ∃ j d, d ≤ h ∧ K ≤ k j ∧ x (j + d) = x i)
+    (hlong : ∀ i, i < n → ∃ j d, d ≤ h ∧ K ≤ k j ∧ x (j + d) = x i)
     (hM : 2 ≤ cycleM n k l) :
     ((9 : ℝ) ^ K - 1) ^ ((Real.logb 4 3) ^ h) < ((cycleM n k l : ℕ) : ℝ) ^ (14.3 : ℝ) := by
   have h1 := cycle_long_run_bound hR n hn x y k l hB hA hk hcyc hpos K h hK1 hh hlong hM
@@ -156,7 +155,7 @@ theorem no_cycle_of_long_runs (hR : RhinBound1987) (n : ℕ) (hn : 0 < n)
     (hA : ∀ i, ARun (l i) (y i) (x (i + 1)))
     (hk : ∀ i, 1 ≤ k i) (hcyc : x n = x 0) (hpos : ∀ i, 0 < x i)
     (K h : ℕ) (hK1 : 1 ≤ K) (hh : 1 ≤ h)
-    (hlong : ∀ i, ∃ j d, d ≤ h ∧ K ≤ k j ∧ x (j + d) = x i)
+    (hlong : ∀ i, i < n → ∃ j d, d ≤ h ∧ K ≤ k j ∧ x (j + d) = x i)
     (hM : 2 ≤ cycleM n k l)
     (hbig : ((cycleM n k l : ℕ) : ℝ) ^ (14.3 : ℝ) ≤ ((9 : ℝ) ^ K - 1) ^ ((Real.logb 4 3) ^ h)) :
     False :=

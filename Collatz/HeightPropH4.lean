@@ -159,7 +159,7 @@ theorem exclusion_of_rhin (hR : RhinBound1987) (p q : ℕ) (hpq : 2 ≤ max p q)
 mindestens einen B-Schritt. Unter `RhinBound1987` folgt `T < M^13.3 · n`, `M = max p q`. -/
 theorem cycle_valley_bound (hR : RhinBound1987) (n : ℕ) (hn : 0 < n)
     (x y : ℕ → ℝ) (k l : ℕ → ℕ) (T : ℝ) (hT : 0 < T)
-    (hxT : ∀ i, T ≤ x i) (hyp : ∀ i, 0 < y i) (hk : ∀ i, 1 ≤ k i)
+    (hxp : ∀ i, 0 < x i) (hxT : ∀ i, i < n → T ≤ x i) (hyp : ∀ i, 0 < y i) (hk : ∀ i, 1 ≤ k i)
     (hB : ∀ i, y i + 1 = (9 / 8 : ℝ) ^ (k i) * (x i + 1))
     (hA : ∀ i, x (i + 1) = (3 / 4 : ℝ) ^ (l i) * y i)
     (hcyc : x n = x 0)
@@ -168,7 +168,6 @@ theorem cycle_valley_bound (hR : RhinBound1987) (n : ℕ) (hn : 0 < n)
     T < ((max (3 * (∑ i ∈ Finset.range n, k i) + 2 * (∑ i ∈ Finset.range n, l i))
               (2 * (∑ i ∈ Finset.range n, k i) + (∑ i ∈ Finset.range n, l i)) : ℕ) : ℝ)
           ^ (13.3 : ℝ) * n := by
-  have hxp : ∀ i, 0 < x i := fun i => lt_of_lt_of_le hT (hxT i)
   obtain ⟨K, hK⟩ : ∃ K, K = ∑ i ∈ Finset.range n, k i := ⟨_, rfl⟩
   obtain ⟨L, hL⟩ : ∃ L, L = ∑ i ∈ Finset.range n, l i := ⟨_, rfl⟩
   rw [← hK, ← hL] at hM ⊢
@@ -203,7 +202,7 @@ theorem cycle_valley_bound (hR : RhinBound1987) (n : ℕ) (hn : 0 < n)
     exact Finset.sum_lt_sum_of_nonempty hne (fun i _ => log_gap_lt (hxp i) (hyp i))
   have hle : ∑ i ∈ Finset.range n, 1 / x i ≤ (n : ℝ) / T := by
     have := Finset.sum_le_card_nsmul (Finset.range n) (fun i => 1 / x i) (1 / T)
-      (fun i _ => one_div_le_one_div_of_le hT (hxT i))
+      (fun i hi => one_div_le_one_div_of_le hT (hxT i (Finset.mem_range.mp hi)))
     simp only [Finset.card_range, nsmul_eq_mul] at this
     calc ∑ i ∈ Finset.range n, 1 / x i ≤ (n : ℝ) * (1 / T) := this
       _ = (n : ℝ) / T := by ring
