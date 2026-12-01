@@ -126,3 +126,4 @@ open Collatz414
 #print axioms Collatz414.valley_floor0
 #print axioms Collatz414.cycle_long_run_bound_M
 #print axioms Collatz414.no_cycle_of_long_runs
+#print axioms Collatz414.no_cycle_of_long_runs_q

@@ -18,6 +18,8 @@ set_option linter.style.header false
   `(9^K − 1)^(α^h) < M^13.3 · n`.
 * `cycle_long_run_bound_M`: wegen `n ≤ Σ k ≤ M` sogar `(9^K − 1)^(α^h) < M^14.3`.
 * `no_cycle_of_long_runs`: gilt `M^14.3 ≤ (9^K − 1)^(α^h)`, gibt es keinen solchen Zyklus.
+* `cycleM_le_two_q`, `two_le_cycleM`, `no_cycle_of_long_runs_q`: `M ≤ 2q` (`q = 2Σk + Σl`) und
+  `M ≥ 2` folgen automatisch, die Hypothese `hM` entfällt.
 
 Die Talbedingung `hlong` und die Talschranke werden nur für `i < n` verlangt. Keine Axiome, kein sorry. Rhins Schranke bleibt Hypothese.
 -/
@@ -30,6 +32,23 @@ namespace Collatz414
 def cycleM (n : ℕ) (k l : ℕ → ℕ) : ℕ :=
   max (3 * (∑ i ∈ Finset.range n, k i) + 2 * (∑ i ∈ Finset.range n, l i))
     (2 * (∑ i ∈ Finset.range n, k i) + (∑ i ∈ Finset.range n, l i))
+
+theorem cycleM_eq (n : ℕ) (k l : ℕ → ℕ) :
+    cycleM n k l = 3 * (∑ i ∈ Finset.range n, k i) + 2 * (∑ i ∈ Finset.range n, l i) := by
+  unfold cycleM; omega
+
+/-- `M ≤ 2q` mit `q = 2 Σk + Σl`. -/
+theorem cycleM_le_two_q (n : ℕ) (k l : ℕ → ℕ) :
+    cycleM n k l ≤ 2 * (2 * (∑ i ∈ Finset.range n, k i) + (∑ i ∈ Finset.range n, l i)) := by
+  rw [cycleM_eq]; omega
+
+/-- Für `n ≥ 1` und `k i ≥ 1` ist `M ≥ 2` automatisch. -/
+theorem two_le_cycleM (n : ℕ) (hn : 0 < n) (k l : ℕ → ℕ) (hk : ∀ i, 1 ≤ k i) :
+    2 ≤ cycleM n k l := by
+  have hnk : n ≤ ∑ i ∈ Finset.range n, k i := by
+    have := Finset.card_nsmul_le_sum (Finset.range n) k 1 (fun i _ => hk i)
+    simpa using this
+  rw [cycleM_eq]; omega
 
 theorem nine_pow_sub_one_ge_one {K : ℕ} (hK1 : 1 ≤ K) : (1 : ℝ) ≤ (9 : ℝ) ^ K - 1 := by
   have h9N : 9 ^ 1 ≤ 9 ^ K := Nat.pow_le_pow_right (by norm_num) hK1
@@ -112,7 +131,7 @@ theorem cycle_long_run_bound (hR : RhinBound1987) (n : ℕ) (hn : 0 < n)
     (hk : ∀ i, 1 ≤ k i) (hcyc : x n = x 0) (hpos : ∀ i, 0 < x i)
     (K h : ℕ) (hK1 : 1 ≤ K) (hh : 1 ≤ h)
     (hlong : ∀ i, i < n → ∃ j d, d ≤ h ∧ K ≤ k j ∧ x (j + d) = x i)
-    (hM : 2 ≤ cycleM n k l) :
+    :
     ((9 : ℝ) ^ K - 1) ^ ((Real.logb 4 3) ^ h) < ((cycleM n k l : ℕ) : ℝ) ^ (13.3 : ℝ) * n := by
   have hT : 0 < ((9 : ℝ) ^ K - 1) ^ ((Real.logb 4 3) ^ h) :=
     Real.rpow_pos_of_pos (by linarith [nine_pow_sub_one_ge_one hK1]) _
@@ -121,6 +140,7 @@ theorem cycle_long_run_bound (hR : RhinBound1987) (n : ℕ) (hn : 0 < n)
     obtain ⟨j, d, hd, hKj, hx⟩ := hlong i hi
     rw [← hx]
     exact valley_floor0 x y k l hB hA hpos K h hK1 hh j d hd hKj
+  have hM := two_le_cycleM n hn k l hk
   exact cycle_nat_bound hR n hn x y k l hB hA hk hcyc hpos _ hT hxT hM
 
 /-- Wegen `n ≤ Σ k ≤ M`: Schranke nur in `M`. -/
@@ -130,8 +150,9 @@ theorem cycle_long_run_bound_M (hR : RhinBound1987) (n : ℕ) (hn : 0 < n)
     (hk : ∀ i, 1 ≤ k i) (hcyc : x n = x 0) (hpos : ∀ i, 0 < x i)
     (K h : ℕ) (hK1 : 1 ≤ K) (hh : 1 ≤ h)
     (hlong : ∀ i, i < n → ∃ j d, d ≤ h ∧ K ≤ k j ∧ x (j + d) = x i)
-    (hM : 2 ≤ cycleM n k l) :
+    :
     ((9 : ℝ) ^ K - 1) ^ ((Real.logb 4 3) ^ h) < ((cycleM n k l : ℕ) : ℝ) ^ (14.3 : ℝ) := by
+  have hM := two_le_cycleM n hn k l hk
   have h1 := cycle_long_run_bound hR n hn x y k l hB hA hk hcyc hpos K h hK1 hh hlong hM
   have hnk : n ≤ ∑ i ∈ Finset.range n, k i := by
     have := Finset.card_nsmul_le_sum (Finset.range n) k 1 (fun i _ => hk i)
@@ -156,10 +177,24 @@ theorem no_cycle_of_long_runs (hR : RhinBound1987) (n : ℕ) (hn : 0 < n)
     (hk : ∀ i, 1 ≤ k i) (hcyc : x n = x 0) (hpos : ∀ i, 0 < x i)
     (K h : ℕ) (hK1 : 1 ≤ K) (hh : 1 ≤ h)
     (hlong : ∀ i, i < n → ∃ j d, d ≤ h ∧ K ≤ k j ∧ x (j + d) = x i)
-    (hM : 2 ≤ cycleM n k l)
     (hbig : ((cycleM n k l : ℕ) : ℝ) ^ (14.3 : ℝ) ≤ ((9 : ℝ) ^ K - 1) ^ ((Real.logb 4 3) ^ h)) :
     False :=
+  have hM := two_le_cycleM n hn k l hk
   absurd hbig (not_le.mpr
     (cycle_long_run_bound_M hR n hn x y k l hB hA hk hcyc hpos K h hK1 hh hlong hM))
+
+/-- Fassung in `q = 2 Σk + Σl`: Ist `(2q)^14.3 ≤ (9^K − 1)^(α^h)`, gibt es keinen solchen Zyklus. -/
+theorem no_cycle_of_long_runs_q (hR : RhinBound1987) (n : ℕ) (hn : 0 < n)
+    (x y k l : ℕ → ℕ) (hB : ∀ i, BRun (k i) (x i) (y i))
+    (hA : ∀ i, ARun (l i) (y i) (x (i + 1)))
+    (hk : ∀ i, 1 ≤ k i) (hcyc : x n = x 0) (hpos : ∀ i, 0 < x i)
+    (K h : ℕ) (hK1 : 1 ≤ K) (hh : 1 ≤ h)
+    (hlong : ∀ i, i < n → ∃ j d, d ≤ h ∧ K ≤ k j ∧ x (j + d) = x i)
+    (hbig : (((2 * (2 * (∑ i ∈ Finset.range n, k i) + (∑ i ∈ Finset.range n, l i)) : ℕ) : ℝ)
+        ^ (14.3 : ℝ)) ≤ ((9 : ℝ) ^ K - 1) ^ ((Real.logb 4 3) ^ h)) :
+    False :=
+  no_cycle_of_long_runs hR n hn x y k l hB hA hk hcyc hpos K h hK1 hh hlong
+    (le_trans (Real.rpow_le_rpow (Nat.cast_nonneg _)
+      (by exact_mod_cast cycleM_le_two_q n k l) (by norm_num)) hbig)
 
 end Collatz414
