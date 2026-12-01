@@ -52,3 +52,4 @@ import Collatz.ZRJacobi
 import Collatz.ZROddLength
 import Collatz.ZRNearCritical
 import Collatz.Equidist245
+import Collatz.SignLemma
