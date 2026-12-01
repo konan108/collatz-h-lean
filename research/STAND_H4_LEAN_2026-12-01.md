@@ -35,6 +35,13 @@ Einzige sichtbare Hypothese: `RhinBound1987` (Rhin 1987, Formel (7), nicht bewie
   - `longGap_rotate`, `longGap_dropTake`: `LongGap` rotationsinvariant.
   - **`no_H_cycle_word`**: Ausschluss, wenn `2·(2·#B + #A) ≤ 2^m`, `K ≥ K0 m h` und `LongGap P0 K h`
     für **eine** kanonische Blockdarstellung `P0` einer Rotation von `w`.
+- `HeightPropGap.lean` (Dichotomie):
+  - `not_longGap_window`, `longGap_or_short_window`: entweder `LongGap` oder ein Fenster aus `h+1`
+    aufeinanderfolgenden Blöcken mit lauter `k < K` (kurzes Fenster).
+  - `longGap_exists_long`, `six_m_le_K0` (`6·m ≤ K0 m h` für `h ≥ 1`), `longGap_K0_long_run`:
+    `LongGap` verlangt einen B-Lauf `≥ 6·m`, also etwa `6·log₂` der Wortlänge.
+  - **`H_cycle_has_short_window`**: Kontraposition von `no_H_cycle_word` — jeder verbleibende
+    Zykluskandidat hat in seiner kanonischen Blockdarstellung ein kurzes Fenster.
 
 ## K-Tabelle für `BigEnough` (kleinstes K, M ≤ 2q; seit HeightPropBig in Lean bestätigt)
 | q | h=1 | h=2 | h=3 | h=4 |
@@ -46,7 +53,10 @@ Einzige sichtbare Hypothese: `RhinBound1987` (Rhin 1987, Formel (7), nicht bewie
 
 ## Offen
 - Rechenlemma `BigEnough`: erledigt (HeightPropBig.lean).
-- Kombinatorik: `LongGap` ist jetzt eine Bedingung an eine einzige Blockliste von `w`; offen ist, welche
-  Zykluskandidaten sie erfüllen (Paper-Aussage) und der Komplementärfall beschränkter Läufe.
-- Fall beschränkter Läufe: research/Z6_WIEDERHOLUNGSARME_TALWERTE_2026-12-01.md.
+- Dichotomie `LongGap` / beschränkte Läufe: erledigt (HeightPropGap.lean). `LongGap` deckt nur Kandidaten
+  mit B-Läufen `≥ 6·log₂ |w|` in jedem Fenster ab; der typische Kandidat (mittlerer B-Lauf ≈ 2,44 je
+  A-Lauf) fällt in den Fall beschränkter Läufe.
+- Fall beschränkter Läufe (Kern): Talschranke für Fenster mit lauter `k < K` und geringer Wiederholung,
+  die mindestens wie `r^14.3` wächst. Diophantische Frage (kleine Reste `−N(V)/M_V mod 2^p`), keine
+  Kombinatorik; numerisch nur für K = 3, h ≤ 6 untersucht: research/Z6_WIEDERHOLUNGSARME_TALWERTE_2026-12-01.md.
 - Rhin-Hypothese bleibt Hypothese; Neuheitsprüfung der Kombination steht aus.
