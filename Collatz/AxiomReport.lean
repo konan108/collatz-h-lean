@@ -123,5 +123,6 @@ open Collatz414
 -- Höhenfortpflanzung (H1–H4, Talschranke; RhinBound1987 nur als Hypothese)
 #print axioms Collatz414.cycle_nat_bound
 #print axioms Collatz414.valley_floor
+#print axioms Collatz414.valley_floor0
 #print axioms Collatz414.cycle_long_run_bound_M
 #print axioms Collatz414.no_cycle_of_long_runs
