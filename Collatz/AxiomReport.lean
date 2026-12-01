@@ -138,3 +138,5 @@ open Collatz414
 #print axioms Collatz414.bigEnough_q6_h2
 #print axioms Collatz414.bigEnough_q12_h4
 #print axioms Collatz414.no_H_cycle_of_K0
+#print axioms Collatz414.longGap_of_all_long
+#print axioms Collatz414.no_H_cycle_of_all_long

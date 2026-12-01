@@ -245,4 +245,25 @@ theorem no_H_cycle_of_K0 (hR : RhinBound1987) (w : List Bool) (s : ℕ) (hs : 0 
   no_H_cycle_of_long_runs hR w s hs hw hT hF K h hK1 hh fun P u v h1 h2 =>
     ⟨hgap P u v h1 h2, bigEnough_of_K0 P K h _ m hK1 (blockQ_of_rot w u v P h1 h2).le hm hK0⟩
 
+/-- Sind alle B-Läufe `≥ K`, gilt `LongGap` (mit `d = 0`). -/
+theorem longGap_of_all_long (P : List (ℕ × ℕ)) (K h : ℕ) (hK : ∀ p ∈ P, K ≤ p.1) :
+    LongGap P K h := by
+  intro i hi
+  refine ⟨i, 0, Nat.zero_le _, ?_, by simp [Nat.mod_eq_of_lt hi]⟩
+  rw [Nat.mod_eq_of_lt hi]
+  have hg : P.getD i (0, 0) = P[i] := by
+    first | exact List.getD_eq_getElem _ _ hi | simp [List.getD_eq_getElem?_getD, hi]
+  rw [hg]
+  exact hK _ (List.getElem_mem hi)
+
+/-- **Endsatz, einfachste Klasse:** sind in jeder Blockrotation alle B-Läufe `≥ K` mit
+`K ≥ K0 m h`, so gibt es keinen H-Zyklus (unter `RhinBound1987`). -/
+theorem no_H_cycle_of_all_long (hR : RhinBound1987) (w : List Bool) (s : ℕ) (hs : 0 < s)
+    (hw : Trace w s s) (hT : true ∈ w) (hF : false ∈ w) (K h m : ℕ) (hK1 : 1 ≤ K)
+    (hh : 1 ≤ h) (hm : 2 * (2 * w.count false + w.count true) ≤ 2 ^ m) (hK0 : K0 m h ≤ K)
+    (hall : ∀ (P : List (ℕ × ℕ)) (u v : List Bool), w = u ++ v → v ++ u = blocksWord P →
+      ∀ p ∈ P, K ≤ p.1) : False :=
+  no_H_cycle_of_K0 hR w s hs hw hT hF K h m hK1 hh hm hK0 fun P u v h1 h2 =>
+    longGap_of_all_long P K h (hall P u v h1 h2)
+
 end Collatz414
