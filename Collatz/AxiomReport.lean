@@ -18,6 +18,7 @@ import Collatz.EntropyCumulative
 import Collatz.RhinCycle
 import Collatz.ShortCycle
 import Collatz.HeightPropFloor
+import Collatz.HeightPropCycle
 
 /-!
 Axiom-Bericht. Nicht in Collatz.lean importieren, sondern einzeln ausführen:
@@ -127,3 +128,5 @@ open Collatz414
 #print axioms Collatz414.cycle_long_run_bound_M
 #print axioms Collatz414.no_cycle_of_long_runs
 #print axioms Collatz414.no_cycle_of_long_runs_q
+#print axioms Collatz414.blocks_of_word
+#print axioms Collatz414.no_cycle_blocks
