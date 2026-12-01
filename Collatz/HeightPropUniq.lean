@@ -210,7 +210,7 @@ theorem blocksWord_split : ∀ (P : List (ℕ × ℕ)) (x y : List Bool), blocks
             cases b with
             | false => exact absurd hg hxl
             | true => rfl
-        exact no_true_false p.2 p.1 x (false :: c0) hR hxt rfl
+        exact (no_true_false p.2 p.1 x (false :: c0) hR hxt rfl).elim
 
 theorem blocksWord_last (P : List (ℕ × ℕ)) (hv : ∀ p ∈ P, 1 ≤ p.1 ∧ 1 ≤ p.2) :
     (blocksWord P).getLast? ≠ some false := by
@@ -278,7 +278,7 @@ theorem longGap_rotate (P : List (ℕ × ℕ)) (hP : P ≠ []) (K h r : ℕ) (hL
     exact hK
   · have h1 : (j + r * m + d + r) % P.length = (i + r) % P.length := by
       rw [show j + r * m + d + r = (j + d) + r * P.length by rw [hm]; ring,
-        Nat.add_mul_mod_self_right, hjd, Nat.mod_mod]
+        Nat.add_mul_mod_self_right, hjd]
     have h2 : (j + r * m + d) % P.length = i % P.length := Nat.ModEq.add_right_cancel' r h1
     rw [h2, Nat.mod_eq_of_lt hi]
 
