@@ -58,3 +58,4 @@ import Collatz.HeightPropH4
 import Collatz.HeightPropBridge
 import Collatz.HeightPropFloor
 import Collatz.HeightPropCycle
+import Collatz.HeightPropBig

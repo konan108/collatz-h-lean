@@ -19,6 +19,7 @@ import Collatz.RhinCycle
 import Collatz.ShortCycle
 import Collatz.HeightPropFloor
 import Collatz.HeightPropCycle
+import Collatz.HeightPropBig
 
 /-!
 Axiom-Bericht. Nicht in Collatz.lean importieren, sondern einzeln ausführen:
@@ -132,3 +133,8 @@ open Collatz414
 #print axioms Collatz414.no_cycle_blocks
 #print axioms Collatz414.cycle_word_blocks
 #print axioms Collatz414.no_H_cycle_of_long_runs
+#print axioms Collatz414.big_of_bounds
+#print axioms Collatz414.bigEnough_of_K0
+#print axioms Collatz414.bigEnough_q6_h2
+#print axioms Collatz414.bigEnough_q12_h4
+#print axioms Collatz414.no_H_cycle_of_K0
