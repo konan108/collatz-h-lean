@@ -30,9 +30,12 @@ Zielgröße $T_{3,3}(h)$: kleinstes positives Zentrum bei $R(UV)\le3\log_2 h$. V
 | 3 | 4 | 26425959 | 7 | 2552702823 |
 | 4 | 6 | 15066564927 | 7 | 227507092071 |
 | 5 | 6 | 454434383463 | 11 | 65678033389887 |
-| 6 | 7 | 1087431602759271 | 11 | größer als $10^{16}$ |
+| 6 | 7 | 1087431602759271 | 11 | 22773654436759143 |
+| 7 | 9 | 4118980883634841191 | 12 | größer als $10^{19}$ |
 
-Bei $h=5$ erreicht das gefilterte Minimum die Vergangenheit BABABABAAABAAA und die Zukunft BBABAABAABABA. Ihr expandiertes Gesamtfenster hat $R=6$. Bei $h=6$ ist nur die Untergrenze für die gefilterte Spalte ermittelt. Es gibt keine asymptotische Folgerung aus fünf Tiefen.
+Bei $h=5$ erreicht das gefilterte Minimum die Vergangenheit BABABABAAABAAA und die Zukunft BBABAABAABABA. Ihr expandiertes Gesamtfenster hat $R=6$. Bei $h=6$ liegt das gefilterte Minimum bei der Vergangenheit BAABABBAABABAABA und der Zukunft BABABBABABBBABA mit $R=7$. Bei $h=7$ ist nur die Untergrenze für die gefilterte Spalte ermittelt (kein Treffer bis $10^{19}$, 274 s). Das gefilterte Minimum wächst auf allen sechs Tiefen um etwa den Faktor 300 je Stufe. Es gibt keine asymptotische Folgerung aus sechs Tiefen.
+
+Das Skript liegt als `research/skripte_h4/z6_k3_suche.py` (Aufruf `python z6_k3_suche.py h obergrenze`).
 
 ### Vollständigkeit des Tests
 
