@@ -16,3 +16,6 @@ out/
 Thumbs.db
 desktop.ini
 __pycache__/
+
+# git bundles (can carry old history)
+*.bundle
