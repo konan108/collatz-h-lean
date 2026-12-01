@@ -17,7 +17,7 @@
 
 Damit ist jedes H-Wort ein **Zwei-Label-Wort über {1,2}**. Ein Tausch UV → VU ändert genau 2 Valuationen. Eine Rotation mit genau zwei disjunkten Tauschen hat also **genau 4 Mismatches**.
 
-**Rechnerische Prüfung** (Skript `research/zr_mismatch.py`):
+**Rechnerische Prüfung** (Skript `research/skripte/zr_mismatch.py`):
 - Geprüft wurden alle 2625 ZR-Normalformen mit n < 60 Blöcken (4b < n, d ungerade, gerade V-Zahl).
 - Ergebnis: immer genau 4 Mismatches und nie die Halbperiode.
 
@@ -84,7 +84,7 @@ Damit ist jedes H-Wort ein **Zwei-Label-Wort über {1,2}**. Ein Tausch UV → VU
 - Die Beweise in Armstrongs Knoten wurden nicht nachgeprüft. `non-half-period-four-mismatch-exclusion` ist von einer unabhängigen Claude-Instanz geprüft, `two-label-four-mismatch-exclusion` nur „written“. Für die Abdeckung genügt der geprüfte Knoten.
 - Grenzfall: Ist das H-Wort selbst eine echte Potenz (nicht primitiv), muss die Übertragung auf die primitive Wurzel gesondert betrachtet werden.
 
-## Anhang: research/zr_mismatch.py (Kern)
+## Anhang: research/skripte/zr_mismatch.py (Kern)
 
 ```python
 U, V = "BBA", "BBBA"; VAL = {"A": [2], "B": [1, 2]}

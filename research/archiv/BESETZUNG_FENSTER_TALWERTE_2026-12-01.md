@@ -1,6 +1,6 @@
 # Besetzungsprüfung: wiederholungsarme zweiseitige Fenster und kleinste Talwerte bei H-Zyklen
 
-Stand: 2026-12-01. Geprüfte Notiz: `research/Z6_WIEDERHOLUNGSARME_TALWERTE_2026-12-01.md` (main, Commit 299f4ad), Aussagen W1 bis W5.
+Stand: 2026-12-01. Geprüfte Notiz: `research/aktuell/Z6_WIEDERHOLUNGSARME_TALWERTE_2026-12-01.md` (main, Commit 299f4ad), Aussagen W1 bis W5.
 
 ## Wie gesucht wurde
 

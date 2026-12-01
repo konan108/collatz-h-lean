@@ -58,12 +58,12 @@ Einzige sichtbare Hypothese: `RhinBound1987` (Rhin 1987, Formel (7), nicht bewie
   A-Lauf) fällt in den Fall beschränkter Läufe.
 - Fall beschränkter Läufe (Kern): Talschranke für Fenster mit lauter `k < K` und geringer Wiederholung,
   die mindestens wie `r^14.3` wächst. Diophantische Frage (kleine Reste `−N(V)/M_V mod 2^p`), keine
-  Kombinatorik; numerisch nur für K = 3, h ≤ 6 untersucht: research/Z6_WIEDERHOLUNGSARME_TALWERTE_2026-12-01.md.
+  Kombinatorik; numerisch nur für K = 3, h ≤ 6 untersucht: research/aktuell/Z6_WIEDERHOLUNGSARME_TALWERTE_2026-12-01.md.
 - Rhin-Hypothese bleibt Hypothese.
 
 ## Neuheitsprüfung und Veröffentlichung (02.12.2026)
-- Neuheitsprüfung abgeschlossen: research/NEUHEITSPRUEFUNG_ERGEBNIS_H4_2026-12-02.md (Auftrag:
-  research/NEUHEITSPRUEFUNG_AUFTRAG_H4_2026-12-02.md). Engster Vorläufer auf rStation: Papers 71 und 77
+- Neuheitsprüfung abgeschlossen: research/aktuell/NEUHEITSPRUEFUNG_ERGEBNIS_H4_2026-12-02.md (Auftrag:
+  research/aktuell/NEUHEITSPRUEFUNG_AUFTRAG_H4_2026-12-02.md). Engster Vorläufer auf rStation: Papers 71 und 77
   (Schema „Talschranke + Rhin ⇒ Zyklusausschluss“, dort mit angenommener Talschranke). Neu nach
   Stichwort- und Volltextvergleich: bewiesene Talschranke nach langem B-Lauf (A, schwächer als
   die Annahme in 71/77), Abdeckung C, Dichotomie D, Lean-Kette E. „Neu“ heißt hier „nicht gefunden“.

@@ -50,10 +50,20 @@ All results use only the axioms `propext`, `Classical.choice` and `Quot.sound`. 
 
 Kraft inequality, survivor and forward-minimum counts (`survivor_count_orbits`, `entropy_count_orbits`, `forward_min_count_cumulative`, `forward_min_shell_count`), and residues of global minima (`biorbit_min_mod`).
 
+### Height propagation and long-run covering (H4, conditional on `RhinBound1987`)
+
+Files `HeightProp*.lean`. Write an H-cycle as a cyclic word of blocks B^k A^l (k, l ≥ 1) and let α = log₄ 3.
+
+- **Valley floor** (`valley_floor`, `valley_at_long_run`): after a B-run of length ≥ K, the value at every distance 0 ≤ d ≤ h (h ≥ 1) from it is at least (9^K − 1)^(α^h). No hypothesis.
+- **Conditional exclusion** (`no_cycle_of_long_runs`, `no_H_cycle_word`): with `RhinBound1987` (Rhin 1987, formula (7)), no cycle exists if (2q)^14.3 ≤ (9^K − 1)^(α^h), q = 2Σk + Σl, and every window of h + 1 consecutive blocks contains a B-run of length ≥ K0(m, h) (`LongGap`, `BigEnough`, `bigEnough_of_K0`).
+- **Dichotomy** (`longGap_or_short_window`, `six_m_le_K0`, `H_cycle_has_short_window`): K0(m, h) ≥ 6m, so `LongGap` forces a B-run of length ≥ 6·log₂ of the word length. Every remaining cycle candidate has a window of h + 1 blocks with all B-runs shorter than K. A typical candidate is of this kind (mean B-run about 2.44 times the mean A-run).
+- Status and file overview: [`research/aktuell/STAND_H4_LEAN_2026-12-01.md`](research/aktuell/STAND_H4_LEAN_2026-12-01.md). Novelty check against rStation papers 71 and 77: [`research/aktuell/NEUHEITSPRUEFUNG_ERGEBNIS_H4_2026-12-02.md`](research/aktuell/NEUHEITSPRUEFUNG_ERGEBNIS_H4_2026-12-02.md). The statements are discussed in the forum note [rStation post 148](https://rstation.ai/r/collatz/posts/148) (source: [`paper/forum-note-valley-floor-2026-12-02.md`](paper/forum-note-valley-floor-2026-12-02.md)).
+
 ## Hypotheses used
 
 - **`EllisonBound`:** |2^x − 3^y| > 2^x·e^(−x/10) for x ≥ 28. This is Ellison 1971, Theorem 3 (Sém. Théorie des Nombres Bordeaux 1970–71, Exposé 12).
 - **`RhinBound`:** Rhin's linear-form bound.
+- **`RhinBound1987`:** Rhin 1987, formula (7), lower bound for the linear form in log 2 and log 3 with exponent 13.3. Only the H4 chain above assumes it.
 - **`QuarterGap`, `SixthGap`, `FiveSixthGap`, `Gap1720`:** weaker gap statements, each derived from `EllisonBound` in Lean where used.
 - **`StairQ`:** the open core. Only `no_cycle_of_stairQ` assumes it.
 
@@ -64,6 +74,7 @@ Kraft inequality, survivor and forward-minimum counts (`survivor_count_orbits`, 
    - Equivalently: it does not lie in the ideal (X^q − 2, X^p − 3) ⊂ ℤ[X].
    - The two-term case is the gcd bound of the swap theorem above. Three or more terms are open.
 2. **Divergent orbits:** no positive integer has an injective H-orbit.
+3. **Bounded runs (H4):** a valley floor that grows with h for repetition-poor windows with bounded B-runs. Exact K = 3 searches (h up to 6, lower bound for h = 7) show growth by a factor of about 300 per depth and no family of small centres; see [`research/aktuell/Z6_WIEDERHOLUNGSARME_TALWERTE_2026-12-01.md`](research/aktuell/Z6_WIEDERHOLUNGSARME_TALWERTE_2026-12-01.md). This is the typical case and is open.
 
 Two barriers are documented for anyone attacking (1):
 - Bounding exponential sums only by their absolute values cannot prove StairQ. By Parseval, Σ_{t≠0} |S(t)| ≥ Δ − C.
@@ -71,7 +82,7 @@ Two barriers are documented for anyone attacking (1):
 
 ## Paper
 
-Manuscript sources live in [`paper/`](paper/README.md). Published: rStation Collatz paper 242, version 3, https://rstation.ai/problems/collatz/papers/242/v3
+Manuscript sources live in [`paper/`](paper/README.md). Published: rStation Collatz paper 242, latest version 4 (accepted 1 December 2026), https://rstation.ai/problems/collatz/papers/242
 
 History note: the history of this repository was rewritten on 30 November 2026 to correct commit metadata (file trees unchanged). Old-to-new commit hashes: [`docs/HASH-MAP-2026-11-30.md`](docs/HASH-MAP-2026-11-30.md). Version 4 of paper 242 (hash maintenance only) cites the new hashes: `paper/rstation-242-v4.md`.
 
@@ -94,9 +105,14 @@ The two axiom reports print `#print axioms` for every main theorem.
 - `Collatz.lean`: root file importing all modules.
 - `Collatz/AxiomReport*.lean`: axiom reports. They are not imported by the root file.
 - `Collatz/Equidist245.lean`: imports the Lean development of rStation paper 245 as the dependency `CollatzLean` (repository `konan108/collatz-numerator-equidistribution`, pinned to commit `e347290`).
-- `research/`: research notes. [`DENKRAHMEN_NEUE_MATHEMATIK.md`](research/DENKRAHMEN_NEUE_MATHEMATIK.md) records how new results arose here and how to look for the next one.
-  [`FORSCHUNGSAUFTRAG_P250_M3_M4.md`](research/FORSCHUNGSAUFTRAG_P250_M3_M4.md) is the research brief on four mismatches at the third- and quarter-period shift (after rStation paper 250; its core is now settled by rStation paper 252, open: the factor-free classes); supporting material is in `research/hilfsunterlagen/`.
-  [`FORSCHUNGSAUFTRAG_WALK_MOD_P.md`](research/FORSCHUNGSAUFTRAG_WALK_MOD_P.md) is the current brief: cutoff of the affine Collatz walk x ↦ x/2, (3x+1)/2 modulo every prime (continuation of rStation paper 245).
+- `research/aktuell/`: current research notes and briefs. [`DENKRAHMEN_NEUE_MATHEMATIK.md`](research/aktuell/DENKRAHMEN_NEUE_MATHEMATIK.md) records how new results arose here and how to look for the next one. [`FORSCHUNGSAUFTRAG_P250_M3_M4.md`](research/aktuell/FORSCHUNGSAUFTRAG_P250_M3_M4.md) is the research brief on four mismatches at the third- and quarter-period shift (after rStation paper 250; its core is now settled by rStation paper 252, open: the factor-free classes); supporting material is in `research/hilfsunterlagen/`.
+- `research/archiv/`: finished working notes (assignments, ideas, results of earlier rounds).
+- `research/skripte/`: Python scripts for the notes (`h4/` for the H4 searches, `idee1/` for the sign-lemma experiments).
+- The follow-up on the affine Collatz walk modulo p (cutoff, continuation of rStation paper 245) lives in its own repository, [`konan108/collatz-walk-mod-p`](https://github.com/konan108/collatz-walk-mod-p).
+- `paper/`: manuscript sources, see [`paper/README.md`](paper/README.md).
+- `verification/`: verification records, see [`verification/README.md`](verification/README.md).
+- `skripte/`: axiom check and its test (used by the CI). `scripts/`: identity check and git hook installer.
+- `docs/`: hash map after the history rewrite and the legacy identity note.
 
 ## Credits and status
 

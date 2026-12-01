@@ -1,6 +1,6 @@
 # Besetzungs- und Quellenprüfung: stärkere Fassung von H4
 
-Stand: 2026-12-01. Geprüft: Abschnitt „Stärkere Fassung“ in `research/ERGEBNIS_H4_HOEHENFORTPFLANZUNG_2026-12-01.md` (main, Commit baebd06), Aussage (S) mit den Bausteinen P1 bis P4.
+Stand: 2026-12-01. Geprüft: Abschnitt „Stärkere Fassung“ in `research/archiv/ERGEBNIS_H4_HOEHENFORTPFLANZUNG_2026-12-01.md` (main, Commit baebd06), Aussage (S) mit den Bausteinen P1 bis P4.
 
 ## Was gelesen wurde
 

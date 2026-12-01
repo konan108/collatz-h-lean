@@ -16,11 +16,11 @@ Quelle: Z6-Ideenpapier (zweite KI), Idee 1.
 - Für die Familie (U = BBA, V = BBBA, ein Marker BAB, freie BBAB/BBBA) gelten die Zellschranken
   E = 8 < 499 und E = 64 < 4235 (von Hand, mit der Konvention A: 3x/4, B: (9x+1)/8).
 
-## Besetzung (Agent, 01.12.2026, `research/BESETZUNG_Z6_VORZEICHENLEMMA_2026-12-01.md`)
+## Besetzung (Agent, 01.12.2026, `research/archiv/BESETZUNG_Z6_VORZEICHENLEMMA_2026-12-01.md`)
 rStation 252 v1, Theorem 1 (Fenstersatz, Form M = 2) schließt die Familie bereits aus, 253 v1
 verschärft. Gleicher Mechanismus. Damit **besetzt**; kein eigenes Ergebnis.
 
-## Eigene Messungen (Skripte in `research/skripte_idee1/`)
+## Eigene Messungen (Skripte in `research/skripte/idee1/`)
 - Ganzzeilenversion: Ein Zyklus erzwingt (D+M) | E mit E = N(w2) − N(w1). Das ist der
   Endpunkttest aus 252 (Theorem 2) ohne die Bit-Bedingung |h| ≤ 1. In Stichproben bis Länge 40
   greift |E| < D + M bei allen Paaren.

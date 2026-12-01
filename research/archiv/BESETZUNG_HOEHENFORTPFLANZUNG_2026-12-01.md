@@ -1,6 +1,6 @@
 # Besetzungsprüfung: Höhenfortpflanzung und Familienausschluss für H-Zyklen
 
-Stand: 2026-12-01. Geprüfte Notiz: `research/FREIES_DENKEN_Z6_CHATGPT_2026-12-01.md` (Branch `chatgpt/freies-denken-z6-2026-12-01`, Commit 029e5c8), Behauptungen H1 bis H4.
+Stand: 2026-12-01. Geprüfte Notiz: `research/archiv/FREIES_DENKEN_Z6_CHATGPT_2026-12-01.md` (Branch `chatgpt/freies-denken-z6-2026-12-01`, Commit 029e5c8), Behauptungen H1 bis H4.
 
 ## Wie gesucht wurde
 

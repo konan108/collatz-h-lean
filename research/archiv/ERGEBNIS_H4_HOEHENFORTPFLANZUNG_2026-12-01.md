@@ -1,7 +1,7 @@
 # Ergebnis: Höhenfortpflanzung und Ausschluss langer-Lauf-Wörter (H1–H4) – eigene Prüfung
 
 Stand 01.12.2026, main ab 881bda5. Status: **von Hand und numerisch geprüft, nicht in Lean.**
-Quellen: research/FREIES_DENKEN_Z6_CHATGPT_2026-12-01.md (Behauptungen), research/BESETZUNG_HOEHENFORTPFLANZUNG_2026-12-01.md (Besetzung).
+Quellen: research/archiv/FREIES_DENKEN_Z6_CHATGPT_2026-12-01.md (Behauptungen), research/archiv/BESETZUNG_HOEHENFORTPFLANZUNG_2026-12-01.md (Besetzung).
 
 ## Behauptungen (Konvention A: x -> 3x/4 bei 4 | x; B: x -> (9x+1)/8 bei 8 | 9x+1)
 - H1: B-Lauf der Länge k: y+1 = (9/8)^k (x+1), 8^k | x+1, y >= 9^k - 1.
@@ -14,10 +14,10 @@ Quellen: research/FREIES_DENKEN_Z6_CHATGPT_2026-12-01.md (Behauptungen), researc
 ## Prüfung
 - Von Hand: Alle Schritte nachgerechnet. Einziger Zusatz: x_i >= 2^L gilt für das Tal vor dem langen Lauf
   (8^K-1 >= 2^(3K-1)) und für die Folgetäler über H2 mit y_j >= x_j und alpha > 3/4.
-- Numerisch (research/skripte_h4/h4check.py, exakte Brüche, deterministische legale H-Bahnen):
+- Numerisch (research/skripte/h4/h4check.py, exakte Brüche, deterministische legale H-Bahnen):
   H1 an 725 Läufen, H2 an 725 Paaren, Produktidentität an 678 Bahnen, H3 an 38 Talwerten: 0 Verletzungen.
   Kleine Stichprobe bei H3.
-- Familie (research/skripte_h4/h4family.py): Für t = 2..40, 60, 80, 100, 150, 200 (r = 3t Läufe) gibt es
+- Familie (research/skripte/h4/h4family.py): Für t = 2..40, 60, 80, 100, 150, 200 (r = 3t Läufe) gibt es
   explizite Parameter (a, b) mit Lambda in (1/t, 2/t), bei denen der ganzzahlige Test greift.
 
 ## Einordnung
@@ -63,4 +63,4 @@ der Länge >= C_h log q liegt. Zu prüfen bleibt die Besetzung durch Paper 71/74
 ## Offen
 - Lean-Formalisierung von H2, H3 und der Ausschlussungleichung.
 - Prüfung der Rhin-Konstanten im Original.
-- Ergänzung durch den Fall beschränkter Läufe (research/Z6_WIEDERHOLUNGSARME_TALWERTE_2026-12-01.md).
+- Ergänzung durch den Fall beschränkter Läufe (research/aktuell/Z6_WIEDERHOLUNGSARME_TALWERTE_2026-12-01.md).

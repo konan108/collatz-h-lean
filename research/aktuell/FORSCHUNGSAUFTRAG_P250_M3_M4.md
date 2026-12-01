@@ -94,9 +94,9 @@ Faktoren 3^(±1) in die Summe. Genau hier liegt die Schwierigkeit.
 
 ## 2. Vorabmessung: Klassenkarte
 
-Das Skript ist [`p250_m3_m4_vorabmessung.py`](p250_m3_m4_vorabmessung.py) und braucht nur die
+Das Skript ist [`p250_m3_m4_vorabmessung.py`](../skripte/p250_m3_m4_vorabmessung.py) und braucht nur die
 Standardbibliothek. Die Ausgabe des Standardlaufs steht in
-[`../verification/p250_m3_m4_vorabmessung.txt`](../verification/p250_m3_m4_vorabmessung.txt).
+[`../verification/p250_m3_m4_vorabmessung.txt`](../../verification/p250_m3_m4_vorabmessung.txt).
 Gezählt werden primitive Wörter mit s(ℓ) = 4.
 
 ### M = 3 (Zahlen für ℓ = 7)
@@ -199,7 +199,7 @@ Beide Identitäten wurden für alle Normalformen mit ℓ ≤ 12 geprüft (`open`
    - Paper 250 gewinnt die Ganzzahligkeit aus „P ∣ N mod 4“.
    - Hier müsste der Ansatz in ℤ[i]/(A − iB) bzw. ℤ[ω] laufen. Erster Schritt ist, V4 als
      Fixpunktbedingung F_v² F_u² = id im affinen Raum mod Φ₄ zu schreiben.
-2. **Rückkehr als Spur (Mechanismus aus 245, siehe [`hilfsunterlagen/v18_fixed_moduli.tex`](hilfsunterlagen/v18_fixed_moduli.tex)).**
+2. **Rückkehr als Spur (Mechanismus aus 245, siehe [`hilfsunterlagen/v18_fixed_moduli.tex`](../hilfsunterlagen/v18_fixed_moduli.tex)).**
    Φ_M ∣ β_w heißt, dass F_w modulo Φ_M die Identität ist. Für uuvv lautet die Bedingung F_v² F_u² = id.
    - Die Multiplikatoren sind 3^(∓1)·i^(−1).
    - F_u² hat den Multiplikator −1/9, F_v² den Multiplikator −9.
@@ -208,7 +208,7 @@ Beide Identitäten wurden für alle Normalformen mit ℓ ≤ 12 geprüft (`open`
    - Idee: V4 als Summe zweier reiner Differenzen schreiben, jede mit Lemma 4 klein.
    - Dann die Größe der Kombination mit Koeffizienten in ℤ[i] abschätzen. Die Kombination muss im Gitter (A − iB) liegen.
    - Gesucht ist ein Gitterargument mit kurzer Basis statt einer Norm.
-4. **Determinante und Jacobi** (Mechanismus aus 242, siehe [`../paper/rstation-242-v3.md`](../paper/rstation-242-v3.md)).
+4. **Determinante und Jacobi** (Mechanismus aus 242, siehe [`../paper/rstation-242-v3.md`](../../paper/rstation-242-v3.md)).
    Dort reichen Kongruenzen von Δ mod 8 und ein Jacobi-Symbol. Prüfen, ob (Φ₄ mod 8) und quadratische
    Reste eine Lösung von V4 verbieten.
 
@@ -241,12 +241,12 @@ Trägt keiner der vier Ansätze, kommt das Ergebnis als Barriere in den Bericht 
 
 | Datei | Inhalt |
 |---|---|
-| [`p250_m3_m4_vorabmessung.py`](p250_m3_m4_vorabmessung.py) | Messskript (census, orient, open, nofactor, valuation) |
-| [`../verification/p250_m3_m4_vorabmessung.txt`](../verification/p250_m3_m4_vorabmessung.txt) | Ausgabe des Standardlaufs |
-| [`hilfsunterlagen/NEUHEITSPRUEFUNG_GESAMT_2026-11-28.md`](hilfsunterlagen/NEUHEITSPRUEFUNG_GESAMT_2026-11-28.md) | Literaturkarte: Armstrong-Knoten zu vier Fehlstellen, rStation 218 Kor. 3(c), EXT-1 |
-| [`zr_mismatch.py`](zr_mismatch.py) | Übersetzung H-Wort → Valuationswort, Fehlstellenzählung (von der Neuheitsprüfung referenziert) |
-| [`hilfsunterlagen/v18_fixed_moduli.tex`](hilfsunterlagen/v18_fixed_moduli.tex) | Rückkehrformel und Starrheitsargument (Kern von rStation 245) |
+| [`p250_m3_m4_vorabmessung.py`](../skripte/p250_m3_m4_vorabmessung.py) | Messskript (census, orient, open, nofactor, valuation) |
+| [`../verification/p250_m3_m4_vorabmessung.txt`](../../verification/p250_m3_m4_vorabmessung.txt) | Ausgabe des Standardlaufs |
+| [`hilfsunterlagen/NEUHEITSPRUEFUNG_GESAMT_2026-11-28.md`](../hilfsunterlagen/NEUHEITSPRUEFUNG_GESAMT_2026-11-28.md) | Literaturkarte: Armstrong-Knoten zu vier Fehlstellen, rStation 218 Kor. 3(c), EXT-1 |
+| [`zr_mismatch.py`](../skripte/zr_mismatch.py) | Übersetzung H-Wort → Valuationswort, Fehlstellenzählung (von der Neuheitsprüfung referenziert) |
+| [`hilfsunterlagen/v18_fixed_moduli.tex`](../hilfsunterlagen/v18_fixed_moduli.tex) | Rückkehrformel und Starrheitsargument (Kern von rStation 245) |
 | [`DENKRAHMEN_NEUE_MATHEMATIK.md`](DENKRAHMEN_NEUE_MATHEMATIK.md) | Tore T1–T6 und Mechanismus-Inventar |
-| [`../paper/rstation-242-v3.md`](../paper/rstation-242-v3.md) | Determinanten- und Jacobi-Mechanismus |
+| [`../paper/rstation-242-v3.md`](../../paper/rstation-242-v3.md) | Determinanten- und Jacobi-Mechanismus |
 | extern: rStation 250 v1, 218 v3, 216 v1 | https://rstation.ai/problems/collatz/papers/250/v1 und Archiv 63a34ce |
 | extern: Armstrong, stgoa/collatz | Commit d99505d, Knoten siehe A0 |

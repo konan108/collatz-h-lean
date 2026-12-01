@@ -4,11 +4,11 @@ Stand 29. November 2026, überarbeitet nach Prüfung. Forschungsplan für den Au
 
 ## 1. Ziel und gesicherter Stand
 
-Für ein H-Wort w sei Δ = 2^p − 3^q und N(w) sein affiner Zähler (gleich der Treppensumme, `nw_eq_stairSum`). Nach `z6_iff_stairQ` ist Z6 äquivalent zu StairQ: Für kein Wort mit mindestens einem B und 3^q < 2^p gilt Δ ∣ N(w). [Lean-Reduktion](../Collatz/StairSum.lean)
+Für ein H-Wort w sei Δ = 2^p − 3^q und N(w) sein affiner Zähler (gleich der Treppensumme, `nw_eq_stairSum`). Nach `z6_iff_stairQ` ist Z6 äquivalent zu StairQ: Für kein Wort mit mindestens einem B und 3^q < 2^p gilt Δ ∣ N(w). [Lean-Reduktion](../../Collatz/StairSum.lean)
 
 Es genügt, einen hypothetischen Zyklus in seiner kleinsten Periode zu betrachten; seine Zustände sind dann paarweise verschieden. Das ist elementar, für H aber nicht in Lean formuliert. Für die Shortcut-Abbildung steht es in `period_reduction` (über `Function.minimalPeriod`, PR #2).
 
-Für U = B²A und V = B³A schließt `two_swap_no_cycle_odd_length` bei ungerader Blocklänge jede Buchstabenrotation aus, sofern eine Blockrotation genau zwei disjunkte gleichgerichtete Tausche UV → VU erzeugt. Für alle Blocklängen liefert `two_swap_no_cycle_218` denselben Ausschluss mit der expliziten Hypothese `ShortcutShiftBound218`. Der Transfer erzeugt vier binäre Fehlstellen und auf der kleinsten Zustandsperiode eine Shiftordnung von mindestens zehn. Diese Erweiterung liegt zum angegebenen Stand im offenen PR #2 mit erfolgreicher CI. Für den Beweispfad ist sie ein erledigter Fall. Beliebige H-Wörter können andere Läufe und viele Fehlstellen bei jeder relevanten Rotation haben. [Direkter Beweis](../Collatz/ZROddLength.lean) · [PR #2](https://github.com/konan108/collatz-h-lean/pull/2) · [Paper 218 v3, Korollar 3(c)](https://rstation.ai/problems/collatz/papers/218/v3)
+Für U = B²A und V = B³A schließt `two_swap_no_cycle_odd_length` bei ungerader Blocklänge jede Buchstabenrotation aus, sofern eine Blockrotation genau zwei disjunkte gleichgerichtete Tausche UV → VU erzeugt. Für alle Blocklängen liefert `two_swap_no_cycle_218` denselben Ausschluss mit der expliziten Hypothese `ShortcutShiftBound218`. Der Transfer erzeugt vier binäre Fehlstellen und auf der kleinsten Zustandsperiode eine Shiftordnung von mindestens zehn. Diese Erweiterung liegt zum angegebenen Stand im offenen PR #2 mit erfolgreicher CI. Für den Beweispfad ist sie ein erledigter Fall. Beliebige H-Wörter können andere Läufe und viele Fehlstellen bei jeder relevanten Rotation haben. [Direkter Beweis](../../Collatz/ZROddLength.lean) · [PR #2](https://github.com/konan108/collatz-h-lean/pull/2) · [Paper 218 v3, Korollar 3(c)](https://rstation.ai/problems/collatz/papers/218/v3)
 
 ## 2. Die Anregung aus Paper 247 auf H übertragen
 
@@ -22,7 +22,7 @@ Für U = B²A und V = B³A schließt `two_swap_no_cycle_odd_length` bei ungerade
 - Die strikten lokalen Minima liegen also genau an den Zeichenanfängen; die Übergänge 0→1 markieren sie eindeutig.
 - Mit a A-Schritten und b B-Schritten gilt p = 2a+3b und q = a+2b, also a = 2p − 3q, b = 2q − p und m = a + b = p − q.
 
-H-Zyklen sind damit genau die Shortcut-Zyklen mit κ ∈ {1, 2} und genau einem geraden Schritt pro Block. Die Schranke von 247 (m ≥ 169) bringt gegenüber `cycle_length_ge_568` nichts. Übertragen werden soll die Methode aus §7. [Paper 247 v1](https://rstation.ai/problems/collatz/papers/247/v1) · [Projektübersicht](../README.md)
+H-Zyklen sind damit genau die Shortcut-Zyklen mit κ ∈ {1, 2} und genau einem geraden Schritt pro Block. Die Schranke von 247 (m ≥ 169) bringt gegenüber `cycle_length_ge_568` nichts. Übertragen werden soll die Methode aus §7. [Paper 247 v1](https://rstation.ai/problems/collatz/papers/247/v1) · [Projektübersicht](../../README.md)
 
 ### Exakte Identität und notwendige Verteilung kleiner Zustände
 
@@ -38,7 +38,7 @@ Die strikte Ungleichung folgt aus log(1+u) < u für u > 0. Das ist die H-Fassung
 - A-Starts tragen keine Masse.
 - Ein B-Start trägt 1/(9x_i) statt rund 1/(6x_i).
 
-**Lean-Gegenstück.** Für c = 0 (nur die untere Schranke s) ist die Ungleichung bewiesen, ohne Hypothese und divisionsfrei: `closed_min_bound`, (9s+1)·Δ ≤ b·2^p, also 1 − 3^q/2^p ≤ b/(9s+1). [MinBound.lean](../Collatz/MinBound.lean)
+**Lean-Gegenstück.** Für c = 0 (nur die untere Schranke s) ist die Ungleichung bewiesen, ohne Hypothese und divisionsfrei: `closed_min_bound`, (9s+1)·Δ ≤ b·2^p, also 1 − 3^q/2^p ≤ b/(9s+1). [MinBound.lean](../../Collatz/MinBound.lean)
 
 **Untere Schranke s.** E1 (Barina, extern) gibt z_i > 2^71, also x_i > (2^71 − 1)/6 ≈ 2^68,4. Für eine Formalisierung ist das wie `ShortcutShiftBound218` als sichtbare Hypothese zu führen.
 
@@ -73,7 +73,7 @@ Die rechte Seite wächst in c. Ist sie bei c = k−1 höchstens 9Λ, braucht der
    - Für jeden B-Start ein zyklisches Fenster F wählen, das dort beginnt.
    - Die Legalität legt den Start in einer Restklasse modulo 2^p(F) fest, siehe `eq_of_common_follow`. Der erste Buchstabe B fixiert x ≡ 7 mod 8. Jeder weitere fixiert zwei bzw. drei Bits, weil der Koeffizient 3^q(P) von x nach dem Präfix P ungerade ist.
    - Für eine gemeinsame Fensterlänge in Bits gegebenenfalls auf ein gemeinsames Modul verfeinern.
-   - Die zulässigen ganzen Werte in [s, Y) bestimmen. Gleiche Fenster belegen denselben Wert im primitiven Zyklus höchstens einmal. [FollowWord.lean](../Collatz/FollowWord.lean)
+   - Die zulässigen ganzen Werte in [s, Y) bestimmen. Gleiche Fenster belegen denselben Wert im primitiven Zyklus höchstens einmal. [FollowWord.lean](../../Collatz/FollowWord.lean)
 2. **Unabhängig zählen.**
    - Einen bipartiten Graphen aus B-Positionen und ihren zulässigen kleinen Werten bilden.
    - Ein maximales Matching ist eine obere Schranke C für c. Für einen Beweis genügt jedes nachprüfbare Zertifikat, etwa eine Knotenüberdeckung der Größe C.

@@ -1,7 +1,7 @@
 # Prüfauftrag: Neuheit des H4-Ergebnisses (02.12.2026)
 
-Basisstand: main (siehe `git log -1`). Lies zuerst `research/STAND_H4_LEAN_2026-12-01.md` und
-`research/Z6_WIEDERHOLUNGSARME_TALWERTE_2026-12-01.md`. Zweck: klären, ob die folgenden Aussagen
+Basisstand: main (siehe `git log -1`). Lies zuerst `research/aktuell/STAND_H4_LEAN_2026-12-01.md` und
+`research/aktuell/Z6_WIEDERHOLUNGSARME_TALWERTE_2026-12-01.md`. Zweck: klären, ob die folgenden Aussagen
 in der Literatur oder auf rStation schon stehen, damit das Paper richtig gerahmt wird. Es geht
 um ein Urteil mit Belegen, nicht um eine Bewertung der Qualität.
 
@@ -32,7 +32,7 @@ um ein Urteil mit Belegen, nicht um eine Bewertung der Qualität.
 - Nichts aus fremden Texten abschreiben, nur sinngemäß zusammenfassen.
 - Bei der Recherche keine Hinweise auf Identität oder Repo-Inhalt nach außen geben (Pseudonym).
 
-## Ausgabe: `research/NEUHEITSPRUEFUNG_ERGEBNIS_H4_2026-12-02.md`
+## Ausgabe: `research/aktuell/NEUHEITSPRUEFUNG_ERGEBNIS_H4_2026-12-02.md`
 Eine Tabelle mit den Spalten Aussage (A–E), Urteil (bekannt / teilweise bekannt / neu / unklar),
 nächste Fundstelle, ein Satz Begründung. Danach höchstens 10 Zeilen: Was ist der neue Kern, und
 wie sollte das Paper deshalb gerahmt werden?
