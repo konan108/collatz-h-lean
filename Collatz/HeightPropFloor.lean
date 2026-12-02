@@ -218,7 +218,9 @@ theorem short_run_at_minimum_q (hR : RhinBound1987) (n : ℕ) (hn : 0 < n)
   have hupper := cycle_nat_bound hR n hn x y k l hB hA hk hcyc hpos (x i : ℝ)
     (by exact_mod_cast hpos i) (fun a ha => by exact_mod_cast hmin a ha)
     (two_le_cycleM n hn k l hk)
-  have hMq : (cycleM n k l : ℝ) ^ (14.3 : ℝ) ≤ _ :=
+  have hMq : (cycleM n k l : ℝ) ^ (14.3 : ℝ) ≤
+      (((2 * (2 * (∑ i ∈ Finset.range n, k i) + (∑ i ∈ Finset.range n, l i)) : ℕ) : ℝ)
+        ^ (14.3 : ℝ)) :=
     Real.rpow_le_rpow (Nat.cast_nonneg _) (by exact_mod_cast cycleM_le_two_q n k l) (by norm_num)
   exact (not_lt_of_ge (le_trans (le_trans hMq hbig) hf))
     (lt_of_lt_of_le hupper (cycle_bound_le_M_pow n hn k l hk))
