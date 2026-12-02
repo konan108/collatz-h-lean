@@ -143,6 +143,25 @@ theorem cycle_long_run_bound (hR : RhinBound1987) (n : ℕ) (hn : 0 < n)
   have hM := two_le_cycleM n hn k l hk
   exact cycle_nat_bound hR n hn x y k l hB hA hk hcyc hpos _ hT hxT hM
 
+private theorem cycle_bound_le_M_pow (n : ℕ) (hn : 0 < n) (k l : ℕ → ℕ)
+    (hk : ∀ i, 1 ≤ k i) :
+    (cycleM n k l : ℝ) ^ (13.3 : ℝ) * n ≤ (cycleM n k l : ℝ) ^ (14.3 : ℝ) := by
+  have hM := two_le_cycleM n hn k l hk
+  have hnk : n ≤ ∑ i ∈ Finset.range n, k i := by
+    have := Finset.card_nsmul_le_sum (Finset.range n) k 1 (fun i _ => hk i)
+    simpa using this
+  have hnM : n ≤ cycleM n k l := by
+    unfold cycleM
+    exact le_trans (by omega) (le_max_right _ _)
+  have hnM' : (n : ℝ) ≤ (cycleM n k l : ℝ) := by exact_mod_cast hnM
+  have hMpos : (0 : ℝ) < (cycleM n k l : ℝ) := by exact_mod_cast (by omega : 0 < cycleM n k l)
+  calc ((cycleM n k l : ℕ) : ℝ) ^ (13.3 : ℝ) * n
+      ≤ ((cycleM n k l : ℕ) : ℝ) ^ (13.3 : ℝ) * (cycleM n k l : ℝ) :=
+        mul_le_mul_of_nonneg_left hnM' (Real.rpow_nonneg hMpos.le _)
+    _ = ((cycleM n k l : ℕ) : ℝ) ^ (14.3 : ℝ) := by
+        rw [← Real.rpow_add_one hMpos.ne']
+        norm_num
+
 /-- Wegen `n ≤ Σ k ≤ M`: Schranke nur in `M`. -/
 theorem cycle_long_run_bound_M (hR : RhinBound1987) (n : ℕ) (hn : 0 < n)
     (x y k l : ℕ → ℕ) (hB : ∀ i, BRun (k i) (x i) (y i))
@@ -152,23 +171,8 @@ theorem cycle_long_run_bound_M (hR : RhinBound1987) (n : ℕ) (hn : 0 < n)
     (hlong : ∀ i, i < n → ∃ j d, d ≤ h ∧ K ≤ k j ∧ x (j + d) = x i)
     :
     ((9 : ℝ) ^ K - 1) ^ ((Real.logb 4 3) ^ h) < ((cycleM n k l : ℕ) : ℝ) ^ (14.3 : ℝ) := by
-  have hM := two_le_cycleM n hn k l hk
-  have h1 := cycle_long_run_bound hR n hn x y k l hB hA hk hcyc hpos K h hK1 hh hlong
-  have hnk : n ≤ ∑ i ∈ Finset.range n, k i := by
-    have := Finset.card_nsmul_le_sum (Finset.range n) k 1 (fun i _ => hk i)
-    simpa using this
-  have hnM : n ≤ cycleM n k l := by
-    unfold cycleM
-    exact le_trans (by omega) (le_max_right _ _)
-  have hnM' : (n : ℝ) ≤ (cycleM n k l : ℝ) := by exact_mod_cast hnM
-  have hMpos : (0 : ℝ) < (cycleM n k l : ℝ) := by exact_mod_cast (by omega : 0 < cycleM n k l)
-  calc ((9 : ℝ) ^ K - 1) ^ ((Real.logb 4 3) ^ h)
-      < ((cycleM n k l : ℕ) : ℝ) ^ (13.3 : ℝ) * n := h1
-    _ ≤ ((cycleM n k l : ℕ) : ℝ) ^ (13.3 : ℝ) * (cycleM n k l : ℝ) :=
-        mul_le_mul_of_nonneg_left hnM' (Real.rpow_nonneg hMpos.le _)
-    _ = ((cycleM n k l : ℕ) : ℝ) ^ (14.3 : ℝ) := by
-        rw [← Real.rpow_add_one hMpos.ne']
-        norm_num
+  exact lt_of_lt_of_le (cycle_long_run_bound hR n hn x y k l hB hA hk hcyc hpos K h hK1 hh hlong)
+    (cycle_bound_le_M_pow n hn k l hk)
 
 /-- Ausschluss: Ist `M^14.3 ≤ (9^K − 1)^(α^h)`, gibt es keinen Zyklus dieser Form. -/
 theorem no_cycle_of_long_runs (hR : RhinBound1987) (n : ℕ) (hn : 0 < n)
@@ -195,5 +199,28 @@ theorem no_cycle_of_long_runs_q (hR : RhinBound1987) (n : ℕ) (hn : 0 < n)
   no_cycle_of_long_runs hR n hn x y k l hB hA hk hcyc hpos K h hK1 hh hlong
     (le_trans (Real.rpow_le_rpow (Nat.cast_nonneg _)
       (by exact_mod_cast cycleM_le_two_q n k l) (by norm_num)) hbig)
+
+/-- Am minimalen Blockstart sind alle Läufe im rückwärts gerichteten Fenster kurz.
+Der Abstand null bezeichnet den dort beginnenden B-Lauf. Die Gleichheit der Talwerte
+erlaubt die Anwendung über die Periodengrenze hinweg. -/
+theorem short_run_at_minimum_q (hR : RhinBound1987) (n : ℕ) (hn : 0 < n)
+    (x y k l : ℕ → ℕ) (hB : ∀ i, BRun (k i) (x i) (y i))
+    (hA : ∀ i, ARun (l i) (y i) (x (i + 1)))
+    (hk : ∀ i, 1 ≤ k i) (hcyc : x n = x 0) (hpos : ∀ i, 0 < x i)
+    (K h : ℕ) (hK1 : 1 ≤ K) (hh : 1 ≤ h)
+    (hbig : (((2 * (2 * (∑ i ∈ Finset.range n, k i) + (∑ i ∈ Finset.range n, l i)) : ℕ) : ℝ)
+        ^ (14.3 : ℝ)) ≤ ((9 : ℝ) ^ K - 1) ^ ((Real.logb 4 3) ^ h))
+    (i : Fin n) (hmin : ∀ a < n, x i ≤ x a)
+    (j d : ℕ) (hd : d ≤ h) (hend : x (j + d) = x i) : k j < K := by
+  by_contra! hlong
+  have hf := valley_floor0 x y k l hB hA hpos K h hK1 hh j d hd hlong
+  rw [hend] at hf
+  have hupper := cycle_nat_bound hR n hn x y k l hB hA hk hcyc hpos (x i : ℝ)
+    (by exact_mod_cast hpos i) (fun a ha => by exact_mod_cast hmin a ha)
+    (two_le_cycleM n hn k l hk)
+  have hMq : (cycleM n k l : ℝ) ^ (14.3 : ℝ) ≤ _ :=
+    Real.rpow_le_rpow (Nat.cast_nonneg _) (by exact_mod_cast cycleM_le_two_q n k l) (by norm_num)
+  exact (not_lt_of_ge (le_trans (le_trans hMq hbig) hf))
+    (lt_of_lt_of_le hupper (cycle_bound_le_M_pow n hn k l hk))
 
 end Collatz414
