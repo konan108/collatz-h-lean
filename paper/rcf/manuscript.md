@@ -112,7 +112,7 @@ $$
 
 *Proof.* (a) Each step imposes one congruence modulo $4$ or $8$ on the current value, which is $3^{Q}t+c$ for $x=2^{P}t+r$; since $3$ is invertible, each step fixes one residue of $t$ and multiplies the modulus by $4$ or $8$. (b) Induction on $V$ using $8y'=9y+1$ and $4y'=3y$. $\square$
 
-All terms on the left of (5.1) are positive. The B-terms are $\{2,3\}$-units, $P_1=0$, and the $P_i$ increase strictly. Hence no nonempty subsum of the left side vanishes, and the 2-adic absolute value of the largest-valued term is $1$.
+All terms on the left of (5.1) are positive, so no nonempty subsum of them vanishes. The B-terms are $\{2,3\}$-units with strictly increasing 2-adic valuations $P_i$, and the first one is the odd number $3^{q-2}$ ($P_1=0$), so the largest 2-adic absolute value among the terms is $1$.
 
 ### 5.2 Evertse's inequality on forward windows
 
