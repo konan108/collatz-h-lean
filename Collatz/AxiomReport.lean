@@ -21,6 +21,7 @@ import Collatz.HeightPropFloor
 import Collatz.HeightPropCycle
 import Collatz.HeightPropBig
 import Collatz.HeightPropUniq
+import Collatz.HeightPropGap
 
 /-!
 Axiom-Bericht. Nicht in Collatz.lean importieren, sondern einzeln ausführen:
@@ -148,3 +149,9 @@ open Collatz414
 #print axioms Collatz414.rot_blocks
 #print axioms Collatz414.longGap_rotate
 #print axioms Collatz414.no_H_cycle_word
+#print axioms Collatz414.valley_at_long_run
+#print axioms Collatz414.cycle_valley_bound
+#print axioms Collatz414.longGap_or_short_window
+#print axioms Collatz414.six_m_le_K0
+#print axioms Collatz414.longGap_K0_long_run
+#print axioms Collatz414.H_cycle_has_short_window
