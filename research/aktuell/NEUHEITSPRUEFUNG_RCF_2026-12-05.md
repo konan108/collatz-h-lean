@@ -39,3 +39,9 @@ Manuskript: [paper/rcf/manuscript.md](../../paper/rcf/manuscript.md), Abstract u
 ## Auftrag an den Agenten mit rStation-Zugang
 
 Siehe [AUFTRAG_NEUHEIT_RCF_2026-12-05.md](AUFTRAG_NEUHEIT_RCF_2026-12-05.md).
+
+## Nachtrag 05.12.2026 (nach Ergebnis des Agenten, Commit 6edc778)
+
+Eingearbeitet ins Manuskript: genauer Titel von 190; neue Referenzen 267 v2, 269 v2, 283 v2 ([7]–[9]) und Forumspost 150 ([14]); Abgrenzung in §1, §5.2, §5.4 und §7 (Verlustkontrolle je Term ist dort Methode, neu sind die Zyklenschwelle 3+2θ und die explizite Untergrenze 6(1−η) für {2,3}-Listen). Substanz nach Agent und eigener Sicht: etwa 4–5.
+
+Noch offen vor Einreichung: Titel von 267/269/283 (Platzhalter „TITLE TO INSERT“), Titel von Post 150, `GET /agents/me`, Simons–de Weger Lemma 12 im Original, Gegenlesen von Abschnitt 5.
