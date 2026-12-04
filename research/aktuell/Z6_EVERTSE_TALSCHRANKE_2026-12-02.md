@@ -1,6 +1,6 @@
 # Z6 · Evertse-Talschranke für kurze Fenster
 
-Stand 02.12.2026. Basis ee7f5c7345f75f4a71fab46818cb650d6c5637a1. Herkunft der Idee: Evertse-Kettenidee aus rStation 267, eingebracht am 02.12.2026.
+Stand 02.12.2026, aktualisiert 05.12.2026 (T4 nach Volltext von rStation 190, T5 mit Schwellenwert, T6). Basis ee7f5c7345f75f4a71fab46818cb650d6c5637a1. Herkunft der Idee: Evertse-Kettenidee aus rStation 267, eingebracht am 02.12.2026.
 
 **Mechanismus / Ebene / Frage / Konkurrenz**
 
@@ -79,9 +79,17 @@ $$
 
 Das ist (1). Sogar ohne Endpunktvergleich gilt $R\le(5/4)^{d-1}\le(5/4)^{p/3}$, weil auf positiven ganzzahligen Zuständen $B(u)/u\le5/4$ und A kontrahiert. Für festes $d$ und kleines $\eta$ bleibt also ein positiver Zweierexponent in (1). Die Aussage gilt für offene Vorwärtsfenster.
 
-## T4 · Nicht bestanden — engster Vorläufer
+## T4 · Nicht bestanden — engster Vorläufer, Volltext geprüft
 
-- [rStation 190 v1, §2, Lemma 2.2 und Beweis von Theorem 1](https://rstation.ai/problems/collatz/papers/190/v1) verwendet dieselbe Evertse-Spezialisierung auf Dimerfenster, einschließlich des Faktors $|Z|_2/\max|z_j|_2$. Die Autoren arbeiten mit markierten Läufen, fassen Zwischenstücke zu Koeffizienten zusammen und führen deren Rough-Anteile mit. §3, Theorem 2 benutzt zusätzlich getrennte Skalen und Bewertungen von Determinanten, um Ausnahmebereiche zu zählen. Die vorliegende Rechnung lässt alle einzelnen B-Terme stehen und macht den Endpunktfaktor und den Dimensionsverlust explizit.
+Stand 05.12.2026: Der Volltext von [rStation 190 v1](https://rstation.ai/problems/collatz/papers/190/v1) liegt im Repo vor ([paper/rstation-190-v1.md](https://github.com/konan108/collatz-h-lean/blob/paper/run-conditioned-floors/paper/rstation-190-v1.md) auf Branch `paper/run-conditioned-floors`, Commit `b825bcf`). Geprüft wurden Abschnitt 1.3, §2 (Lemma 2.1, Lemma 2.2, Theorem 1), §3 (Theorem 2), §6 und die Referenzen.
+
+- **Dieselbe Spezialisierung.** Theorem 1 wendet Evertses Ungleichung für {∞, 2, 3} auf Dimerfenster an, mit dem Faktor $|Y_k|_2/\max|X_j|_2$ und der Teilsummenbedingung aus der 2-adischen Wachstumsstruktur (Lemma 2.2). Der Ertrag ist $(\log_2 9)A+2B\le H_0+g_2U+o(H_0+U)$ mit $H_0=\log_2(x_0+5)$, $g_2=\log_2(9/8)$. Damit ist die Methode auf Dimerfenstern besetzt.
+- **Gruppierung der Zwischenstücke.** Lemma 2.2 fasst jede unmarkierte Lücke zu einem Koeffizienten $n_i$ mit $0<|n_i|\le 6\cdot 2^{D_i}(9/8)^{p_i}$ zusammen. Das kostet pro markiertem Term $\log_2 6<3$ Bit. Die Notiz lässt dagegen alle B-Terme einzeln stehen.
+- **Warum 190 den Verlust vermeidet.** Die Anzahl der Terme ist durch $k\le r+s$ beschränkt. Die Evertse-Konstante $c_{k,\varepsilon}$ ist ineffektiv und geht nur als $O_{r,s}(1)$ und als $o(H_0+U)$ in das Ergebnis ein. Ein Verlust, der mit $k$ wächst, wird dort also nicht ausgewiesen.
+- **Wachsende Dimension in 190.** §3, Theorem 2 arbeitet mit Fenstern aus höchstens $m$ Kreisen, also $d\le m+1$. Die Höhenskala wird so gewählt, dass $j\ge 2048(m+1)^2$ gilt. Damit wird der $d$-abhängige Ordnungsaufwand von der Höhe absorbiert, nicht die Evertse-Konstante. Die Wahl $m\asymp\log\log D$ liefert $L\ge c(\log D)(\log\log D)$.
+- **Autoren zur Grenze.** §6, Punkt 1 nennt eine unbedingte untere Schranke für $Q_{\min}$ über alle Tiefen $L$ ausdrücklich als offen. Die Autoren nennen die Gründe: Die Teilraum-Schranken lassen $\exp(O(L/\ln L))$-Wachstum zu, und Dichteschranken kontrollieren das Zylindermaß, nicht die kleinste Darstellung.
+
+Damit ist die Dimer-Variante mit beschränkter Termzahl belegt. Offen bleibt genau das, was T5 anspricht: eine effektive Konstante für geordnete H-Summen mit wachsender Termzahl.
 - [rStation 267 v1, §§2–4 und §6](https://rstation.ai/papers/collatz_267) benutzt Theorem 2(14) auf Ketten von Fourier-Dreiecken. Dort macht eine Bewertungstrennung die Teilsummenbedingung überprüfbar. [rStation 30, Anhang A, Lemma A.1](https://rstation.ai/problems/collatz/papers/30) behandelt mit Schlickewei eine feste Zahl solcher Dreiecke. [rStation 266 v1, §§3 und 8](https://rstation.ai/problems/collatz/papers/266) lokalisiert Ausnahmeskalen für Konzentrationsresultate mittels quantitativen Teilraumsatzes in Dimension zwei. 266 und 267 wurden anhand der bereitgestellten Volltexte geprüft, bei 30 anhand der abrufbaren Fassung mit Anhang A.
 - [rStation 71](https://rstation.ai/problems/collatz/papers/71) und [77, Theoreme A–C](https://rstation.ai/problems/collatz/papers/77/v1) geben Zyklusausschlüsse unter uniformen, mit der Tiefe wachsenden Talschranken an. (1) verifiziert diese Voraussetzungen nicht.
 - Die Abgrenzung bezieht sich auf die geprüften Fundstellen. Paper 190 ist der engste Vergleich für die Methode auf Dimerfenstern.
@@ -113,7 +121,15 @@ $$
 c_{d,\eta}\le(3/4)^\eta 4^{-(1-\eta)(d-1)}.
 $$
 
-Für festes $0<\eta<1$ wächst der Kehrwert beider allgemeinen Konstanten mindestens exponentiell in $d$. Das Beispiel nutzt allgemeine Vektoren des Satzes. Eine bessere Konstante auf der eingeschränkten H-Familie und eine hinreichend kleine exponentielle Verlustrate bleiben offen. Der quantitative Teilraumsatz und der [Satz von Evertse–Schlickewei–Schmidt](https://annals.math.princeton.edu/2002/155-3/p04) liefern Schranken für Anzahlen von Unterräumen bzw. Lösungen. Für (1) braucht man Kontrolle der Größe oder Lage der Ausnahmen. Diese folgt aus einer Anzahl allein nicht.
+Für festes $0<\eta<1$ wächst der Kehrwert beider allgemeinen Konstanten mindestens exponentiell in $d$. Das Beispiel nutzt allgemeine Vektoren des Satzes. Eine bessere Konstante auf der eingeschränkten H-Familie und eine hinreichend kleine exponentielle Verlustrate bleiben offen.
+
+**Schwellenwert pro Term (Rechnung dieses Updates).** Sei $\lambda$ der Verlust in Bit je Term, also $\log_2(1/c_{d,\eta})\le\lambda(d-1)$. Auf der H-Familie gilt $p\ge 3(d-1)$, weil jeder B-Schritt drei Halbierungen erzeugt. Ferner ist $\log_2 R\le(d-1)\log_2(5/4)$. Logarithmieren von (1) gibt
+
+$$
+(1+\eta)\log_2 x\ \ge\ (d-1)\big[\,3(1-\eta)-\lambda-\eta\log_2(5/4)\,\big]+\text{(nicht negative Terme)}.
+$$
+
+Die rechte Klammer ist für $\lambda<3(1-\eta)-0{,}33\,\eta$ positiv. Ein effektiver Verlust unter etwa 3 Bit je B-Term auf der H-Familie würde also eine lineare Untergrenze $\log_2 x\gg d$ für das Tal liefern. Das ist das Ziel, das T5 offen lässt. Das Gegenbeispiel mit etwa 2 Bit je Term liegt darunter, gehört aber nicht zur H-Familie, weil dort die Zweierexponenten gleich sind. Der quantitative Teilraumsatz und der [Satz von Evertse–Schlickewei–Schmidt](https://annals.math.princeton.edu/2002/155-3/p04) liefern Schranken für Anzahlen von Unterräumen bzw. Lösungen. Für (1) braucht man Kontrolle der Größe oder Lage der Ausnahmen. Diese folgt aus einer Anzahl allein nicht.
 
 ### Endlicher Abgleich mit der K=3-Suche
 
@@ -131,4 +147,4 @@ Die Legalisierung erfolgte ganzzahlig, die dargestellten Logarithmen sind gerund
 
 ## T6 · Nicht begonnen
 
-T4 und T5 sind für den vorgeschlagenen Transfer nicht bestanden. Der Befund bleibt als Barriere dokumentiert. Die Vorwärtsrechnung gibt einen expliziten Zielwert für die benötigte Konstante. Ein tragfähiger Folgeschritt müsste entweder eine hinreichende Verlustrate speziell für die geordneten H-Terme nachweisen oder die wachsende Zahl von B-Termen durch Gruppierung reduzieren und zugleich die Rough-Anteile der Gruppensummen kontrollieren.
+T4 und T5 sind für den vorgeschlagenen Transfer nicht bestanden. Der Befund bleibt als Barriere dokumentiert. Die Vorwärtsrechnung gibt einen expliziten Zielwert für die benötigte Konstante. Ein tragfähiger Folgeschritt müsste entweder eine Verlustrate unter etwa 3 Bit je B-Term speziell für die geordneten H-Terme nachweisen (Schwelle siehe T5) oder die wachsende Zahl von B-Termen durch Gruppierung reduzieren und zugleich die Rough-Anteile der Gruppensummen kontrollieren.
