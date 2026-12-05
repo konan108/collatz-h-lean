@@ -36,7 +36,7 @@ namespace Collatz414
 /-! ### Rough-Anteil -/
 
 /-- Rough-Anteil: n ohne seine Primfaktoren 2 und 3. -/
-def rough (n : ℕ) : ℕ := n / (2 ^ multiplicity 2 n * 3 ^ multiplicity 3 n)
+noncomputable def rough (n : ℕ) : ℕ := n / (2 ^ multiplicity 2 n * 3 ^ multiplicity 3 n)
 
 theorem multiplicity_two_three_pow (k : ℕ) : multiplicity 2 (3 ^ k) = 0 := by
   apply multiplicity_eq_zero_of_not_dvd
@@ -111,7 +111,7 @@ theorem stairTerms_sum (w : List Bool) : ∀ x, (stairTerms x w).sum = stair x w
 theorem stairTerms_length (w : List Bool) : ∀ x, (stairTerms x w).length = w.count false := by
   induction w with
   | nil => intro x; rfl
-  | cons c w ih => intro x; cases c <;> simp [stairTerms, ih, List.count_cons]
+  | cons c w ih => intro x; cases c <;> simp [stairTerms, ih]
 
 theorem stairTerms_unit (w : List Bool) :
     ∀ x, ∀ z ∈ stairTerms x w, ∃ a b, z = 2 ^ a * 3 ^ b := by
