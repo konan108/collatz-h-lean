@@ -349,36 +349,36 @@ theorem unitsU_sum : unitsU.sum + 1 = 2 ^ 24 := by
   norm_num [unitsU]
 
 /-- Kette: t Kopien der vier Einheiten, skaliert mit 2^(24 s), s < t. -/
-def chain : ℕ → List ℕ
+def evChain : ℕ → List ℕ
   | 0 => []
-  | t + 1 => chain t ++ unitsU.map (· * 2 ^ (24 * t))
+  | t + 1 => evChain t ++ unitsU.map (· * 2 ^ (24 * t))
 
-theorem chain_length (t : ℕ) : (chain t).length = 4 * t := by
+theorem chain_length (t : ℕ) : (evChain t).length = 4 * t := by
   induction t with
   | zero => rfl
   | succ t ih =>
-    simp only [chain, List.length_append, List.length_map, ih, unitsU, List.length_cons,
+    simp only [evChain, List.length_append, List.length_map, ih, unitsU, List.length_cons,
       List.length_nil]
     omega
 
-theorem chain_sum (t : ℕ) : 1 + (chain t).sum = 2 ^ (24 * t) := by
+theorem chain_sum (t : ℕ) : 1 + (evChain t).sum = 2 ^ (24 * t) := by
   induction t with
-  | zero => simp [chain]
+  | zero => simp [evChain]
   | succ t ih =>
-    simp only [chain, List.sum_append, unitsU, List.map_cons, List.map_nil, List.sum_cons,
+    simp only [evChain, List.sum_append, unitsU, List.map_cons, List.map_nil, List.sum_cons,
       List.sum_nil]
     rw [show 24 * (t + 1) = 24 * t + 24 by ring, pow_add]
     generalize 2 ^ (24 * t) = Q at ih ⊢
-    generalize (chain t).sum = T at ih ⊢
+    generalize (evChain t).sum = T at ih ⊢
     norm_num
     omega
 
-theorem chain_unit (t : ℕ) : ∀ x ∈ chain t, ∃ a b, x = 2 ^ a * 3 ^ b := by
+theorem chain_unit (t : ℕ) : ∀ x ∈ evChain t, ∃ a b, x = 2 ^ a * 3 ^ b := by
   induction t with
-  | zero => intro x hx; simp [chain] at hx
+  | zero => intro x hx; simp [evChain] at hx
   | succ t ih =>
     intro x hx
-    simp [chain, unitsU] at hx
+    simp [evChain, unitsU] at hx
     rcases hx with hx | hx | hx | hx | hx
     · exact ih x hx
     · exact ⟨24 * t, 2, by rw [hx]; ring⟩
@@ -391,19 +391,19 @@ Konstante c, so ist c ≤ 2^(−(1 − η)·24t). -/
 theorem evertsePos_chain_bound {η c : ℝ} (hη0 : 0 ≤ η) (t : ℕ)
     (hE : EvertsePos (4 * t + 1) η c) :
     c ≤ (2:ℝ) ^ (-((1 - η) * (24 * (t:ℝ)))) := by
-  have hlen : (1 :: chain t).length = 4 * t + 1 := by
+  have hlen : (1 :: evChain t).length = 4 * t + 1 := by
     rw [List.length_cons, chain_length]
-  have hpos : ∀ x ∈ (1 :: chain t), 0 < x := by
+  have hpos : ∀ x ∈ (1 :: evChain t), 0 < x := by
     intro x hx
     rw [List.mem_cons] at hx
     rcases hx with rfl | hx
     · norm_num
     · obtain ⟨a, b, rfl⟩ := chain_unit t x hx
       positivity
-  have hsum : (1 :: chain t).sum = 2 ^ (24 * t) := by
+  have hsum : (1 :: evChain t).sum = 2 ^ (24 * t) := by
     rw [List.sum_cons]
     exact chain_sum t
-  have hprod : ((1 :: chain t).map rough).prod = 1 := by
+  have hprod : ((1 :: evChain t).map rough).prod = 1 := by
     apply List.prod_eq_one
     intro r hr
     rw [List.mem_map] at hr
@@ -414,11 +414,11 @@ theorem evertsePos_chain_bound {η c : ℝ} (hη0 : 0 ≤ η) (t : ℕ)
     · obtain ⟨a, b, rfl⟩ := chain_unit t x hx
       exact rough_unit a b
   have h1 := hE _ hlen hpos 1 (List.mem_cons_self ..)
-  have hvs : multiplicity 2 (1 :: chain t).sum = 24 * t := by
+  have hvs : multiplicity 2 (1 :: evChain t).sum = 24 * t := by
     rw [hsum, Nat.multiplicity_prime_pow]
   have hv1 : multiplicity 2 1 = 0 := multiplicity_eq_zero_of_not_dvd (by norm_num)
   rw [hprod, hvs, hv1] at h1
-  set M := (1 :: chain t).foldr max 0 with hMdef
+  set M := (1 :: evChain t).foldr max 0 with hMdef
   have hM1 : 1 ≤ M := by
     rw [hMdef, List.foldr_cons]
     exact le_max_left _ _
