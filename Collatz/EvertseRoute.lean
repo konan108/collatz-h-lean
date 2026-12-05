@@ -36,43 +36,44 @@ namespace Collatz414
 /-! ### Rough-Anteil -/
 
 /-- Rough-Anteil: n ohne seine Primfaktoren 2 und 3. -/
-def rough (n : ℕ) : ℕ := n / (2 ^ padicValNat 2 n * 3 ^ padicValNat 3 n)
+def rough (n : ℕ) : ℕ := n / (2 ^ multiplicity 2 n * 3 ^ multiplicity 3 n)
 
-theorem padicValNat_two_three_pow (k : ℕ) : padicValNat 2 (3 ^ k) = 0 := by
-  apply padicValNat.eq_zero_of_not_dvd
+theorem multiplicity_two_three_pow (k : ℕ) : multiplicity 2 (3 ^ k) = 0 := by
+  apply multiplicity_eq_zero_of_not_dvd
   intro h
   have h2 := Nat.Prime.dvd_of_dvd_pow Nat.prime_two h
   norm_num at h2
 
-theorem padicValNat_three_two_pow (k : ℕ) : padicValNat 3 (2 ^ k) = 0 := by
-  apply padicValNat.eq_zero_of_not_dvd
+theorem multiplicity_three_two_pow (k : ℕ) : multiplicity 3 (2 ^ k) = 0 := by
+  apply multiplicity_eq_zero_of_not_dvd
   intro h
   have h3 := Nat.Prime.dvd_of_dvd_pow Nat.prime_three h
   norm_num at h3
 
 theorem rough_unit (a b : ℕ) : rough (2 ^ a * 3 ^ b) = 1 := by
-  have h2 : padicValNat 2 (2 ^ a * 3 ^ b) = a := by
-    rw [padicValNat.mul (by positivity) (by positivity), padicValNat.prime_pow,
-      padicValNat_two_three_pow, add_zero]
-  have h3 : padicValNat 3 (2 ^ a * 3 ^ b) = b := by
-    rw [padicValNat.mul (by positivity) (by positivity), padicValNat.prime_pow,
-      padicValNat_three_two_pow, zero_add]
+  have h2 : multiplicity 2 (2 ^ a * 3 ^ b) = a := by
+    rw [Nat.multiplicity_mul (p := 2) (pow_ne_zero a two_ne_zero) (pow_ne_zero b three_ne_zero),
+      Nat.multiplicity_prime_pow, multiplicity_two_three_pow, add_zero]
+  have h3 : multiplicity 3 (2 ^ a * 3 ^ b) = b := by
+    rw [Nat.multiplicity_mul (p := 3) (pow_ne_zero a two_ne_zero) (pow_ne_zero b three_ne_zero),
+      Nat.multiplicity_prime_pow, multiplicity_three_two_pow, zero_add]
   unfold rough
   rw [h2, h3, Nat.div_self (by positivity)]
 
 theorem rough_three_mul_le (q x : ℕ) (hx : 0 < x) : rough (3 ^ q * x) ≤ x := by
-  have hq : q ≤ padicValNat 3 (3 ^ q * x) := by
-    rw [padicValNat.mul (by positivity) (by omega), padicValNat.prime_pow]
+  have hq : q ≤ multiplicity 3 (3 ^ q * x) := by
+    rw [Nat.multiplicity_mul (p := 3) (pow_ne_zero q three_ne_zero) hx.ne',
+      Nat.multiplicity_prime_pow]
     omega
-  have hD : 3 ^ q ≤ 2 ^ padicValNat 2 (3 ^ q * x) * 3 ^ padicValNat 3 (3 ^ q * x) := by
-    calc 3 ^ q ≤ 3 ^ padicValNat 3 (3 ^ q * x) := Nat.pow_le_pow_right (by norm_num) hq
-      _ ≤ 2 ^ padicValNat 2 (3 ^ q * x) * 3 ^ padicValNat 3 (3 ^ q * x) :=
+  have hD : 3 ^ q ≤ 2 ^ multiplicity 2 (3 ^ q * x) * 3 ^ multiplicity 3 (3 ^ q * x) := by
+    calc 3 ^ q ≤ 3 ^ multiplicity 3 (3 ^ q * x) := Nat.pow_le_pow_right (by norm_num) hq
+      _ ≤ 2 ^ multiplicity 2 (3 ^ q * x) * 3 ^ multiplicity 3 (3 ^ q * x) :=
         Nat.le_mul_of_pos_left _ (by positivity)
-  have hmul : rough (3 ^ q * x) * (2 ^ padicValNat 2 (3 ^ q * x) * 3 ^ padicValNat 3 (3 ^ q * x))
+  have hmul : rough (3 ^ q * x) * (2 ^ multiplicity 2 (3 ^ q * x) * 3 ^ multiplicity 3 (3 ^ q * x))
       ≤ 3 ^ q * x := Nat.div_mul_le_self _ _
   have key : rough (3 ^ q * x) * 3 ^ q ≤ x * 3 ^ q := by
     calc rough (3 ^ q * x) * 3 ^ q
-        ≤ rough (3 ^ q * x) * (2 ^ padicValNat 2 (3 ^ q * x) * 3 ^ padicValNat 3 (3 ^ q * x)) :=
+        ≤ rough (3 ^ q * x) * (2 ^ multiplicity 2 (3 ^ q * x) * 3 ^ multiplicity 3 (3 ^ q * x)) :=
           Nat.mul_le_mul_left _ hD
       _ ≤ 3 ^ q * x := hmul
       _ = x * 3 ^ q := by ring
@@ -92,7 +93,7 @@ c·(max X)^(−η) ≤ (∏ rough X_j)·2^(v₂(z) − v₂(ΣX)). -/
 def EvertsePos (d : ℕ) (η c : ℝ) : Prop :=
   ∀ X : List ℕ, X.length = d → (∀ x ∈ X, 0 < x) → ∀ z ∈ X,
     c * ((X.foldr max 0 : ℕ) : ℝ) ^ (-η) ≤
-      ((X.map rough).prod : ℝ) * (2:ℝ) ^ ((padicValNat 2 z : ℝ) - (padicValNat 2 X.sum : ℝ))
+      ((X.map rough).prod : ℝ) * (2:ℝ) ^ ((multiplicity 2 z : ℝ) - (multiplicity 2 X.sum : ℝ))
 
 /-! ### Prop. 5.2: Evertse auf Vorwärtsspuren -/
 
@@ -136,7 +137,7 @@ theorem rpow_neg_anti {M Y η : ℝ} (hM : 0 < M) (hMY : M ≤ Y) (hη : 0 ≤ �
 theorem evertse_trace {η c : ℝ} (hη0 : 0 ≤ η) {w : List Bool} {x y : ℕ}
     (hw : w.head? = some false) (hx : 0 < x) (h : Trace w x y)
     (hE : EvertsePos (w.count false + 1) η c) :
-    c * ((2:ℝ) ^ pExp w * y) ^ (-η) ≤ (x:ℝ) * (2:ℝ) ^ (-((pExp w : ℝ) + padicValNat 2 y)) := by
+    c * ((2:ℝ) ^ pExp w * y) ^ (-η) ≤ (x:ℝ) * (2:ℝ) ^ (-((pExp w : ℝ) + multiplicity 2 y)) := by
   obtain ⟨w', rfl⟩ : ∃ w', w = false :: w' := by
     rcases w with _ | ⟨b, w'⟩
     · simp at hw
@@ -170,10 +171,11 @@ theorem evertse_trace {η c : ℝ} (hη0 : 0 ≤ η) {w : List Bool} {x y : ℕ}
       positivity
   have hz : 2 ^ 0 * 3 ^ qExp w' ∈ (3 ^ qExp (false :: w') * x :: stairTerms 0 (false :: w')) := by
     simp [stairTerms]
-  have hvz : padicValNat 2 (2 ^ 0 * 3 ^ qExp w') = 0 := by
-    rw [pow_zero, one_mul, padicValNat_two_three_pow]
-  have hvs : padicValNat 2 (2 ^ pExp (false :: w') * y) = pExp (false :: w') + padicValNat 2 y := by
-    rw [padicValNat.mul (by positivity) (by omega), padicValNat.prime_pow]
+  have hvz : multiplicity 2 (2 ^ 0 * 3 ^ qExp w') = 0 := by
+    rw [pow_zero, one_mul, multiplicity_two_three_pow]
+  have hvs : multiplicity 2 (2 ^ pExp (false :: w') * y) = pExp (false :: w') + multiplicity 2 y := by
+    rw [Nat.multiplicity_mul (p := 2) (pow_ne_zero _ two_ne_zero) hy.ne',
+      Nat.multiplicity_prime_pow]
   have hprod : ((3 ^ qExp (false :: w') * x :: stairTerms 0 (false :: w')).map rough).prod
       ≤ x := by
     rw [List.map_cons, List.prod_cons]
@@ -201,24 +203,24 @@ theorem evertse_trace {η c : ℝ} (hη0 : 0 ≤ η) {w : List Bool} {x y : ℕ}
   have hMYr : (M:ℝ) ≤ (2:ℝ) ^ pExp (false :: w') * y := by exact_mod_cast hMle
   have hprodr : (((3 ^ qExp (false :: w') * x :: stairTerms 0 (false :: w')).map rough).prod : ℝ)
       ≤ x := by exact_mod_cast hprod
-  have hexp : (2:ℝ) ^ (((0:ℕ):ℝ) - ((pExp (false :: w') + padicValNat 2 y : ℕ) : ℝ))
-      = (2:ℝ) ^ (-((pExp (false :: w') : ℝ) + padicValNat 2 y)) := by
+  have hexp : (2:ℝ) ^ (((0:ℕ):ℝ) - ((pExp (false :: w') + multiplicity 2 y : ℕ) : ℝ))
+      = (2:ℝ) ^ (-((pExp (false :: w') : ℝ) + multiplicity 2 y)) := by
     congr 1
     push_cast
     ring
   rw [hexp] at hEv
-  have h2pos : (0:ℝ) < (2:ℝ) ^ (-((pExp (false :: w') : ℝ) + padicValNat 2 y)) := by
+  have h2pos : (0:ℝ) < (2:ℝ) ^ (-((pExp (false :: w') : ℝ) + multiplicity 2 y)) := by
     positivity
-  rcases le_or_lt 0 c with hc | hc
+  rcases le_or_gt 0 c with hc | hc
   · calc c * ((2:ℝ) ^ pExp (false :: w') * y) ^ (-η)
         ≤ c * (M:ℝ) ^ (-η) := mul_le_mul_of_nonneg_left (rpow_neg_anti hMr hMYr hη0) hc
       _ ≤ _ := hEv
-      _ ≤ (x:ℝ) * (2:ℝ) ^ (-((pExp (false :: w') : ℝ) + padicValNat 2 y)) :=
+      _ ≤ (x:ℝ) * (2:ℝ) ^ (-((pExp (false :: w') : ℝ) + multiplicity 2 y)) :=
           mul_le_mul_of_nonneg_right hprodr h2pos.le
   · have hYpos : (0:ℝ) < (2:ℝ) ^ pExp (false :: w') * y := lt_of_lt_of_le hMr hMYr
     have h1 : c * ((2:ℝ) ^ pExp (false :: w') * y) ^ (-η) < 0 :=
       mul_neg_of_neg_of_pos hc (Real.rpow_pos_of_pos hYpos _)
-    have h2 : (0:ℝ) ≤ (x:ℝ) * (2:ℝ) ^ (-((pExp (false :: w') : ℝ) + padicValNat 2 y)) := by
+    have h2 : (0:ℝ) ≤ (x:ℝ) * (2:ℝ) ^ (-((pExp (false :: w') : ℝ) + multiplicity 2 y)) := by
       positivity
     linarith
 
@@ -229,7 +231,7 @@ B-Schritte (Hypothese von Prop. 5.3). -/
 def EvertseH (η lam C : ℝ) : Prop :=
   ∀ (w : List Bool) (x y : ℕ), w.head? = some false → 0 < x → Trace w x y →
     C * (2:ℝ) ^ (-(lam * (w.count false : ℝ))) * ((2:ℝ) ^ pExp w * y) ^ (-η) ≤
-      (x:ℝ) * (2:ℝ) ^ (-((pExp w : ℝ) + padicValNat 2 y))
+      (x:ℝ) * (2:ℝ) ^ (-((pExp w : ℝ) + multiplicity 2 y))
 
 /-- Prop. 5.3 (Lean-Form): unter `RhinBound` und `EvertseH η λ C` mit 0 ≤ λ erfüllt jeder
 positive Zyklus, dargestellt ab seinem Minimum s, die Längenschranke
@@ -257,7 +259,7 @@ theorem cycle_bound_of_evertseH (hR : RhinBound) {η lam C : ℝ} (hη0 : 0 ≤ 
   set P : ℝ := (pExp w : ℝ) with hP
   set b : ℝ := (w.count false : ℝ) with hb
   set S : ℝ := (s : ℝ) with hS
-  set v : ℝ := (padicValNat 2 s : ℝ) with hv
+  set v : ℝ := (multiplicity 2 s : ℝ) with hv
   set δ : ℝ := Real.logb 2 3 with hδ
   have hSpos : 0 < S := by rw [hS]; exact_mod_cast (show 0 < s by omega)
   have hv0 : 0 ≤ v := by rw [hv]; positivity
@@ -302,7 +304,7 @@ theorem cycle_bound_of_evertseH (hR : RhinBound) {η lam C : ℝ} (hη0 : 0 ≤ 
     have : (qExp w : ℝ) * (Real.log 3 / Real.log 2) * Real.log 2 = (qExp w : ℝ) * Real.log 3 := by
       rw [mul_assoc, div_mul_cancel₀ _ hlog2.ne']
     by_contra hcon
-    push_neg at hcon
+    rw [not_lt] at hcon
     have := mul_le_mul_of_nonneg_right hcon hlog2.le
     linarith
   have hbq : b = 2 * (qExp w : ℝ) - P := by
@@ -412,9 +414,10 @@ theorem evertsePos_chain_bound {η c : ℝ} (hη0 : 0 ≤ η) (t : ℕ)
     · obtain ⟨a, b, rfl⟩ := chain_unit t x hx
       exact rough_unit a b
   have h1 := hE _ hlen hpos 1 (List.mem_cons_self ..)
-  have hvs : padicValNat 2 (1 :: chain t).sum = 24 * t := by
-    rw [hsum, padicValNat.prime_pow]
-  rw [hprod, hvs, padicValNat.one] at h1
+  have hvs : multiplicity 2 (1 :: chain t).sum = 24 * t := by
+    rw [hsum, Nat.multiplicity_prime_pow]
+  have hv1 : multiplicity 2 1 = 0 := multiplicity_eq_zero_of_not_dvd (by norm_num)
+  rw [hprod, hvs, hv1] at h1
   set M := (1 :: chain t).foldr max 0 with hMdef
   have hM1 : 1 ≤ M := by
     rw [hMdef, List.foldr_cons]
