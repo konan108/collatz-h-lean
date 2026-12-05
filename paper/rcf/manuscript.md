@@ -23,7 +23,7 @@ Under $z=6x+1$, $H$ is the dimer restriction of the Syracuse map studied on rSta
 3. **The remaining case (Proposition 4.4).** Under the same hypotheses every positive H-cycle has a window of $h+1$ consecutive blocks whose B-runs are all shorter than $K_0(m,h)$, and $K_0(m,h)\ge 6m$.
 4. **The Evertse route for the remaining case (Section 5).** We apply the local-product inequality used in [4, proof of Theorem 1] to a different tuple: the start term and one term per B-step of a forward H-trace. For each fixed number $d$ of terms this gives $x\,2^{-p-v_2(y)}\ge c_{d,\eta}(2^p y)^{-\eta}$ for windows from $x$ to $y$ (Proposition 5.2). An effective version with constant $C\,2^{-\lambda(d-1)}$, uniform in $d$, would bound the length of all positive H-cycles as soon as $0\le\lambda<(1-\eta)(3+2\theta)$, with $\theta=(2\log_2 3-3)/(2-\log_2 3)$ and $3+2\theta\approx 3.8188$ (Proposition 5.3; a sufficient threshold of this argument). We prove that the best constant valid for all positive $\{2,3\}$-unit lists cannot satisfy such a bound: $\log_2(1/c_{d,\eta})\ge 6(1-\eta)(d-1)$ for $d\equiv 1\pmod 4$, and $\log_2(1/c_{d,\eta})/d$ is unbounded (Proposition 5.4). A successful use of the route therefore needs additional restrictions on H-traces. Tracking how Evertse constants depend on the number of terms is a method used in recent rStation work [7]–[9]; the cycle threshold and the lower bound for the universal constant are, as far as we found, new.
 
-Theorems 3.1, 4.1, Corollary 4.2 and Proposition 4.4 are formalized in Lean 4 with Mathlib without `sorry`; the only external input is Rhin's bound, which enters as an explicit hypothesis (Section 6). Section 5 is proved on paper; its numerical facts are checked by a script.
+Theorems 3.1, 4.1, Corollary 4.2, Proposition 4.4, the trace equation (5.1), Propositions 5.2 and 5.3 and part (1) of Proposition 5.4 are formalized in Lean 4 with Mathlib without `sorry` (Section 6). External inputs enter only as explicit hypotheses: Rhin's bound, and for Section 5 the consequence of Evertse's theorem used in (5.2), or its assumed effective H-version in Proposition 5.3. Remark 4.3, Lemma 5.1(a) and part (2) of Proposition 5.4 are proved on paper only.
 
 ## 2. Setup and dictionary
 
@@ -209,7 +209,7 @@ For $20\le p\le 60$ the ratio $\log_2r_{\min}(p)/p$ lies in $[0.550,0.782]$ with
 
 ## 6. Lean formalization
 
-The development is in the public repository `konan108/collatz-h-lean`, files `Collatz/HeightProp*.lean` (namespace `Collatz414`), Lean 4 with Mathlib. The step relation is the map $H$ of [1, equation (10)] (`Collatz414.H`, `Collatz414.Trace`). Rhin's bound is the proposition `RhinBound1987`, stated exactly as (R), and appears as an explicit hypothesis `hR` in every theorem that uses it. There is no `sorry`. The continuous-integration workflow regenerates `#print axioms` reports on every push and fails unless each listed theorem depends only on `propext`, `Classical.choice` and `Quot.sound`.
+The development is in the public repository `konan108/collatz-h-lean`, files `Collatz/HeightProp*.lean` (namespace `Collatz414`), Lean 4 with Mathlib. The step relation is the map $H$ of [1, equation (10)] (`Collatz414.H`, `Collatz414.Trace`). In Sections 3 and 4, Rhin's bound is the proposition `RhinBound1987`, stated exactly as (R), and appears as an explicit hypothesis `hR` in every theorem that uses it. There is no `sorry`. The continuous-integration workflow regenerates `#print axioms` reports on every push and fails unless each listed theorem depends only on `propext`, `Classical.choice` and `Quot.sound`.
 
 | Paper | Lean |
 |---|---|
@@ -218,7 +218,18 @@ The development is in the public repository `konan108/collatz-h-lean`, files `Co
 | Corollary 4.2 | `bigEnough_of_K0`, `blocksWord_inj`, `longGap_rotate`, `no_H_cycle_word` (one rotation with positive blocks) |
 | Proposition 4.4 | `longGap_or_short_window`, `six_m_le_K0`, `H_cycle_has_short_window` |
 
-The covering condition is `LongGap`: for each block index $i$ there are $j$ and $d\le h$ with $k_j\ge K$ and $(j+d)\bmod n=i$. Section 5 and Remark 4.3 are not formalized.
+The covering condition is `LongGap`: for each block index $i$ there are $j$ and $d\le h$ with $k_j\ge K$ and $(j+d)\bmod n=i$.
+
+Section 5 is in `Collatz/EvertseRoute.lean`. Evertse's theorem is not formalized. It enters through the hypothesis `EvertsePos d η c`: for every list $X$ of $d$ positive integers and every entry $z$ of $X$, $c\,(\max X)^{-\eta}\le\big(\prod_j\operatorname{rough}(X_j)\big)\,2^{v_2(z)-v_2(\sum X)}$. This follows from (5.2) because positive lists have no vanishing subsums and $\max_j|X_j|_2\ge|z|_2$; it is all that Sections 5.2 and 5.4 use. The effective hypothesis of Proposition 5.3 is `EvertseH η λ C`, the inequality of Proposition 5.2 with $c$ replaced by $C\,2^{-\lambda b}$ for words with $b$ B-steps. Proposition 5.3 is proved in Lean under `RhinBound`, the three-term form of Rhin's bound used elsewhere in the repository (only its case $u_0=0$ enters, through `cycle_min_rhin`); the Lean conclusion uses the bound $x\le b\,(1+p^{13.3})/9$, which is stronger than $x<(2p)^{14.3}$.
+
+| Paper | Lean (`Collatz/EvertseRoute.lean` unless noted) |
+|---|---|
+| (5.1) | `trace_affine` (`CycleEquation.lean`), `stair_eq` (`StairSum.lean`), `stairTerms_sum` |
+| Proposition 5.2 | `evertse_trace` (from `EvertsePos (b+1) η c`) |
+| Proposition 5.3 | `cycle_bound_of_evertseH` (from `RhinBound` and `EvertseH η λ C`, $0\le\lambda$) |
+| Proposition 5.4(1) | `evertsePos_chain_bound`: `EvertsePos (4t+1) η c` implies $c\le 2^{-(1-\eta)24t}$ |
+
+All three theorems depend only on the standard axioms in the CI report.
 
 ## 7. Related work and distinction
 
@@ -234,14 +245,14 @@ The covering condition is `LongGap`: for each block index $i$ there are $j$ and 
 
 - The conjecture remains open. Theorem 4.1 excludes only run-rich cycles; nothing is known to force cycles to be run-rich.
 - The logarithm of the floor in Theorem 3.1 decays geometrically in $h$; the floor is not a hypothesis of type $\mathrm T_1$ or $\mathrm T_2$ of [3], [4].
-- In Lean, Theorem 4.1, Corollary 4.2 and Proposition 4.4 assume (R), a general form of Rhin's bound; on paper they follow from the published cycle statement [10, Lemma 12] (Remark 4.3).
+- In Lean, Theorem 4.1, Corollary 4.2 and Proposition 4.4 assume (R), and Proposition 5.3 assumes `RhinBound`, general forms of Rhin's bound; on paper they follow from the published cycle statement [10, Lemma 12] (Remark 4.3). Evertse's theorem is not formalized; Lean uses the consequence `EvertsePos` as a hypothesis.
 - Proposition 5.3 is conditional on an effective Evertse inequality for H-traces with loss below $(1-\eta)(3+2\theta)$ bits per B-term, uniformly in the number of terms. No such inequality is known; the only known constants are ineffective. Proposition 5.4 shows that the universal constant in (5.2) cannot supply it.
 - Table 1 describes least starts; it does not estimate $c^H_{d,\eta}$.
 - Not reviewed by a human expert.
 
 ## 9. Reproducibility
 
-- Lean: `lake build` in the repository; axiom reports from `Collatz/AxiomReport.lean`, regenerated by the workflow `lean_action_ci.yml` (successful run for commit `fc4d305`, whose Lean files are unchanged in this version: https://github.com/konan108/collatz-h-lean/actions/runs/47449612869).
+- Lean: `lake build` in the repository; axiom reports from `Collatz/AxiomReport.lean`, regenerated by the workflow `lean_action_ci.yml` (successful run for the Lean files of this version: https://github.com/konan108/collatz-h-lean/actions/runs/47495352436).
 - `supplement/check_claims.py` (under one second) checks the dictionary of Section 2 for all $x<2\cdot10^5$, $Q^e_{\min}(1)=14847$, equation (5.1) and the residue classes of Lemma 5.1(a) on 3000 random words (a test, not a proof), the constants $\theta$ and $3+2\theta$, the identities $2^{8}-1=3^5+12$ and $2^{24}-1=3^2+2\cdot3^{11}+2^{11}3^5+2^{16}3^5$, the least number of units for $2^g-1$ with $g\le24$, the chain lists of Proposition 5.4, the values of $K_0$ and $K_0(m,h)\ge 6m$, and $9^\alpha<6$.
 - `supplement/h_minima.py 60` (about 15 s) reproduces `supplement/h_minima_60.tsv` and Table 1; `supplement/make_figure.py` draws Figure 1. `supplement/README.md` lists all files.
 - Code and data are released under the Apache License 2.0 of the repository.
