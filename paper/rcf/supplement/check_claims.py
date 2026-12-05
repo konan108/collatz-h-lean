@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Checks every numerical claim of the manuscript that is not in Lean.
+"""Checks the numerical facts of Sections 2, 4 and 5 listed in Section 9 of the manuscript.
 
 Run: python3 check_claims.py      (pure integer arithmetic except where floats are printed)
 Exit code 0 iff all assertions hold.
