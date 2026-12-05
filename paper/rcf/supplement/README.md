@@ -2,7 +2,7 @@
 
 | File | Purpose | Run |
 |---|---|---|
-| `check_claims.py` | checks the numerical facts listed in Section 9 | `python3 check_claims.py` (< 1 s, prints `ALL CHECKS PASSED`) |
+| `check_claims.py` | checks the numerical facts listed in Section 9 and Remark 4.5 | `python3 check_claims.py` (< 1 s, prints `ALL CHECKS PASSED`) |
 | `h_minima.py` | exact least starts of H-words beginning with B, by 2-exponent | `python3 h_minima.py 60 > out.tsv` (about 15 s) |
 | `h_minima_60.tsv` | expected output of `h_minima.py 60`; columns: p, r_min, log2(r_min)/p, (p − log2 r_min)/#B, #B, word | `diff out.tsv h_minima_60.tsv` must be empty |
 | `make_figure.py` | draws `figure-1.png` from `h_minima_60.tsv` | `python3 make_figure.py` (needs matplotlib) |
