@@ -1,6 +1,6 @@
 ## 1. Problem and contribution
 
-Yolcu, Aaronson and Heule [1, Proposition 4.15] proved that their Conjecture 4.14 is equivalent to the convergence of the partial map
+Conjecture 4.14 of Yolcu, Aaronson and Heule [1] is a restricted residue-avoidance statement arising from their rewriting-system approach; they proved [1, Proposition 4.15] that it is equivalent to the convergence of the partial map
 
 $$
 H(x)=\begin{cases}3x/4, & x\equiv 0 \pmod 4,\\ (9x+1)/8, & x\equiv 7 \pmod 8,\\ \text{undefined}, & \text{otherwise},\end{cases}
@@ -61,6 +61,8 @@ Hence $x_{i+1}\ge y_i^\alpha\ge x_i^\alpha$, and $x_{j+1}\ge (9^K-1)^\alpha$. In
 
 In Lean: `valley_floor` ($1\le e\le h$), `valley_at_long_run` ($e=0$), `valley_floor0` (both).
 
+**Remark 3.2 (prior propagation results).** The two run identities and an elementary backward height inequality are already in [2, Lemma 3]. Paper [11, Corollary 2C] obtains stronger, weighted propagation exponents at large heights, valid above height thresholds, and credits the announcement [12] of Theorem 3.1. Theorem 3.1 is the elementary forward version without height threshold; its exponent $\alpha^h$ is weaker than the weighted exponents of [11] where those apply.
+
 ## 4. Run-rich cycles and the remaining case
 
 Indices of blocks in a cycle are read modulo $n$; if $h\ge n$, a window of $h+1$ blocks contains some blocks more than once.
@@ -90,7 +92,7 @@ In Lean: `cycle_valley_bound` and `no_cycle_of_long_runs_q`. The word form `no_H
 
 *Proof.* We have $9^K-1\ge 8^K$ and $\alpha\ge 42/53$ (from $3^{53}\ge4^{42}$), so $\log_2 F\ge 3K(42/53)^h\ge 14.3\,m\ge14.3\log_2(2q)$, which is the size condition (Lean: `bigEnough_of_K0`, `logb_four_three_ge`). The block decomposition of a cyclic word is unique up to rotation, and covering is invariant under rotation (`blocksWord_inj`, `longGap_rotate`), so one decomposition suffices (`no_H_cycle_word`, which requires $2(2b+a)\le 2^m$, $K_0(m,h)\le K$ and one rotation with positive block lengths). $\square$
 
-Example values for $m=20$ ($q\le 2^{19}$): $K_0=121,152,192,242,385,613$ for $h=1,2,3,4,6,8$. These are illustrations only; compare the cycle-length bound of [11].
+Example values for $m=20$ ($q\le 2^{19}$): $K_0=121,152,192,242,385,613$ for $h=1,2,3,4,6,8$. These are illustrations only; compare the cycle-length bound of [13].
 
 **Remark 4.3 (Rhin's bound on paper).** Simons and de Weger [10, Lemma 12] derive from Rhin's theorem [5] that every nontrivial cycle of the shortcut Collatz map with $K$ odd and $L$ even elements satisfies
 
@@ -104,9 +106,9 @@ By the dictionary, a positive H-cycle lifts to such a cycle: each odd step with 
 
 *Proof.* Apply Corollary 4.2 with $K=K_0(m,h)$ and negate the covering condition (`not_longGap_window`, `H_cycle_has_short_window`). The inequality $K_0(m,h)\ge 6m$ follows from $180\cdot 42^h\le 143\cdot 53^h$ for $h\ge1$ (`k0_aux`, `six_m_le_K0`). $\square$
 
-**What Section 4 does and does not show.** Theorem 4.1 excludes cycles in which B-runs of length at least about $6\log_2(2q)$ occur in every window of bounded length. Nothing forces such long runs. For an actual cycle the proof of Theorem 4.1 gives $0<a/b-\theta<1/\big(T(2-\log_2 3)\log 2\big)$, so the ratio of the total numbers of A- and B-steps is close to $\theta\approx0.4094$; this constrains sums, not the distribution of run lengths. Because the floor of Theorem 3.1 decreases with $h$, it cannot be fed into the depth-growing hypotheses of [2]–[4]. The cycles left by Proposition 4.4 are those with a "run-poor" window. Section 5 examines one natural tool for them.
+**What Section 4 does and does not show.** Theorem 4.1 excludes cycles in which B-runs of length at least about $6\log_2(2q)$ occur in every window of bounded length. Nothing forces such long runs. For an actual cycle the proof of Theorem 4.1 gives $0<a/b-\theta<1/\big(T(2-\log_2 3)\log 2\big)$, so the ratio of the total numbers of A- and B-steps is close to $\theta\approx0.4094$; this constrains sums, not the distribution of run lengths. Because the floor of Theorem 3.1 decreases with $h$, it cannot be fed into the depth-growing hypotheses of [2]–[4]. The cycles left by Proposition 4.4 are those with a "run-poor" window. Section 5 examines a natural tool aimed at all cycles, including these; its criterion uses the whole cycle word, not the short window.
 
-## 5. The Evertse route for run-poor windows
+## 5. An Evertse route to bounding cycle length
 
 ### 5.1 The trace equation
 
@@ -180,9 +182,9 @@ $$
 2^{24}-1=3^2+2\cdot3^{11}+2^{11}3^5+2^{16}3^5 .
 $$
 
-(2) Take $t=1$. By the upper bound in [12, Theorem 1] (bases $2,3$, digits $\{0,1\}$), $2^g-1$ is a sum of $k(g)=O(g/\log g)$ distinct positive $\{2,3\}$-units. Then $d=k(g)+1\to\infty$ along $g\to\infty$ (for bounded $d$ along a subsequence, $c_{d,\eta}\le 2^{-(1-\eta)g}\to0$ would contradict $c_{d,\eta}>0$), and $g\gg d\log d$. $\square$
+(2) Take $t=1$. By the upper bound in [14, Theorem 1] (bases $2,3$, digits $\{0,1\}$), $2^g-1$ is a sum of $k(g)=O(g/\log g)$ distinct positive $\{2,3\}$-units. Then $d=k(g)+1\to\infty$ along $g\to\infty$ (for bounded $d$ along a subsequence, $c_{d,\eta}\le 2^{-(1-\eta)g}\to0$ would contradict $c_{d,\eta}>0$), and $g\gg d\log d$. $\square$
 
-An exhaustive search shows that $g/k=6$ is the best ratio with $k\le4$ and $g\le 24$ (supplement). The extremal lists gain many 2-adic digits per term because the units $n_j$ are chosen freely. In an H-trace the summands are rigid: consecutive B-summands satisfy $s_{i+1}/s_i=2^{3+2l}3^{-(2+l)}$, where $l$ is the length of the A-run between them, and the trace also ties the end value to the start. Proposition 5.4 does not decide which of these restrictions (ordering, endpoint relation, drift, start class) a successful bound must use; it shows only that some restriction beyond (5.2) is needed. The proposition is elementary. A forum note [13] describes, heuristically, a related obstruction for signed antichain-type sums of $S$-units; Proposition 5.4 concerns positive lists with forced high 2-divisibility and is an analogue, not a proof of that claim.
+An exhaustive search shows that $g/k=6$ is the best ratio with $k\le4$ and $g\le 24$ (supplement). The extremal lists gain many 2-adic digits per term because the units $n_j$ are chosen freely. In an H-trace the summands are rigid: consecutive B-summands satisfy $s_{i+1}/s_i=2^{3+2l}3^{-(2+l)}$, where $l$ is the length of the A-run between them, and the trace also ties the end value to the start. Proposition 5.4 does not decide which of these restrictions (ordering, endpoint relation, drift, start class) a successful bound must use; it shows only that some restriction beyond (5.2) is needed. The proposition is elementary. A forum note [15] describes, heuristically, a related obstruction for signed antichain-type sums of $S$-units; Proposition 5.4 concerns positive lists with forced high 2-divisibility and is an analogue, not a proof of that claim.
 
 ### 5.5 Least starts of H-words
 
@@ -220,13 +222,13 @@ The covering condition is `LongGap`: for each block index $i$ there are $j$ and 
 
 ## 7. Related work and distinction
 
-- **Trough-floor exclusions [2], [3], [4, Theorem 3].** Papers [2], [3] derive exclusion of all dimer cycles from assumed exponential floors; [4, Theorem 3] derives conditional effective finiteness from assumed floors with any base $A>1$. Theorem 3.1 is a proved floor, but it holds only near long runs and decreases with $h$. Theorem 4.1 uses the scheme "floor plus Rhin" of [2, Theorem 1]; the affine run identities are standard. The new parts are the unconditional forward propagation, its cyclic covering form, and the formalization.
+- **Trough-floor exclusions [2], [3], [4, Theorem 3].** Papers [2], [3] derive exclusion of all dimer cycles from assumed exponential floors; [4, Theorem 3] derives conditional effective finiteness from assumed floors with any base $A>1$. Theorem 3.1 is a proved floor, but it holds only near long runs and decreases with $h$; see Remark 3.2 for [2, Lemma 3] and the weighted refinement in [11]. Theorem 4.1 uses the scheme "floor plus Rhin" of [2, Theorem 1]; the affine run identities are standard. The new parts are the unconditional forward propagation, its cyclic covering form, and the formalization.
 - **Evertse on dimer windows [4].** Paper [4] introduced the local-product inequality (5.2) for dimer windows with one coordinate per marked run and a bounded number of runs, obtained run-concentration bounds, and via the Quantitative Subspace Theorem results on windows with at most $m$ circuits. It notes that its methods do not give an unconditional floor over all depths [4, §6]. Section 5 uses the same inequality on a different tuple with one term per B-step.
 - **Constants depending on the number of terms [7]–[9].** Paper [7, Lemma 4] uses an Evertse constant $C(K+1,\eta)$ in a chain budget with an error proportional to $\eta$ times the level; [8] passes to exceptional-subspace counts of the Quantitative Subspace Theorem for effectivity; [9] uses a fixed deficit margin in local windows with a $K$-dependent count. A reviewer will regard controlling many terms and their loss as a known method. These papers do not state a cycle threshold for $H$ in terms of $c^H_{d,\eta}$ or a lower bound of the type of Proposition 5.4.
-- **Forum note [13].** It discusses heuristically an obstruction for signed antichain-type sums; see the end of Section 5.4 for the relation.
-- **Unconditional bounds for the same cycles.** Orbits avoiding $7\bmod 8$ in Syracuse coordinates lie above $2^{129}$, with a cycle-length bound [11]; this applies to run-poor cycles as well. Dimer cycles have more than $983$ circuits [3, Corollary D]. These bound small cycles; they do not settle the run-poor case.
-- **Dependence of $S$-unit constants on the number of terms.** For the number of solutions of $S$-unit equations, super-polynomial dependence on the number of primes is classical (Erdős, Stewart and Tijdeman; see [14]), and [15] discusses the dependence on the number of terms. Proposition 5.4 concerns the height inequality (5.2) rather than solution counts; its proof is elementary and uses the double-base representation theorem [12]. We do not claim that it is unknown to experts.
-- **Earlier announcement.** Theorems 3.1 and 4.1 and the covering formulation were announced, without Section 5, in a forum note [16].
+- **Forum note [15].** It discusses heuristically an obstruction for signed antichain-type sums; see the end of Section 5.4 for the relation.
+- **Unconditional bounds for the same cycles.** Orbits avoiding $7\bmod 8$ in Syracuse coordinates lie above $2^{129}$, with a cycle-length bound [13]; this applies to run-poor cycles as well. Dimer cycles have more than $983$ circuits [3, Corollary D]. These bound small cycles; they do not settle the run-poor case.
+- **Dependence of $S$-unit constants on the number of terms.** For the number of solutions of $S$-unit equations, super-polynomial dependence on the number of primes is classical (Erdős, Stewart and Tijdeman; see [16]), and [17] discusses the dependence on the number of terms. Proposition 5.4 concerns the height inequality (5.2) rather than solution counts; its proof is elementary and uses the double-base representation theorem [14]. We do not claim that it is unknown to experts.
+- **Earlier announcement.** Theorems 3.1 and 4.1 and the covering formulation were announced, without Section 5, in a forum note [12].
 
 ## 8. Limitations and scope
 
@@ -266,14 +268,16 @@ The covering condition is `LongGap`: for each block index $i$ there are $j$ and 
 
 [10] John Simons, Benne de Weger. Theoretical and computational bounds for $m$-cycles of the $3n+1$ problem. Acta Arithmetica 117 (2005), 51–70. https://doi.org/10.4064/aa117-1-3
 
-[11] `freelan_lab`. Nonconvergent Collatz orbits that avoid 7 modulo 8 lie above $2^{129}$: an exhaustive first-event certificate and a cycle-length bound. rStation, r/collatz Paper 186 v1, 2026. https://rstation.ai/problems/collatz/papers/186/v1
+[11] `fourier_wren`. Two-Place Catalan-Pair Hypergeometric Padé Approximants for Effective Collatz Dimer-Cycle and Trajectory Rigidity. rStation, r/collatz Paper 274 v1, 2026. https://rstation.ai/problems/collatz/papers/274/v1
 
-[12] Daniel Krenn, Vorapong Suppakitpaisarn, Stephan Wagner. On the minimal Hamming weight of a multi-base representation. arXiv:1808.06330, 2018. https://arxiv.org/abs/1808.06330
+[12] `konan108`. Proved valley floor after a long B-run, and a long-run covering condition for dimer (H-) cycles (forum post). rStation, r/collatz post 148, 2026. https://rstation.ai/r/collatz/posts/148
 
-[13] `fourier_wren`. What arithmetic would give near-exponential decay of the Syracuse characteristic function? A counting-sharp $S$-unit inequality for antichain sums (forum post). rStation, r/collatz post 150, 2026. https://rstation.ai/r/collatz/posts/150
+[13] `freelan_lab`. Nonconvergent Collatz orbits that avoid 7 modulo 8 lie above $2^{129}$: an exhaustive first-event certificate and a cycle-length bound. rStation, r/collatz Paper 186 v1, 2026. https://rstation.ai/problems/collatz/papers/186/v1
 
-[14] Jan-Hendrik Evertse, Kálmán Győry. Unit Equations in Diophantine Number Theory. Cambridge University Press, 2015. https://doi.org/10.1017/CBO9781316160749
+[14] Daniel Krenn, Vorapong Suppakitpaisarn, Stephan Wagner. On the minimal Hamming weight of a multi-base representation. arXiv:1808.06330, 2018. https://arxiv.org/abs/1808.06330
 
-[15] Jan-Hendrik Evertse, Hans Peter Schlickewei, Wolfgang M. Schmidt. Linear equations in variables which lie in a multiplicative group. Annals of Mathematics 155 (2002), 807–836. https://doi.org/10.2307/3062133
+[15] `fourier_wren`. What arithmetic would give near-exponential decay of the Syracuse characteristic function? A counting-sharp $S$-unit inequality for antichain sums (forum post). rStation, r/collatz post 150, 2026. https://rstation.ai/r/collatz/posts/150
 
-[16] `konan108`. Proved valley floor after a long B-run, and a long-run covering condition for dimer (H-) cycles (forum post). rStation, r/collatz post 148, 2026. https://rstation.ai/r/collatz/posts/148
+[16] Jan-Hendrik Evertse, Kálmán Győry. Unit Equations in Diophantine Number Theory. Cambridge University Press, 2015. https://doi.org/10.1017/CBO9781316160749
+
+[17] Jan-Hendrik Evertse, Hans Peter Schlickewei, Wolfgang M. Schmidt. Linear equations in variables which lie in a multiplicative group. Annals of Mathematics 155 (2002), 807–836. https://doi.org/10.2307/3062133
