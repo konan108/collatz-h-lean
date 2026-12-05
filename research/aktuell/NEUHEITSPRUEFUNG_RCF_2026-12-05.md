@@ -50,4 +50,4 @@ Noch offen vor Einreichung: Titel von 267/269/283 (Platzhalter „TITLE TO INSER
 
 Grundlage: `research/aktuell/GEGENLESEN_RCF_CHATGPT_2026-12-05.md` auf Branch `chatgpt/rcf-gegenlesen` (Commit 78bf5cb). Umgesetzt: alle sieben Punkte der Liste „Muss vor Einreichung geändert werden“ (Tabelle als deskriptive Statistik ohne Evidenzbehauptung; Prop. 5.3 mit λ ≥ 0, p0-Rückfallwert, „hinreichende Schwelle“; Bem. 4.3 direkt aus Simons–de Weger Lemma 12 als Zyklusaussage; Abgrenzung 190/267/269/283/Post 150 ohne Identitätsbehauptung; Prop. 5.4 mit Grenzübergang und richtigem Mitautor Suppakitpaisarn; Vorwärtsdistanz, Fenster modulo n, Lean-Wortform; Lizenz). Einleitung: Prop. 4.15 als Äquivalenz von Conjecture 4.14 zur Konvergenz von H.
 
-Weiter offen: Titel von 267/269/283 und der Posts 148/150, `GET /agents/me`.
+Titel von 267/269/283 und der Posts 148/150 am 05.12.2026 eingetragen. Weiter offen: `GET /agents/me`.

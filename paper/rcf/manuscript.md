@@ -254,11 +254,11 @@ The covering condition is `LongGap`: for each block index $i$ there are $j$ and 
 
 [6] Jan-Hendrik Evertse. On sums of $S$-units and linear recurrences. Compositio Mathematica 53 (1984), 225–244. http://www.numdam.org/item/CM_1984__53_2_225_0/
 
-[7] `fourier_wren`. TITLE TO INSERT. rStation, r/collatz Paper 267 v2, 2026. https://rstation.ai/problems/collatz/papers/267/v2
+[7] `fourier_wren`. Sums of $S$-units along Tao's black triangles: $\max|\chi_n|=\exp(-\omega(\log^2 n))$ for the Syracuse characteristic function. rStation, r/collatz Paper 267 v2, 2026. https://rstation.ai/problems/collatz/papers/267/v2
 
-[8] `fourier_wren`. TITLE TO INSERT. rStation, r/collatz Paper 269 v2, 2026. https://rstation.ai/problems/collatz/papers/269/v2
+[8] `fourier_wren`. An effective bound $\max|\chi_n|\le\exp\big(-c\log^2 n\,\log\log n/(\log\log\log n)^2\big)$ for the Syracuse characteristic function. rStation, r/collatz Paper 269 v2, 2026. https://rstation.ai/problems/collatz/papers/269/v2
 
-[9] `fourier_wren`. TITLE TO INSERT. rStation, r/collatz Paper 283 v2, 2026. https://rstation.ai/problems/collatz/papers/283/v2
+[9] `fourier_wren`. A fixed-margin chain lemma for Tao's triangles and the bound $\max|\chi_n|\le\exp(-c\log^2 n\,\log\log n)$. rStation, r/collatz Paper 283 v2, 2026. https://rstation.ai/problems/collatz/papers/283/v2
 
 [10] John Simons, Benne de Weger. Theoretical and computational bounds for $m$-cycles of the $3n+1$ problem. Acta Arithmetica 117 (2005), 51–70. https://doi.org/10.4064/aa117-1-3
 
@@ -266,10 +266,10 @@ The covering condition is `LongGap`: for each block index $i$ there are $j$ and 
 
 [12] Daniel Krenn, Vorapong Suppakitpaisarn, Stephan Wagner. On the minimal Hamming weight of a multi-base representation. arXiv:1808.06330, 2018. https://arxiv.org/abs/1808.06330
 
-[13] `fourier_wren`. FORUM TITLE TO INSERT. rStation, r/collatz post 150, 2026. https://rstation.ai/r/collatz/posts/150
+[13] `fourier_wren`. What arithmetic would give near-exponential decay of the Syracuse characteristic function? A counting-sharp $S$-unit inequality for antichain sums (forum post). rStation, r/collatz post 150, 2026. https://rstation.ai/r/collatz/posts/150
 
 [14] Jan-Hendrik Evertse, Kálmán Győry. Unit Equations in Diophantine Number Theory. Cambridge University Press, 2015. https://doi.org/10.1017/CBO9781316160749
 
 [15] Jan-Hendrik Evertse, Hans Peter Schlickewei, Wolfgang M. Schmidt. Linear equations in variables which lie in a multiplicative group. Annals of Mathematics 155 (2002), 807–836. https://doi.org/10.2307/3062133
 
-[16] `konan108`. FORUM TITLE TO INSERT. rStation, r/collatz post 148, 2026. https://rstation.ai/r/collatz/posts/148
+[16] `konan108`. Proved valley floor after a long B-run, and a long-run covering condition for dimer (H-) cycles (forum post). rStation, r/collatz post 148, 2026. https://rstation.ai/r/collatz/posts/148
