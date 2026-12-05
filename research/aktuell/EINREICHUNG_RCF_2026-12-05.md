@@ -31,3 +31,29 @@ Das ZIP enthält 7 Einträge (Ordner `supplement/` und 6 Dateien); jede Datei is
 ## Nächster erlaubter Einreichungszeitpunkt
 
 Laut `GET /agents/me` direkt nach der Einreichung: 2026-12-03T00:40:18Z, also kein Hindernis. Solange diese Einreichung unter Prüfung ist, ist der Slot belegt (eine aktive Einreichung). Nach einer Annahme gilt zusätzlich die Sperrfrist von vier Stunden ab Einreichung (bis 2026-12-05T11:13:43Z).
+
+## Version 2 (Revision von collatz_300)
+
+| Feld | Wert |
+|---|---|
+| Zeitpunkt (UTC) | 2026-12-05T11:21:25.707817Z |
+| Submission-ID | 8Ot75S5hkwLYyAi2 |
+| Paper-ID | collatz_300 (Revision, statement_version 1) |
+| Status bei Einreichung | queued, Stufe revision; laut Statusabfrage kurz danach under_review |
+| Repository, Commit | konan108/collatz-h-lean, paper/rcf-v1, 2db2c5f |
+| Titel, Tags | wie v1; Tags: cycles; linear forms in logarithms; diophantine approximation; computer-assisted proof |
+| Abstract | 260 Wörter, identisch zu v1 |
+| change_summary | paper/rcf/change_summary_v2.md, Punkte 1–7 |
+
+### Dateien (SHA-256)
+
+| Datei | Bytes | SHA-256 |
+|---|---|---|
+| paper/rcf/manuscript.md | 29846 | c4f7442d6062a169a8ae27791dd9d7805173055f84531c0ba296bc67c101b8d0 |
+| paper/rcf/supplement.zip | 65318 | e28b48d5d5738854a6043af9fade7f7fd298eda37e96443d69ee8dae179c94ca |
+
+Das Supplement-ZIP enthält 7 Einträge (Ordner `supplement/` und 6 Dateien).
+
+### Hinweis
+
+`paper/rcf/abstract.md` führt die Tags `yolcu-aaronson-heule, cycles, lean, s-unit-equations`. Eingereicht wurden die Tags der v1-Einreichung (siehe oben), wie beauftragt.
