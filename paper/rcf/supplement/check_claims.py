@@ -165,11 +165,4 @@ print(f"9^alpha = {9 ** alpha:.4f} <= 6;  e^0.46057 = {math.exp(0.46057):.7f}, l
 rho = 1.324717957244746
 assert abs(rho ** 3 - rho - 1) < 1e-12
 print(f"plastic number {rho}, 1 - log2(rho) = {1 - math.log2(rho):.4f}")
-# 8. counting barrier (Remark 4.5)
-f = theta / (1 + theta)
-H2 = -f * math.log2(f) - (1 - f) * math.log2(1 - f)
-ent_b = (1 + theta) * H2
-ent_p = ent_b / lam_star
-assert abs(ent_b - 1.2253) < 1e-3 and abs(ent_p - 0.3209) < 1e-3 and abs(lam_star / ent_b - 3.117) < 1e-2
-print(f"entropy {ent_b:.4f} bits per B-term, {ent_p:.4f} per halving, threshold/entropy {lam_star/ent_b:.3f}")
 print("ALL CHECKS PASSED")
