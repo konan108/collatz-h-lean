@@ -61,7 +61,7 @@ Hence $x_{i+1}\ge y_i^\alpha\ge x_i^\alpha$, and $x_{j+1}\ge (9^K-1)^\alpha$. In
 
 In Lean: `valley_floor` ($1\le e\le h$), `valley_at_long_run` ($e=0$), `valley_floor0` (both).
 
-**Remark 3.2 (prior propagation results).** The two run identities and an elementary backward height inequality are already in [2, Lemma 3]. Paper [11, Corollary 2C] obtains weighted propagation exponents, valid above height thresholds and under adjoining-circuit conditions, and credits the announcement [12] of Theorem 3.1. Theorem 3.1 is the elementary forward version without height threshold. Writing $\nu$ for the contraction rate of [11] and $C_-$ for its weight-oscillation factor, the unweighted exponent of [11] exceeds the elementary exponent at depth $j$ only once $(\alpha/\nu)^j>C_-$; it is not stronger at every finite depth.
+**Remark 3.2 (prior propagation results).** The two run identities and an elementary backward height inequality are already in [2, Lemma 3]. Paper [11, Corollary 2C] obtains weighted propagation exponents, valid above height thresholds and under adjoining-circuit conditions, and credits the announcement [12] of Theorem 3.1. Theorem 3.1 is the elementary forward version without height threshold. Writing $\nu$ for the backward rate of [11] and $C_-$ for its weight-oscillation factor, the unweighted exponent of [11] is $1/(C_-\nu^j)$ at depth $j$, while the elementary exponent is $\alpha^j$. The former exceeds the latter exactly when $(1/(\alpha\nu))^j>C_-$; it is not stronger at every finite depth.
 
 ## 4. Run-rich cycles and the remaining case
 
